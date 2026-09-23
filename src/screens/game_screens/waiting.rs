@@ -12,7 +12,7 @@ use crate::ui::{
 };
 use macroquad_toolkit::ui::format_clock;
 
-use super::scene::{draw_bottom_taxi_scene, draw_metric_tile};
+use super::scene::draw_metric_tile;
 
 /// Draw the waiting for passenger screen
 pub fn draw_waiting(
@@ -26,18 +26,10 @@ pub fn draw_waiting(
         return draw_narrow_waiting(game_state, game_data);
     }
 
-    let scene_h = (screen_height() * 0.28).clamp(220.0, 310.0);
-    let scene_rect = UiRect::new(
-        70.0,
-        screen_height() - scene_h - 34.0,
-        screen_width() - 140.0,
-        scene_h,
-    );
-    draw_bottom_taxi_scene(scene_rect);
-
     if let Some(data) = game_data {
         let panel_w = (screen_width() - 140.0).min(1060.0);
-        let panel_h = (scene_rect.y - layout::STATUS_BAR_HEIGHT - 78.0).clamp(390.0, 470.0);
+        let panel_h =
+            ((screen_height() - 34.0) - layout::STATUS_BAR_HEIGHT - 78.0).clamp(390.0, 470.0);
         let panel = UiRect::centered_x(
             screen_width(),
             layout::STATUS_BAR_HEIGHT + 36.0,

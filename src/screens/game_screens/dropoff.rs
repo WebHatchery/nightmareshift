@@ -10,8 +10,6 @@ use crate::ui::{
     draw_wrapped_text, fonts, layout, spacing, CompletionSummary, UiAction, UiRect,
 };
 
-use super::scene::draw_bottom_taxi_scene;
-
 /// Vertical layout of the trade panel, measured from the panel's inner top.
 /// The item buttons start below two wrapped lines of "they are looking for"
 /// and the "select an item" label that sits 20px above them.
@@ -28,18 +26,10 @@ pub fn draw_dropoff(game_state: &GameState, game_data: Option<&GameData>) -> UiA
         return draw_narrow_dropoff(game_state, game_data);
     }
 
-    let scene_h = (screen_height() * 0.27).clamp(210.0, 300.0);
-    let scene_rect = UiRect::new(
-        70.0,
-        screen_height() - scene_h - 34.0,
-        screen_width() - 140.0,
-        scene_h,
-    );
-    draw_bottom_taxi_scene(scene_rect);
-
     if let Some(ref completion) = game_state.last_ride_completion {
         let rect_w = (screen_width() - 140.0).min(880.0);
-        let rect_h = (scene_rect.y - layout::STATUS_BAR_HEIGHT - 76.0).clamp(440.0, 520.0);
+        let rect_h =
+            ((screen_height() - 34.0) - layout::STATUS_BAR_HEIGHT - 76.0).clamp(440.0, 520.0);
         let rect = UiRect::centered_x(
             screen_width(),
             layout::STATUS_BAR_HEIGHT + 34.0,

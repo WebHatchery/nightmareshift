@@ -33,10 +33,8 @@ impl StatusBar {
             let rules_btn_x = inv_btn_x - 96.0;
             let btn_y = 17.0;
             let stats_right = rules_btn_x - padding;
-            // Six slots rather than five: the sixth carries the protection
-            // charges, which are the only thing a player gets from spending an
-            // item that nothing on screen acknowledged.
-            let stat_slot_w = ((stats_right - padding) / 6.0).max(74.0);
+            // Current budgets, weather, and held protection share the HUD.
+            let stat_slot_w = ((stats_right - padding) / 5.0).max(74.0);
             let stat_x = |idx: usize| padding + stat_slot_w * idx as f32;
             let divider_x = |idx: usize| padding + stat_slot_w * idx as f32 - 10.0;
 
@@ -98,31 +96,6 @@ impl StatusBar {
             draw_stat_block(UiIcon::Time, &time_value, "Time", stat_x(2), y, time_color);
             draw_divider(divider_x(3), 18.0, 38.0);
 
-            let rides_value = state.rides_completed.to_string();
-            let rides_label = data
-                .localization
-                .ui
-                .game
-                .status_bar
-                .rides
-                .replace("{}", "")
-                .trim()
-                .to_string();
-            let rides_label = if rides_label.is_empty() {
-                "Rides"
-            } else {
-                rides_label.as_str()
-            };
-            draw_stat_block(
-                UiIcon::Rides,
-                &rides_value,
-                rides_label,
-                stat_x(3),
-                y,
-                colors::TEXT_PRIMARY,
-            );
-            draw_divider(divider_x(4), 18.0, 38.0);
-
             let weather_name = state.current_weather.weather_type.name();
             let weather_label = if weather_name.len() > 8 {
                 format!("{}...", &weather_name[..8])
@@ -133,7 +106,7 @@ impl StatusBar {
                 UiIcon::Weather,
                 &weather_label,
                 "Weather",
-                stat_x(4),
+                stat_x(3),
                 y,
                 colors::ACCENT_SKY,
             );
@@ -154,12 +127,12 @@ impl StatusBar {
             // carry a permanent zero.
             let wards = state.wards_in_hand();
             if wards > 0 {
-                draw_divider(divider_x(5), 18.0, 38.0);
+                draw_divider(divider_x(4), 18.0, 38.0);
                 draw_stat_block(
                     UiIcon::Wards,
                     &wards.to_string(),
                     "Wards",
-                    stat_x(5),
+                    stat_x(4),
                     y,
                     colors::FUEL_GOOD,
                 );

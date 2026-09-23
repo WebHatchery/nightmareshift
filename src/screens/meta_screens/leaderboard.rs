@@ -56,14 +56,6 @@ pub fn draw_leaderboard(player_stats: &PlayerStats, game_data: Option<&GameData>
             colors::ACCENT_GOLD,
         );
 
-        draw_small_caps(
-            "Completed shifts are ranked by final score. Achievements track long-term progress.",
-            header_inner.x + header_inner.w * 0.52,
-            header_inner.y + 52.0,
-            fonts::SIZE_XS,
-            colors::TEXT_MUTED,
-        );
-
         let wide_layout = screen_w >= 1080.0;
         let gap = 18.0;
         let left_w = if wide_layout {

@@ -1,5 +1,4 @@
-//! Shared visual furniture for the in-shift screens: the cab scene strip,
-//! metric tiles, and the warning pulse.
+//! Shared metric tiles and warning pulse for in-shift screens.
 
 use macroquad::prelude::*;
 
@@ -13,21 +12,6 @@ pub(super) fn pulsing_warning_color() -> Color {
     // 3 second full cycle (0% -> 100% -> 0%)
     let alpha = pulse01(2.0 * std::f32::consts::PI / 3.0);
     with_alpha(colors::ACCENT_WARNING, alpha)
-}
-
-pub(super) fn draw_bottom_taxi_scene(rect: UiRect) {
-    // The painted cockpit now carries the environment. This restrained glass
-    // strip keeps decision text separated from the dashboard without laying
-    // a second, exterior taxi on top of the first-person view.
-    draw_rectangle(rect.x, rect.y, rect.w, 1.0, Color::new(1.0, 1.0, 1.0, 0.08));
-    draw_rectangle(
-        rect.x,
-        rect.y,
-        rect.w,
-        rect.h,
-        Color::new(0.006, 0.008, 0.009, 0.16),
-    );
-    draw_rectangle_lines(rect.x, rect.y, rect.w, rect.h, 1.0, colors::BORDER_DIM);
 }
 
 pub(super) fn draw_metric_tile(rect: UiRect, label: &str, value: &str, color: Color) {

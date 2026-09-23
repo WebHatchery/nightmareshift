@@ -10,8 +10,6 @@ use crate::ui::{
     draw_wrapped_text, fonts, layout, spacing, UiAction, UiRect,
 };
 
-use super::scene::draw_bottom_taxi_scene;
-
 fn label_with_binding(label: &str, binding: &str) -> String {
     let base = label
         .strip_suffix(')')
@@ -32,20 +30,12 @@ pub fn draw_guideline_decision(
         return draw_narrow_guideline_decision(game_state, game_data, player_stats);
     }
 
-    let scene_h = (screen_height() * 0.25).clamp(200.0, 280.0);
-    let scene_rect = UiRect::new(
-        70.0,
-        screen_height() - scene_h - 34.0,
-        screen_width() - 140.0,
-        scene_h,
-    );
-    draw_bottom_taxi_scene(scene_rect);
-
     if let Some(ref guideline) = game_state.active_guideline {
         if let Some(data) = game_data {
             let center_x = screen_width() / 2.0;
             let rect_w = (screen_width() - 140.0).min(860.0);
-            let rect_h = (scene_rect.y - layout::STATUS_BAR_HEIGHT - 76.0).clamp(440.0, 520.0);
+            let rect_h =
+                ((screen_height() - 34.0) - layout::STATUS_BAR_HEIGHT - 76.0).clamp(440.0, 520.0);
             let rect = UiRect::centered_x(
                 screen_width(),
                 layout::STATUS_BAR_HEIGHT + 34.0,

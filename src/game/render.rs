@@ -9,7 +9,6 @@ use crate::engine::{
 use crate::screens::{game_screens, menu_screens, meta_screens, Screen};
 use crate::ui::StatusBar;
 use crate::ui::*;
-use macroquad_toolkit::ui::format_clock;
 
 impl Game {
     pub fn draw(&mut self) -> UiAction {
@@ -254,9 +253,9 @@ impl Game {
 
         let panel = UiRect::centered_x(
             screen_width(),
-            (screen_height() - 460.0) / 2.0,
+            (screen_height() - 340.0) / 2.0,
             screen_width().min(520.0),
-            460.0,
+            340.0,
         );
         draw_glass_panel(panel, colors::BORDER);
         let inner = panel.inset(spacing::PADDING_LG);
@@ -268,62 +267,7 @@ impl Game {
             fonts::SIZE_XXL,
             colors::CAB_YELLOW,
         );
-        draw_small_caps(
-            "Shift suspended. The meter is still waiting.",
-            inner.x,
-            inner.y + 66.0,
-            fonts::SIZE_SM,
-            colors::TEXT_MUTED,
-        );
-
-        let stat_y = inner.y + 104.0;
-        let stat_gap = 10.0;
-        let stat_w = (inner.w - stat_gap * 2.0) / 3.0;
-        let mins = self.game_state.time_remaining % 60;
-        let hours = self.game_state.time_remaining / 60;
-        let stats = [
-            (
-                "Fuel",
-                format!("{:.0}%", self.game_state.fuel),
-                self.game_data
-                    .as_ref()
-                    .map(|data| get_fuel_color(self.game_state.fuel, &data.constants.fuel))
-                    .unwrap_or(colors::TEXT_PRIMARY),
-            ),
-            (
-                "Earned",
-                format!("${}", self.game_state.earnings),
-                colors::ACCENT_GOLD,
-            ),
-            ("Time", format_clock(hours, mins), colors::TEXT_SECONDARY),
-        ];
-        for (idx, (label, value, color)) in stats.iter().enumerate() {
-            let rect = UiRect::new(
-                inner.x + idx as f32 * (stat_w + stat_gap),
-                stat_y,
-                stat_w,
-                72.0,
-            );
-            draw_rectangle(
-                rect.x,
-                rect.y,
-                rect.w,
-                rect.h,
-                Color::new(0.025, 0.030, 0.032, 0.92),
-            );
-            draw_rectangle(rect.x, rect.y, 4.0, rect.h, *color);
-            draw_rectangle_lines(rect.x, rect.y, rect.w, rect.h, 1.0, colors::BORDER_DIM);
-            draw_ui_text(value, rect.x + 14.0, rect.y + 30.0, fonts::SIZE_LG, *color);
-            draw_small_caps(
-                label,
-                rect.x + 14.0,
-                rect.y + 54.0,
-                fonts::SIZE_XS,
-                colors::TEXT_MUTED,
-            );
-        }
-
-        let action_y = stat_y + 104.0;
+        let action_y = inner.y + 76.0;
         let resume_label = format!(
             "Resume ({})",
             self.player_stats.accessibility.key_bindings.pause

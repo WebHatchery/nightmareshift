@@ -10,7 +10,7 @@ use crate::ui::{
     draw_ui_icon, draw_wrapped_text, fonts, layout, UiAction, UiIcon, UiRect,
 };
 
-use super::scene::{draw_bottom_taxi_scene, pulsing_warning_color};
+use super::scene::pulsing_warning_color;
 
 /// Draw the driving/route selection screen
 pub fn draw_driving(
@@ -24,15 +24,6 @@ pub fn draw_driving(
         return draw_narrow_driving(game_state, game_data);
     }
 
-    let scene_h = (screen_height() * 0.27).clamp(210.0, 300.0);
-    let scene_rect = UiRect::new(
-        70.0,
-        screen_height() - scene_h - 34.0,
-        screen_width() - 140.0,
-        scene_h,
-    );
-    draw_bottom_taxi_scene(scene_rect);
-
     if let Some(data) = game_data {
         let margin = 26.0;
         let top = layout::STATUS_BAR_HEIGHT + 22.0;
@@ -44,7 +35,7 @@ pub fn draw_driving(
         let tag_column_w = if narrow_cards { 325.0 } else { 430.0 };
         let left_x = margin;
         let right_x = left_x + left_w + gap;
-        let content_bottom = scene_rect.y - 22.0;
+        let content_bottom = (screen_height() - 34.0) - 22.0;
 
         let header = UiRect::new(left_x, top, left_w, 88.0);
         draw_glass_panel(header, colors::BORDER_DIM);

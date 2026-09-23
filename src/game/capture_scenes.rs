@@ -38,6 +38,8 @@ impl Game {
 
     /// Seed a specific scene for the screenshot harness.
     pub fn begin_capture_scene(&mut self, scene: &str) {
+        // Keep minimum-size evidence beside normal captures using stable names.
+        let scene = scene.strip_suffix("_compact").unwrap_or(scene);
         self.capture_mode = true;
         self.ui_capture_scene = scene.starts_with("ui_").then(|| scene.to_string());
         match scene {

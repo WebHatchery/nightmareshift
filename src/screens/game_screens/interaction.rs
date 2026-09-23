@@ -9,8 +9,6 @@ use crate::ui::{
     draw_small_caps, draw_wrapped_text, fonts, layout, spacing, UiAction, UiRect,
 };
 
-use super::scene::draw_bottom_taxi_scene;
-
 /// Draw the interaction screen (Mid-Ride Event)
 /// Takes no player stats and no game data: everything this screen needs to
 /// know about what the player has unlocked was already decided by
@@ -23,18 +21,10 @@ pub fn draw_interaction(game_state: &GameState) -> UiAction {
         return draw_narrow_interaction(game_state);
     }
 
-    let scene_h = (screen_height() * 0.27).clamp(210.0, 300.0);
-    let scene_rect = UiRect::new(
-        70.0,
-        screen_height() - scene_h - 34.0,
-        screen_width() - 140.0,
-        scene_h,
-    );
-    draw_bottom_taxi_scene(scene_rect);
-
     if let Some(event) = &game_state.current_event {
         let rect_w = (screen_width() - 140.0).min(980.0);
-        let rect_h = (scene_rect.y - layout::STATUS_BAR_HEIGHT - 76.0).clamp(430.0, 520.0);
+        let rect_h =
+            ((screen_height() - 34.0) - layout::STATUS_BAR_HEIGHT - 76.0).clamp(430.0, 520.0);
         let rect = UiRect::centered_x(
             screen_width(),
             layout::STATUS_BAR_HEIGHT + 34.0,

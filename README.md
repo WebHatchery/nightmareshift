@@ -73,3 +73,22 @@ deployment keeps the pack available for the mixer.
 
 Deleting `asset_packs.json` does not help - the publisher then copies the
 same files loose, slightly larger. The pack is therefore intentional.
+
+## UI composition and review contract
+
+Normal review uses a 1920×1080 window; minimum review uses 960×540.
+The native drawable area is slightly shorter because of window decorations.
+Compact layouts activate below 980 pixels wide or 560 pixels high. Browser
+and touch usability at this minimum remains a verification target; known
+compact omissions are tracked by the subtraction audit and remaining TODOs.
+
+During a shift, the current fare, route comparison or decision is the focus.
+The cockpit fills the background; decision panels may use the space above
+its dashboard without an empty bordered strip. The HUD owns current fuel,
+earnings, time, weather and held wards; cumulative rides belong to results.
+Pause focuses on Resume, Help & Options and Abandon Night, with the exact
+forfeiture warning beside abandonment. Records focus on ranked runs and
+achievement requirements. Existing visible actions retain their input paths.
+
+Capture scene names accept a `_compact` suffix so minimum-size evidence can
+be stored directly beside normal captures in `docs/verification/`.

@@ -11,7 +11,6 @@ use crate::ui::{
 };
 
 use super::dossier;
-use super::scene::draw_bottom_taxi_scene;
 
 /// Draw the ride request screen
 pub fn draw_ride_request(
@@ -24,15 +23,6 @@ pub fn draw_ride_request(
     if screen_width() < 980.0 || screen_height() < 560.0 {
         return draw_narrow_ride_request(game_state, game_data, player_stats);
     }
-
-    let scene_h = (screen_height() * 0.30).clamp(220.0, 320.0);
-    let scene_rect = UiRect::new(
-        70.0,
-        screen_height() - scene_h - 34.0,
-        screen_width() - 140.0,
-        scene_h,
-    );
-    draw_bottom_taxi_scene(scene_rect);
 
     if let Some(ref passenger) = game_state.current_passenger {
         let panel_w = screen_width().min(1040.0);
