@@ -85,8 +85,7 @@ pub fn draw_dropoff(game_state: &GameState, game_data: Option<&GameData>) -> UiA
         if let Some(ref outcome) = game_state.trade_outcome {
             draw_wrapped_text(
                 &outcome.text,
-                rect.x + 16.0,
-                rect.bottom() - 76.0,
+                (rect.x + 16.0, rect.bottom() - 76.0),
                 rect.w - 32.0,
                 fonts::SIZE_SM,
                 16.0,
@@ -190,8 +189,7 @@ pub fn draw_dropoff(game_state: &GameState, game_data: Option<&GameData>) -> UiA
                 if !offered_item.description.is_empty() {
                     draw_wrapped_text(
                         &offered_item.description,
-                        inner.x,
-                        inner.y + 94.0,
+                        (inner.x, inner.y + 94.0),
                         inner.w,
                         fonts::SIZE_XS,
                         15.0,
@@ -216,8 +214,7 @@ pub fn draw_dropoff(game_state: &GameState, game_data: Option<&GameData>) -> UiA
                 };
                 draw_wrapped_text(
                     &wants_text,
-                    inner.x,
-                    inner.y + 132.0,
+                    (inner.x, inner.y + 132.0),
                     inner.w,
                     fonts::SIZE_SM,
                     16.0,

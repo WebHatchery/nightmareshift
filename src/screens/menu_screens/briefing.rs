@@ -288,8 +288,7 @@ pub fn draw_briefing(
             );
             draw_wrapped_text(
                 &rule.description,
-                card.x + 96.0,
-                card.y + 50.0,
+                (card.x + 96.0, card.y + 50.0),
                 card.w - 116.0,
                 fonts::SIZE_XS,
                 15.0,
@@ -410,8 +409,7 @@ pub fn draw_briefing(
         );
         let weather_text_bottom = draw_wrapped_text(
             &weather_text,
-            conditions_inner.x + 18.0,
-            side_y + 62.0,
+            (conditions_inner.x + 18.0, side_y + 62.0),
             conditions_inner.w - 36.0,
             fonts::SIZE_SM,
             18.0,
@@ -424,8 +422,7 @@ pub fn draw_briefing(
         // though it steers spawn weights and hazard chances.
         side_y = draw_wrapped_text(
             &game_state.season.description,
-            conditions_inner.x,
-            side_y,
+            (conditions_inner.x, side_y),
             conditions_inner.w,
             fonts::SIZE_SM,
             18.0,
@@ -443,8 +440,7 @@ pub fn draw_briefing(
                     modifier.name.to_uppercase(),
                     modifier.description
                 ),
-                conditions_inner.x,
-                side_y,
+                (conditions_inner.x, side_y),
                 conditions_inner.w,
                 fonts::SIZE_SM,
                 18.0,
@@ -461,8 +457,7 @@ pub fn draw_briefing(
             let advisory = format!("Weather advisories active: {}", weather_rule_ids.len());
             side_y = draw_wrapped_text(
                 &advisory,
-                conditions_inner.x,
-                side_y,
+                (conditions_inner.x, side_y),
                 conditions_inner.w,
                 fonts::SIZE_SM,
                 18.0,
@@ -499,8 +494,7 @@ pub fn draw_briefing(
                 };
                 side_y = draw_wrapped_text(
                     &text,
-                    conditions_inner.x,
-                    side_y,
+                    (conditions_inner.x, side_y),
                     conditions_inner.w,
                     fonts::SIZE_SM,
                     18.0,
@@ -657,8 +651,7 @@ fn draw_narrow_briefing(
         .unwrap_or_else(|| "RULE: Watch every passenger before you act.".to_string());
     draw_wrapped_text(
         &rule_text,
-        inner.x,
-        inner.y + 58.0,
+        (inner.x, inner.y + 58.0),
         inner.w,
         fonts::SIZE_XS,
         11.0,

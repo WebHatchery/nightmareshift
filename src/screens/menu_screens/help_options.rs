@@ -94,8 +94,7 @@ pub fn draw_help_options(stats: &PlayerStats, tutorial_active: bool) -> UiAction
         draw_small_caps(title, inner.x, y, fonts::SIZE_SM, colors::ACCENT_GOLD);
         y = draw_wrapped_text(
             body,
-            inner.x,
-            y + if dense_help { 19.0 } else { 22.0 },
+            (inner.x, y + if dense_help { 19.0 } else { 22.0 }),
             inner.w,
             fonts::SIZE_XS,
             body_line_height,
@@ -442,7 +441,7 @@ fn draw_narrow_help_options(stats: &PlayerStats, tutorial_active: bool) -> UiAct
             button_w,
             button_h,
         );
-        if draw_compact_option(rect, key, &label, &value) {
+        if draw_compact_option(rect, key, label, &value) {
             return action;
         }
     }

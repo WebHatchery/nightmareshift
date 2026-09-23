@@ -147,8 +147,7 @@ pub fn draw_guideline_decision(
                     .unwrap_or("The passenger");
                 y = draw_wrapped_text(
                     &format!("{speaker}: \"{spoken}\""),
-                    inner.x,
-                    y + 16.0,
+                    (inner.x, y + 16.0),
                     inner.w,
                     fonts::SIZE_SM,
                     17.0,
@@ -187,8 +186,7 @@ pub fn draw_guideline_decision(
                     };
                     draw_wrapped_text(
                         &verdict,
-                        inner.x,
-                        y + 16.0,
+                        (inner.x, y + 16.0),
                         inner.w,
                         fonts::SIZE_SM,
                         17.0,

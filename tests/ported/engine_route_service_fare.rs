@@ -103,13 +103,15 @@ fn the_quote_contains_whatever_the_meter_lands_on() {
         ] {
             let paid = GameEngine::calculate_fare(
                 &mut macroquad_toolkit::rng::SeededRng::new(0xFA5E),
-                passenger.fare,
-                route,
-                &passenger,
-                None,
-                None,
+                &nightmare_shift::engine::FareContext {
+                    base_fare: passenger.fare,
+                    route,
+                    passenger: &passenger,
+                    consecutive_streak: None,
+                    reputation: None,
+                    destination_fare_modifier,
+                },
                 &data.constants,
-                destination_fare_modifier,
             );
             assert!(
                 paid >= low && paid <= high,

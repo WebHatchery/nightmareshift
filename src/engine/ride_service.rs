@@ -257,13 +257,15 @@ impl RideService {
             let streak = state.consecutive_route_streak.clone();
             let fare = GameEngine::calculate_fare(
                 &mut state.rng,
-                passenger.fare,
-                route,
-                passenger,
-                streak.as_ref(),
-                reputation.as_ref(),
+                &crate::engine::FareContext {
+                    base_fare: passenger.fare,
+                    route,
+                    passenger,
+                    consecutive_streak: streak.as_ref(),
+                    reputation: reputation.as_ref(),
+                    destination_fare_modifier,
+                },
                 &data.constants,
-                destination_fare_modifier,
             );
 
             // Add earnings
@@ -345,13 +347,13 @@ impl RideService {
             let backstory_known = stats.is_backstory_unlocked(passenger.id);
             if let Some(drop) = ItemService::generate_drop(
                 &mut state.rng,
-                passenger,
-                route,
-                backstory_known,
-                current_time,
-                &data.constants,
-                &data.item_pools,
-                &data.items,
+                &crate::engine::ItemDropContext {
+                    passenger,
+                    route_type: route,
+                    backstory_known,
+                    current_time,
+                },
+                data,
             ) {
                 items_received.push(drop.item.clone());
                 state.inventory.push(drop.item);

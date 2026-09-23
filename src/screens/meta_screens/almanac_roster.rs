@@ -95,8 +95,7 @@ fn draw_dossier(
         );
         draw_wrapped_text(
             "Complete a ride with this passenger to add confirmed details to the almanac.",
-            portrait.x + portrait.w + 18.0,
-            portrait.y + 62.0,
+            (portrait.x + portrait.w + 18.0, portrait.y + 62.0),
             inner.w - portrait.w - 18.0,
             fonts::SIZE_SM,
             19.0,
@@ -131,8 +130,7 @@ fn draw_dossier(
     );
     draw_wrapped_text(
         &knowledge_source_line(&entry),
-        info_x,
-        portrait.y + 84.0,
+        (info_x, portrait.y + 84.0),
         inner.w - portrait.w - 18.0,
         fonts::SIZE_XS,
         16.0,
@@ -143,8 +141,7 @@ fn draw_dossier(
     let mut y = portrait.y + portrait.h + 22.0;
     y = draw_wrapped_text(
         &passenger.description,
-        inner.x,
-        y,
+        (inner.x, y),
         inner.w,
         fonts::SIZE_SM,
         19.0,
@@ -155,8 +152,7 @@ fn draw_dossier(
     if entry.knowledge_level >= 1 {
         y = draw_wrapped_text(
             &format!("Known traits: {}", passenger.traits.join(", ")),
-            inner.x,
-            y,
+            (inner.x, y),
             inner.w,
             fonts::SIZE_XS,
             16.0,
@@ -167,8 +163,7 @@ fn draw_dossier(
     if !entry.tells_seen.is_empty() {
         y = draw_wrapped_text(
             &format!("Discovered tells: {}", entry.tells_seen.join("; ")),
-            inner.x,
-            y,
+            (inner.x, y),
             inner.w,
             fonts::SIZE_XS,
             16.0,
@@ -186,8 +181,7 @@ fn draw_dossier(
             .join(" | ");
         y = draw_wrapped_text(
             &format!("Known route preferences: {preferences}"),
-            inner.x,
-            y,
+            (inner.x, y),
             inner.w,
             fonts::SIZE_XS,
             16.0,
@@ -198,8 +192,7 @@ fn draw_dossier(
     if entry.knowledge_level >= 3 || player_stats.is_backstory_unlocked(passenger.id) {
         draw_wrapped_text(
             &format!("Story discovered in play: {}", passenger.backstory_details),
-            inner.x,
-            y,
+            (inner.x, y),
             inner.w,
             fonts::SIZE_XS,
             16.0,
@@ -224,8 +217,7 @@ fn draw_dossier(
         let button = UiRect::new(inner.x, rect.y + rect.h - 52.0, 210.0, 34.0);
         draw_wrapped_text(
             &format!("Next: {revelation}"),
-            button.x + button.w + 16.0,
-            button.y + 13.0,
+            (button.x + button.w + 16.0, button.y + 13.0),
             inner.w - button.w - 16.0,
             fonts::SIZE_XS,
             15.0,
@@ -382,8 +374,7 @@ pub fn draw_almanac(
             } else {
                 "Unknown"
             },
-            text_x,
-            card.y + 26.0,
+            (text_x, card.y + 26.0),
             card.w - portrait.w - 24.0,
             fonts::SIZE_SM,
             16.0,

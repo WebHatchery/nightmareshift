@@ -119,8 +119,7 @@ pub fn draw_leaderboard(player_stats: &PlayerStats, game_data: Option<&GameData>
             );
             draw_wrapped_text(
                 msg,
-                left_inner.x + 18.0,
-                y + 44.0,
+                (left_inner.x + 18.0, y + 44.0),
                 left_inner.w - 36.0,
                 fonts::SIZE_MD,
                 20.0,
@@ -311,8 +310,7 @@ pub fn draw_leaderboard(player_stats: &PlayerStats, game_data: Option<&GameData>
             // Description
             let description_bottom = draw_wrapped_text(
                 &achievement.description,
-                card_rect.x + 18.0,
-                card_rect.y + 48.0,
+                (card_rect.x + 18.0, card_rect.y + 48.0),
                 card_rect.w - 36.0,
                 fonts::SIZE_XS,
                 14.0,

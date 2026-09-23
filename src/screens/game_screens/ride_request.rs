@@ -73,8 +73,7 @@ pub fn draw_ride_request(
 
         y = draw_wrapped_text(
             &passenger.description,
-            info_x,
-            y,
+            (info_x, y),
             info_w,
             fonts::SIZE_MD,
             21.0,
@@ -85,8 +84,7 @@ pub fn draw_ride_request(
         let route = format!("{} -> {}", passenger.pickup, passenger.destination);
         y = draw_wrapped_text(
             &route,
-            info_x,
-            y,
+            (info_x, y),
             info_w,
             fonts::SIZE_MD,
             21.0,
@@ -118,8 +116,7 @@ pub fn draw_ride_request(
                 };
                 y = draw_wrapped_text(
                     &format!("{} to {}", from, to),
-                    info_x,
-                    y,
+                    (info_x, y),
                     info_w,
                     fonts::SIZE_XS,
                     15.0,
@@ -185,8 +182,7 @@ pub fn draw_ride_request(
             draw_small_caps(&line.label, info_x, y, fonts::SIZE_XS, color);
             y = draw_wrapped_text(
                 &line.value,
-                info_x + 82.0,
-                y,
+                (info_x + 82.0, y),
                 info_w - 82.0,
                 fonts::SIZE_XS,
                 15.0,
@@ -204,8 +200,7 @@ pub fn draw_ride_request(
                 };
                 draw_wrapped_text(
                     &preview,
-                    info_x,
-                    y + 8.0,
+                    (info_x, y + 8.0),
                     info_w,
                     fonts::SIZE_SM,
                     18.0,
@@ -302,8 +297,7 @@ fn draw_narrow_ride_request(
     );
     draw_wrapped_text(
         &format!("to {}", passenger.destination),
-        info_x,
-        panel.y + 79.0,
+        (info_x, panel.y + 79.0),
         panel.right() - info_x - 10.0,
         fonts::SIZE_XS,
         12.0,

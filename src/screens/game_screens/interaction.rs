@@ -58,8 +58,7 @@ pub fn draw_interaction(game_state: &GameState) -> UiAction {
 
         draw_wrapped_text(
             &event.description,
-            inner.x,
-            y,
+            (inner.x, y),
             left_w,
             fonts::SIZE_MD,
             23.0,
@@ -85,8 +84,10 @@ pub fn draw_interaction(game_state: &GameState) -> UiAction {
             );
             let route_bottom = draw_wrapped_text(
                 &format!("{} -> {}", passenger.pickup, passenger.destination),
-                portrait_rect.x + portrait_rect.w + 18.0,
-                portrait_rect.y + 72.0,
+                (
+                    portrait_rect.x + portrait_rect.w + 18.0,
+                    portrait_rect.y + 72.0,
+                ),
                 left_w - portrait_size - 18.0,
                 fonts::SIZE_SM,
                 18.0,
@@ -100,8 +101,10 @@ pub fn draw_interaction(game_state: &GameState) -> UiAction {
             if let Some(spoken) = game_state.current_passenger_dialogue.as_ref() {
                 draw_wrapped_text(
                     &format!("\"{spoken}\""),
-                    portrait_rect.x + portrait_rect.w + 18.0,
-                    route_bottom + 12.0,
+                    (
+                        portrait_rect.x + portrait_rect.w + 18.0,
+                        route_bottom + 12.0,
+                    ),
                     left_w - portrait_size - 18.0,
                     fonts::SIZE_SM,
                     17.0,
@@ -141,8 +144,7 @@ pub fn draw_interaction(game_state: &GameState) -> UiAction {
             );
             draw_wrapped_text(
                 &choice.description,
-                right_x + 58.0,
-                choice_y + 23.0,
+                (right_x + 58.0, choice_y + 23.0),
                 right_w - 78.0,
                 fonts::SIZE_SM,
                 18.0,
@@ -267,8 +269,7 @@ fn draw_narrow_interaction(game_state: &GameState) -> UiAction {
     );
     draw_wrapped_text(
         &event.description,
-        panel.x + 12.0,
-        panel.y + 58.0,
+        (panel.x + 12.0, panel.y + 58.0),
         panel.w - 24.0,
         fonts::SIZE_XS,
         11.0,

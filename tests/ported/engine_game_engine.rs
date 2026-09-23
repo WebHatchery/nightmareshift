@@ -180,13 +180,15 @@ fn the_fare_multiplier_is_exactly_what_the_tree_authors() {
         let mods = SkillModifiers::from_unlocked(&skills, unlocked);
         GameEngine::calculate_fare(
             &mut test_rng(),
-            passenger.fare,
-            RouteType::Normal,
-            &passenger,
-            None,
-            None,
+            &nightmare_shift::engine::FareContext {
+                base_fare: passenger.fare,
+                route: RouteType::Normal,
+                passenger: &passenger,
+                consecutive_streak: None,
+                reputation: None,
+                destination_fare_modifier: mods.fare_mult,
+            },
             &constants,
-            mods.fare_mult,
         )
     };
 

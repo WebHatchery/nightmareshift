@@ -151,8 +151,7 @@ fn draw_skill_card(
 
     let desc_bottom = draw_wrapped_text(
         &skill.description,
-        text_x,
-        rect.y + 66.0,
+        (text_x, rect.y + 66.0),
         rect.w - 72.0,
         fonts::SIZE_XS,
         15.0,
@@ -457,8 +456,7 @@ pub fn draw_skill_tree(
                 );
                 draw_wrapped_text(
                     &skill.description,
-                    card.x + 16.0,
-                    card.y + 68.0,
+                    (card.x + 16.0, card.y + 68.0),
                     card.w - 32.0,
                     fonts::SIZE_XS,
                     14.0,

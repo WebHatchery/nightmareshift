@@ -104,13 +104,15 @@ impl RouteService {
         .into_iter()
         .map(|route| {
             GameEngine::fare_before_variation(
-                passenger.fare,
-                route,
-                passenger,
-                state.consecutive_route_streak.as_ref(),
-                reputation,
+                &crate::engine::FareContext {
+                    base_fare: passenger.fare,
+                    route,
+                    passenger,
+                    consecutive_streak: state.consecutive_route_streak.as_ref(),
+                    reputation,
+                    destination_fare_modifier,
+                },
                 &data.constants,
-                destination_fare_modifier,
             )
         })
         .fold((f32::MAX, 0.0_f32), |(low, high), fare| {

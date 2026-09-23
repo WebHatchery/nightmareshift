@@ -22,4 +22,3 @@ at normal and compact sizes. Keep every earned fact and action reachable by touc
 - [ ] S21 — Almanac: remove redundant roster/dossier headings; disclose provenance and acquisition totals in history. Keep knowledge, learned facts, next reveal, study price and lore visible; move learning instructions to first use/help.
 - [ ] Records: make all runs and achievements reachable at 960×540; achievements currently fall below the canvas.
 - [ ] UI verification: complete browser/touch, resize, 125% text and localized-label review; add visible Pause and repair compact gameplay omissions identified in the audit.
-- [ ] Validation: resolve four Clippy argument-count warnings (`calculate_fare`, `analyze_passenger`, `generate_drop`, `draw_wrapped_text`) and the needless borrow in `help_options.rs`.

@@ -116,8 +116,7 @@ pub fn draw_ui_tooltip(rect: UiRect, title: &str, body: &str) {
     );
     draw_wrapped_text(
         body,
-        inner.x,
-        inner.y + 32.0,
+        (inner.x, inner.y + 32.0),
         inner.w,
         fonts::SIZE_XS,
         15.0,

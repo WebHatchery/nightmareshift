@@ -252,8 +252,7 @@ fn draw_driver_record(data: &GameData, player_stats: &PlayerStats) {
     );
     draw_wrapped_text(
         &stats,
-        inner.x,
-        inner.y + 38.0,
+        (inner.x, inner.y + 38.0),
         inner.w,
         fonts::SIZE_XS,
         16.0,
@@ -262,8 +261,7 @@ fn draw_driver_record(data: &GameData, player_stats: &PlayerStats) {
     );
     draw_wrapped_text(
         &progression,
-        inner.x,
-        inner.y + 74.0,
+        (inner.x, inner.y + 74.0),
         inner.w,
         fonts::SIZE_XS,
         16.0,
@@ -504,8 +502,7 @@ fn draw_narrow_main_menu(
         .unwrap_or(("NIGHTMARE SHIFT", "SURVIVE THE NIGHT"));
     draw_wrapped_text(
         title,
-        16.0,
-        28.0,
+        (16.0, 28.0),
         screen_width() - 32.0,
         22.0,
         22.0,
@@ -631,8 +628,7 @@ fn draw_narrow_seed_entry(digits: &str) -> UiAction {
     );
     draw_wrapped_text(
         "Type a night number. The same number deals the same night.",
-        inner.x,
-        inner.y + 34.0,
+        (inner.x, inner.y + 34.0),
         inner.w,
         fonts::SIZE_XS,
         12.0,

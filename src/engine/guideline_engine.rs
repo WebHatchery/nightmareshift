@@ -4,6 +4,17 @@ use crate::data::*;
 use crate::state::*;
 use std::collections::HashSet;
 
+/// The passenger and observations available for one tell-detection pass.
+pub struct TellDetectionContext<'a> {
+    pub passenger: &'a Passenger,
+    pub weather: &'a WeatherCondition,
+    pub player_trust: f32,
+    pub guidelines: &'a [Guideline],
+    pub live_exceptions: &'a HashSet<String>,
+    pub already_detected: &'a HashSet<String>,
+    pub current_time: f64,
+}
+
 /// Result of guideline evaluation
 #[derive(Debug, Clone)]
 pub struct GuidelineEvaluationResult {
@@ -62,14 +73,17 @@ impl GuidelineEngine {
     /// always the one that counted; now it is the only one made.
     pub fn analyze_passenger(
         rng: &mut macroquad_toolkit::rng::SeededRng,
-        passenger: &Passenger,
-        weather: &WeatherCondition,
-        player_trust: f32,
-        guidelines: &[Guideline],
-        live_exceptions: &HashSet<String>,
-        already_detected: &HashSet<String>,
-        current_time: f64,
+        context: &TellDetectionContext<'_>,
     ) -> Vec<DetectedTell> {
+        let TellDetectionContext {
+            passenger,
+            weather,
+            player_trust,
+            guidelines,
+            live_exceptions,
+            already_detected,
+            current_time,
+        } = *context;
         let mut detected = Vec::new();
 
         for guideline in guidelines {
@@ -134,13 +148,15 @@ impl GuidelineEngine {
                     .collect();
                 let mut new_tells = Self::analyze_passenger(
                     &mut state.rng,
-                    &passenger,
-                    &weather,
-                    player_trust,
-                    &guidelines,
-                    &live_exceptions,
-                    &already_detected,
-                    current_time,
+                    &TellDetectionContext {
+                        passenger: &passenger,
+                        weather: &weather,
+                        player_trust,
+                        guidelines: &guidelines,
+                        live_exceptions: &live_exceptions,
+                        already_detected: &already_detected,
+                        current_time,
+                    },
                 );
 
                 // Introduce a false tell for experienced players — at most

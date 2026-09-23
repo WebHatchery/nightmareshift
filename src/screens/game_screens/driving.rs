@@ -379,8 +379,7 @@ pub fn draw_driving(
                 {
                     draw_wrapped_text(
                         &hazard.description,
-                        card.x + 54.0,
-                        card.y + 45.0,
+                        (card.x + 54.0, card.y + 45.0),
                         card.w - 90.0,
                         fonts::SIZE_XS,
                         16.0,

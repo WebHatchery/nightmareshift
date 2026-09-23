@@ -3,6 +3,16 @@
 use crate::data::*;
 use crate::state::*;
 
+/// Deterministic fare inputs shared by the quote and the final meter roll.
+pub struct FareContext<'a> {
+    pub base_fare: u32,
+    pub route: RouteType,
+    pub passenger: &'a Passenger,
+    pub consecutive_streak: Option<&'a RouteStreak>,
+    pub reputation: Option<&'a PassengerReputation>,
+    pub destination_fare_modifier: f32,
+}
+
 /// Result of generating shift rules
 #[derive(Debug, Clone)]
 pub struct ShiftRules {
@@ -429,16 +439,15 @@ impl GameEngine {
     /// rolls each time it is called, so four calls are four samples rather than
     /// four roads. Calling it per route from a draw function would have made the
     /// number on screen flicker every frame.
-    #[allow(clippy::too_many_arguments)]
-    pub fn fare_before_variation(
-        base_fare: u32,
-        route: RouteType,
-        passenger: &Passenger,
-        consecutive_streak: Option<&RouteStreak>,
-        reputation: Option<&PassengerReputation>,
-        constants: &ConstantsData,
-        destination_fare_modifier: f32,
-    ) -> f32 {
+    pub fn fare_before_variation(context: &FareContext<'_>, constants: &ConstantsData) -> f32 {
+        let FareContext {
+            base_fare,
+            route,
+            passenger,
+            consecutive_streak,
+            reputation,
+            destination_fare_modifier,
+        } = *context;
         let route_mult = match route {
             RouteType::Shortcut => constants.route_fares.shortcut,
             RouteType::Normal => constants.route_fares.normal,
@@ -475,23 +484,10 @@ impl GameEngine {
 
     pub fn calculate_fare(
         rng: &mut macroquad_toolkit::rng::SeededRng,
-        base_fare: u32,
-        route: RouteType,
-        passenger: &Passenger,
-        consecutive_streak: Option<&RouteStreak>,
-        reputation: Option<&PassengerReputation>,
+        context: &FareContext<'_>,
         constants: &ConstantsData,
-        destination_fare_modifier: f32,
     ) -> u32 {
-        let fare = Self::fare_before_variation(
-            base_fare,
-            route,
-            passenger,
-            consecutive_streak,
-            reputation,
-            constants,
-            destination_fare_modifier,
-        );
+        let fare = Self::fare_before_variation(context, constants);
 
         let variation = rng.range_f32(-Self::FARE_VARIATION, Self::FARE_VARIATION);
 

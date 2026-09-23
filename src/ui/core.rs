@@ -256,14 +256,14 @@ pub fn draw_glass_button(rect: UiRect, label: &str, accent: Color, enabled: bool
 
 pub fn draw_wrapped_text(
     text: &str,
-    x: f32,
-    mut y: f32,
+    position: (f32, f32),
     max_width: f32,
     size: f32,
     line_height: f32,
     color: Color,
     max_lines: usize,
 ) -> f32 {
+    let (x, mut y) = position;
     let scale = PRESENTATION.with(|value| value.get().text_scale);
     // The shared wrapper measures/draws scaled glyphs, so wrapping must use
     // the corresponding unscaled width. Otherwise 125% text chooses the same

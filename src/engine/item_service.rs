@@ -3,6 +3,14 @@
 use crate::data::*;
 use crate::state::*;
 
+/// Ride outcome used when rolling a passenger's item drop.
+pub struct ItemDropContext<'a> {
+    pub passenger: &'a Passenger,
+    pub route_type: RouteType,
+    pub backstory_known: bool,
+    pub current_time: f64,
+}
+
 /// Item drop result
 #[derive(Debug, Clone)]
 pub struct ItemDrop {
@@ -58,24 +66,30 @@ impl ItemService {
     /// Generate an item drop from a passenger
     pub fn generate_drop(
         rng: &mut macroquad_toolkit::rng::SeededRng,
-        passenger: &Passenger,
-        route_type: RouteType,
-        backstory_known: bool,
-        current_time: f64,
-        constants: &ConstantsData,
-        item_pools: &ItemPools,
-        catalog: &ItemCatalog,
+        context: &ItemDropContext<'_>,
+        data: &GameData,
     ) -> Option<ItemDrop> {
+        let ItemDropContext {
+            passenger,
+            route_type,
+            backstory_known,
+            current_time,
+        } = *context;
         let drop_chance =
-            Self::calculate_drop_chance(passenger, route_type, backstory_known, constants);
+            Self::calculate_drop_chance(passenger, route_type, backstory_known, &data.constants);
 
         if rng.next_f32() > drop_chance {
             return None;
         }
 
         // Determine item based on passenger
-        let item =
-            Self::select_item_for_passenger(rng, passenger, current_time, item_pools, catalog);
+        let item = Self::select_item_for_passenger(
+            rng,
+            passenger,
+            current_time,
+            &data.item_pools,
+            &data.items,
+        );
 
         Some(ItemDrop { item })
     }

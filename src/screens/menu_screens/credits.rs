@@ -66,8 +66,7 @@ pub fn draw_credits() -> UiAction {
         draw_small_caps(title, inner.x, y, fonts::SIZE_SM, colors::ACCENT_GOLD);
         y = draw_wrapped_text(
             body,
-            inner.x,
-            y + 22.0,
+            (inner.x, y + 22.0),
             inner.w,
             fonts::SIZE_SM,
             19.0,

@@ -43,8 +43,7 @@ pub fn draw_game_over(game_state: &GameState, game_data: Option<&GameData>) -> U
         if let Some(ref reason) = game_state.game_over_reason {
             draw_wrapped_text(
                 reason,
-                inner.x,
-                inner.y + 92.0,
+                (inner.x, inner.y + 92.0),
                 inner.w,
                 fonts::SIZE_MD,
                 22.0,
@@ -89,8 +88,7 @@ pub fn draw_game_over(game_state: &GameState, game_data: Option<&GameData>) -> U
         if let Some(ref epilogue) = game_state.epilogue {
             draw_wrapped_text(
                 epilogue,
-                inner.x,
-                inner.y + 256.0,
+                (inner.x, inner.y + 256.0),
                 inner.w,
                 fonts::SIZE_SM,
                 19.0,
@@ -246,8 +244,7 @@ pub fn draw_success(game_state: &GameState, game_data: Option<&GameData>) -> UiA
         if let Some(ref epilogue) = game_state.epilogue {
             draw_wrapped_text(
                 epilogue,
-                inner.x,
-                y + 192.0,
+                (inner.x, y + 192.0),
                 inner.w,
                 fonts::SIZE_SM,
                 19.0,
@@ -306,8 +303,7 @@ fn draw_narrow_game_over(game_state: &GameState, game_data: Option<&GameData>) -
     if let Some(reason) = game_state.game_over_reason.as_ref() {
         draw_wrapped_text(
             reason,
-            panel.x + 12.0,
-            panel.y + 50.0,
+            (panel.x + 12.0, panel.y + 50.0),
             panel.w - 24.0,
             fonts::SIZE_XS,
             11.0,

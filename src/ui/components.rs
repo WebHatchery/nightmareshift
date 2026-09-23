@@ -209,8 +209,7 @@ impl PassengerCard {
 
         y = draw_wrapped_text(
             &passenger.description,
-            inner.x,
-            y,
+            (inner.x, y),
             inner.w,
             fonts::SIZE_SM,
             18.0,
@@ -221,8 +220,7 @@ impl PassengerCard {
         let route = format!("{} -> {}", passenger.pickup, passenger.destination);
         y = draw_wrapped_text(
             &route,
-            inner.x,
-            y,
+            (inner.x, y),
             inner.w,
             fonts::SIZE_SM,
             18.0,
@@ -242,8 +240,7 @@ impl PassengerCard {
             };
             draw_wrapped_text(
                 &preview,
-                inner.x,
-                y,
+                (inner.x, y),
                 inner.w,
                 fonts::SIZE_XS,
                 16.0,
@@ -298,8 +295,7 @@ impl CompletionSummary {
                 let formatted_feedback = format!("\"{}\"", feedback);
                 y = draw_wrapped_text(
                     &formatted_feedback,
-                    right_x,
-                    y,
+                    (right_x, y),
                     right_w,
                     fonts::SIZE_SM,
                     20.0,
@@ -405,8 +401,7 @@ impl CompletionSummary {
 
                 draw_wrapped_text(
                     backstory,
-                    right_x,
-                    y,
+                    (right_x, y),
                     right_w,
                     fonts::SIZE_SM,
                     19.0,

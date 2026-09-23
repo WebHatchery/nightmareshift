@@ -186,8 +186,7 @@ pub fn draw_inventory_modal(game_state: &GameState, game_data: Option<&GameData>
                 if !item.description.is_empty() {
                     draw_wrapped_text(
                         &item.description,
-                        inner.x + 74.0,
-                        y + 75.0,
+                        (inner.x + 74.0, y + 75.0),
                         inner.w - 84.0,
                         fonts::SIZE_XS,
                         14.0,
