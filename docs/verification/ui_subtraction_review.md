@@ -41,3 +41,25 @@ showing the old six-slot HUD and pause metrics after reload, despite the
 served WASM matching the new build. Thus browser interaction results do not
 validate these changes. Touch, resize, 125% text and localized layout review
 remain open. Native evidence is seeded state review, not a played campaign.
+
+## Waiting follow-up (S02)
+
+Replaced the separate wide/compact implementations with one action-focused
+panel. Removed duplicate fuel prose, resource/weather/ride tiles and compact
+summary, Dispatch/Refuel Options headings, and the permanent inventory hint.
+The HUD Inventory button remains. Refuelling now exists at compact sizes,
+with the same skill-adjusted prices and affordability gates as wide mode.
+Low fuel is warned beside refuelling; the last fare still closes stations.
+
+Reviewed updated gameplay and refuelling captures at both sizes. Enabled
+refuel choices and the unaffordable state fit with 48px action heights.
+The captures do not exercise the critical-fuel, cash-out or last-fare states;
+those retain their existing state/action conditions and need interactive
+coverage with the remaining browser review. No capture process remained.
+
+Formatting and source-size checks passed again. Strict Clippy reports the
+same five pre-existing warnings, with none in the changed waiting code.
+The 263-test suite was run once for the first batch; it was not repeated for
+this rendering-only follow-up. Price calculations and action handlers are
+unchanged. Final parameterless publish.ps1 succeeded again: Windows and
+WebGL release builds, packages and preview deployment.

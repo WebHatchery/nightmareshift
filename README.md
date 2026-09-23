@@ -92,3 +92,8 @@ achievement requirements. Existing visible actions retain their input paths.
 
 Capture scene names accept a `_compact` suffix so minimum-size evidence can
 be stored directly beside normal captures in `docs/verification/`.
+
+Waiting uses one shared layout at both review sizes: the next fare/cash-out
+action is primary, skill-adjusted refuel quotes and affordability warnings
+sit together, and low-fuel warnings appear beside those controls. HUD
+Inventory access remains visible. Every waiting action is at least 48px high.
