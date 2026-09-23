@@ -97,3 +97,11 @@ Waiting uses one shared layout at both review sizes: the next fare/cash-out
 action is primary, skill-adjusted refuel quotes and affordability warnings
 sit together, and low-fuel warnings appear beside those controls. HUD
 Inventory access remains visible. Every waiting action is at least 48px high.
+
+Records use a single reading area with Runs/Achievements tabs at both review
+sizes. Complete rows are measured at the active text scale and paged to reserve
+48px Previous, Next and Back controls. Runs retain rank, score, outcome, date,
+passengers, difficulty and violations; achievements retain requirements,
+progress, status and rewards. Switching tabs starts at the first page; resizing
+clamps the displayed page to the available range. No record is intentionally
+truncated or hidden below another collection.

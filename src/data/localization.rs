@@ -124,6 +124,12 @@ pub struct LeaderboardStrings {
     #[serde(rename = "scoreEntry")]
     pub score_entry: String,
     pub details: String,
+    pub previous_page: String,
+    pub next_page: String,
+    pub survived: String,
+    pub lost_shift: String,
+    pub unlocked: String,
+    pub locked: String,
 }
 
 #[derive(Debug, Deserialize, Clone)]

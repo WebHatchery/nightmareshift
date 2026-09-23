@@ -65,6 +65,7 @@ pub struct Game {
     skill_tree_selected: Option<String>,
     almanac_scroll: ScrollArea,
     almanac_selected: Option<u32>,
+    records_view: crate::screens::meta_screens::RecordsView,
     /// When the menu's delete button is armed until, if it is. A first click
     /// arms it and a second inside the window confirms; anything else lets it
     /// lapse. Deleting takes every meta-progression the player has.
@@ -213,6 +214,7 @@ impl Game {
             skill_tree_selected: None,
             almanac_scroll: ScrollArea::new(),
             almanac_selected: None,
+            records_view: crate::screens::meta_screens::RecordsView::default(),
             delete_armed_until: None,
             capture_mode: false,
             ui_capture_scene: None,

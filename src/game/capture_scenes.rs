@@ -473,7 +473,29 @@ impl Game {
                 self.delete_armed_until = Some(get_time() + 3600.0);
                 self.change_screen(Screen::MainMenu);
             }
-            "leaderboard" => {
+            "leaderboard"
+            | "leaderboard_last"
+            | "leaderboard_achievements"
+            | "leaderboard_achievements_last"
+            | "leaderboard_accessible"
+            | "leaderboard_achievements_accessible" => {
+                self.player_stats = PlayerStats::new();
+                self.player_stats.init_achievements();
+                self.player_stats.total_shifts_completed = 4;
+                self.player_stats
+                    .unlock_achievement("first_shift", "2026-07-29".to_string());
+                self.records_view = crate::screens::meta_screens::RecordsView::default();
+                if scene.contains("accessible") {
+                    self.player_stats.accessibility.text_scale_percent = 125;
+                    if let Some(data) = self.game_data.as_mut() {
+                        data.localization = crate::data::loader::try_load_localization_for("es")
+                            .expect("Spanish capture localization");
+                    }
+                }
+                self.records_view.achievements = scene.contains("achievements");
+                if scene.contains("last") {
+                    self.records_view.page = usize::MAX;
+                }
                 let entries = [
                     (1840_u32, 9_u32, 4_u32, 0_u32, true),
                     (1470, 7, 3, 1, true),
@@ -481,6 +503,10 @@ impl Game {
                     (860, 5, 2, 2, false),
                     (410, 3, 1, 1, false),
                     (150, 1, 0, 3, false),
+                    (120, 1, 0, 2, false),
+                    (100, 1, 0, 1, false),
+                    (80, 1, 0, 2, false),
+                    (40, 1, 0, 3, false),
                 ];
                 for (score, rides, difficulty, violations, survived) in entries {
                     self.player_stats.add_leaderboard_entry(LeaderboardEntry {

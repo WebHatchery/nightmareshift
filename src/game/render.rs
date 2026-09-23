@@ -100,9 +100,11 @@ impl Game {
                 &mut self.almanac_scroll,
                 self.almanac_selected,
             ),
-            Screen::Leaderboard => {
-                meta_screens::draw_leaderboard(&self.player_stats, self.game_data.as_ref())
-            }
+            Screen::Leaderboard => meta_screens::draw_leaderboard(
+                &self.player_stats,
+                self.game_data.as_ref(),
+                &self.records_view,
+            ),
             Screen::HelpOptions => {
                 menu_screens::draw_help_options(&self.player_stats, self.tutorial_active)
             }

@@ -20,5 +20,4 @@ at normal and compact sizes. Keep every earned fact and action reachable by touc
 - [ ] S19 — Help: separate handbook and settings disclosure; retain first-use touch instructions, accessibility, backup recovery and Back at every size.
 - [ ] S20 — Skills: remove Selected upgrade, permanent category help and No prerequisite boilerplate; merge duplicate effects without losing exact values, prices, real prerequisites, carrier requirements or purchase/exchange controls.
 - [ ] S21 — Almanac: remove redundant roster/dossier headings; disclose provenance and acquisition totals in history. Keep knowledge, learned facts, next reveal, study price and lore visible; move learning instructions to first use/help.
-- [ ] Records: make all runs and achievements reachable at 960×540; achievements currently fall below the canvas.
-- [ ] UI verification: complete browser/touch, resize, 125% text and localized-label review; add visible Pause and repair compact gameplay omissions identified in the audit.
+- [ ] UI verification: add visible Pause and repair audited compact gameplay omissions; review remaining screens at 125% text and localized labels. Verify physical touch and browser resizing, including host widgets covering controls and inconsistent full-screen scaling (see `docs/verification/records_review.md`).

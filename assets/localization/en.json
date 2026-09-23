@@ -65,7 +65,13 @@
         "noRuns": "No completed shifts yet. Finish a shift to see your scores!",
         "achievements": "Achievements",
         "scoreEntry": "#{} Score: {}",
-        "details": "  {} passengers | Difficulty {} | {} rule violations | {}"
+        "details": "  {} passengers | Difficulty {} | {} rule violations | {}",
+        "previous_page": "Previous",
+        "next_page": "Next",
+        "survived": "Survived",
+        "lost_shift": "Lost Shift",
+        "unlocked": "Unlocked",
+        "locked": "Locked"
       }
     },
     "game": {

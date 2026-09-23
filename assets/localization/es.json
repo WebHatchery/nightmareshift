@@ -62,7 +62,13 @@
         "noRuns": "Aun no hay turnos completos. Termina uno para ver tus puntuaciones.",
         "achievements": "Logros",
         "scoreEntry": "#{} Puntuacion: {}",
-        "details": "  {} pasajeros | Dificultad {} | {} infracciones | {}"
+        "details": "  {} pasajeros | Dificultad {} | {} infracciones | {}",
+        "previous_page": "Anterior",
+        "next_page": "Siguiente",
+        "survived": "Sobrevivio",
+        "lost_shift": "Turno perdido",
+        "unlocked": "Desbloqueado",
+        "locked": "Bloqueado"
       }
     },
     "game": {

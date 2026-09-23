@@ -73,6 +73,8 @@ pub enum UiAction {
     OpenSkillTree,
     OpenAlmanac,
     OpenLeaderboard,
+    SelectRecordsTab(bool),
+    RecordsPage(usize),
     OpenHelpOptions,
     CycleTextScale,
     ToggleHighContrast,

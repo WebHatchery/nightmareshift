@@ -115,6 +115,15 @@ impl Game {
                 self.change_screen(Screen::Almanac);
                 true
             }
+            UiAction::SelectRecordsTab(achievements) => {
+                self.records_view.achievements = *achievements;
+                self.records_view.page = 0;
+                true
+            }
+            UiAction::RecordsPage(page) => {
+                self.records_view.page = *page;
+                true
+            }
             UiAction::OpenLeaderboard => {
                 self.change_screen(Screen::Leaderboard);
                 true
