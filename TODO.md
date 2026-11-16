@@ -1,23 +1,42 @@
-# Remaining work — Nightmare Shift
+# Nightmare Shift TODO
 
-Apply the [screen inventory and retention safeguards](docs/ui_subtraction_audit.md)
-at normal and compact sizes. Keep every earned fact and action reachable by touch.
+Reviewed 2026-11-16 against the current source and project plans. Agent-only work,
+ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
+local builds and agent-driven input; investigation items are not confirmed bugs.
 
-- [ ] S04 — Briefing: deduplicate weather wording; remove Readings and decorative nested borders while preserving every rule, budget and actionable condition.
-- [ ] S05 — Ride offer: put rarity, biography, relationship totals, carried items and associates in a complete passenger inspector. Keep route, quote, needs, usable traits, personal rules, relief and clues visible.
-- [ ] S06 — Routes: remove authored base fare and duplicate identity/route/fuel text; move biography, rarity and location flavour into inspectors. Keep one current target and passenger identity.
-- [ ] S07 — Routes: consolidate unknown-knowledge notices and cost qualifiers. Keep numeric costs, learned risks/preferences, shortages and closures; disclose explanatory prose on tap.
-- [ ] S08 — Routes: remove ride/dialogue age counters; show fresh dialogue briefly, retain unresolved clues, and make older meaningful dialogue inspectable.
-- [ ] S09 — Guidelines: remove duplicate labels and permanent previous-decision text. Expose history with player-facing names and difficulty/tell age in details; retain tells, uncertainty, exceptions and no-tells feedback.
-- [ ] S10 — Events: remove the eyebrow; defer location context unless relevant to the event. Preserve passenger, clues and every choice with risk/ability information.
-- [ ] S11 — Drop-off: replace the timestamped Last leg line with expandable route details; use the impact row as the sole fuel/time summary.
-- [ ] S12 — Drop-off: remove the generic passenger quote; move unlocked backstory to the Almanac and optional flavour into details. Retain fare, impacts, interventions, items and trade results.
-- [ ] S13 — Trading: hide completion content and inactive Continue while an exchange is pending. Restore afterward; retain effects, warnings, wanted-item cues, all exchanges and Decline.
-- [ ] S14 — Inventory: disclose source, rarity and flavour on selection, remove row borders, add Close with shortcut and scrolling. Keep use effects, charges and curse/removal guidance available before use.
-- [ ] S15 — Rules: use compact entries with expandable reasons, complete scrolling and visible Close. Show Accept Tip only at drop-off and Stop Cab only in enabled phases; preserve active cab controls.
-- [ ] S17 — Menu/loading: move lifetime records to Records and language/version metadata to Help/Credits. Preserve progression access and save/load errors.
-- [ ] S18 — Save management: move Delete Save into Help & Options, preserving confirmation and the exact progress-loss warning.
-- [ ] S19 — Help: separate handbook and settings disclosure; retain first-use touch instructions, accessibility, backup recovery and Back at every size.
-- [ ] S20 — Skills: remove Selected upgrade, permanent category help and No prerequisite boilerplate; merge duplicate effects without losing exact values, prices, real prerequisites, carrier requirements or purchase/exchange controls.
-- [ ] S21 — Almanac: remove redundant roster/dossier headings; disclose provenance and acquisition totals in history. Keep knowledge, learned facts, next reveal, study price and lore visible; move learning instructions to first use/help.
-- [ ] UI verification: add visible Pause and repair audited compact gameplay omissions; review remaining screens at 125% text and localized labels. Verify physical touch and browser resizing, including host widgets covering controls and inconsistent full-screen scaling (see `docs/verification/records_review.md`).
+- [ ] **P1 — Restore complete compact gameplay controls.** Add visible Pause and repair the compact
+  omissions recorded in `docs/verification/records_review.md`; use agent browser input to reproduce
+  host-overlay and canvas-scaling problems before changing the shared host or local coordinates.
+
+- [ ] **P1 — Make inventory and Rules independently usable (S14–S15).** Add bounded scrolling and
+  visible Close. Keep charges, effects, curses/removal guidance, active cab controls, and
+  enabled-phase conditions visible; disclose optional source/rarity/explanations on tap.
+
+- [ ] **P1 — Give pending trade choices sole focus (S13).** Hide completed-drop-off content and
+  inactive Continue while exchange is unresolved; preserve every offer, effect, warning, and
+  Decline, then restore the result once the choice resolves.
+
+- [ ] **P2 — Focus briefing, offers, and route choice (S04–S07).** Remove duplicate
+  weather/identity/fuel/route text and decorative nesting. Keep the quoted fare, numeric cost,
+  passenger needs/rules, shortages, closures, learned risks, and usable abilities beside the action;
+  move biography/rarity/flavour to a complete inspector.
+
+- [ ] **P2 — Separate transient dialogue from retained knowledge (S08–S10).** Remove age counters
+  and repeated decision prose, briefly show new dialogue, retain unresolved clues and meaningful
+  history, and keep event choices/risk readable.
+
+- [ ] **P2 — Simplify drop-off without losing consequences (S11–S12).** Use one fuel/time impact
+  summary, put route history in expandable detail, and move unlocked backstory to the Almanac while
+  preserving fares, interventions, items, and trade results.
+
+- [ ] **P2 — Separate recovery, help, and metadata (S17–S19).** Move records to Records and
+  version/language detail to Help/Credits. Put Delete Save behind explicit progress-loss
+  confirmation; retain backup recovery, accessibility, save errors, and Back at every size.
+
+- [ ] **P2 — Focus Skills and Almanac on current decisions (S20–S21).** Remove redundant
+  selected/roster/dossier headings and no-prerequisite boilerplate while preserving exact effects,
+  prices, actual prerequisites, carriers, learned facts, next reveal, and study costs.
+
+- [ ] **P2 — Complete local text and interaction verification.** Exercise the remaining screens with
+  125% text, localized/long labels, resize, and emulated touch. Fix reproduced clipping or incorrect
+  actions and replace equivalent captures; keep the audit's retention safeguards.
