@@ -1,6 +1,7 @@
 use macroquad::prelude::*;
 
 mod actions;
+mod analytics;
 mod capture_scenes;
 mod input;
 mod render;
