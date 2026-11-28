@@ -369,6 +369,7 @@ impl RideService {
                 &data.item_pools,
                 &data.items,
             ) {
+                state.trade_page = 0;
                 state.pending_trade =
                     Some((trade.passenger_name.clone(), trade.offered_item.clone()));
             }

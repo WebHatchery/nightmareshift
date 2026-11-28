@@ -569,7 +569,14 @@ impl Game {
                             .first()
                             .cloned()
                             .unwrap_or_else(|| "Old Key".to_string());
-                        for name in ["Blessed Medallion", "Crumpled Note", wanted.as_str()] {
+                        for name in [
+                            "Blessed Medallion",
+                            "Crumpled Note",
+                            "Old Key",
+                            "Crumpled Note",
+                            "Old Key",
+                            wanted.as_str(),
+                        ] {
                             let item = data.items.create_item(name, &passenger.name, now);
                             self.game_state.inventory.push(item);
                         }

@@ -92,6 +92,7 @@ pub enum UiAction {
     /// Sell surplus lore fragments back for bank balance.
     ExchangeLoreForBank,
     // Trading
+    TradePage(usize),
     AcceptTrade(usize),
     DeclineTrade,
     // Guideline decisions

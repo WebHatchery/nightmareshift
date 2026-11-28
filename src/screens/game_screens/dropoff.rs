@@ -116,26 +116,24 @@ fn draw_pending_trade(
     passenger_name: &str,
     offered_item: &crate::data::InventoryItem,
 ) -> UiAction {
-    // Tradeable items, carrying their real inventory index. The
-    // filter must come before the cap: taking the first three
-    // items and then skipping untradeable ones hid every
-    // tradeable item past index two, and left the player staring
-    // at "select an item" with no buttons when the first three
-    // happened to be bound or cursed.
+    // Preserve inventory indices after filtering so a selected item is the one exchanged.
     let tradeable: Vec<(usize, &crate::data::InventoryItem)> = game_state
         .inventory
         .iter()
         .enumerate()
         .filter(|(_, item)| item.can_be_given_away())
-        .take(3)
         .collect();
 
     // Size the panel to what is in it. It was a fixed height with
     // the decline button pinned at a fixed offset, so a player
     // carrying one tradeable item got a button, then a hand's
     // width of nothing, then Decline.
-    let rows = tradeable.len().max(1) as f32;
-    let panel_h = BUTTONS_TOP + rows * ITEM_ROW_H + DECLINE_GAP + BUTTON_H + 32.0;
+    let page_count = tradeable.len().div_ceil(3).max(1);
+    let page = game_state.trade_page.min(page_count - 1);
+    let visible: Vec<_> = tradeable.iter().skip(page * 3).take(3).collect();
+    let rows = visible.len().max(1) as f32;
+    let navigation_h = if page_count > 1 { 42.0 } else { 0.0 };
+    let panel_h = BUTTONS_TOP + rows * ITEM_ROW_H + navigation_h + DECLINE_GAP + BUTTON_H + 32.0;
     let trade_rect = UiRect::centered_x(screen_width(), 146.0, screen_width().min(460.0), panel_h);
     draw_glass_panel(trade_rect, colors::ACCENT_SKY);
 
@@ -247,7 +245,7 @@ fn draw_pending_trade(
             colors::TEXT_PRIMARY,
         );
 
-        for (slot, (index, item)) in tradeable.iter().enumerate() {
+        for (slot, (index, item)) in visible.iter().enumerate() {
             let is_wanted = wanted.contains(&item.name);
             let label = if is_wanted {
                 format!("{} (wanted)", item.name)
@@ -269,7 +267,34 @@ fn draw_pending_trade(
             }
         }
 
-        let decline_y = btn_y + tradeable.len() as f32 * ITEM_ROW_H + DECLINE_GAP;
+        let navigation_y = btn_y + visible.len() as f32 * ITEM_ROW_H;
+        if page_count > 1 {
+            let labels = &data.localization.ui.meta.leaderboard;
+            if draw_glass_button(
+                UiRect::new(inner.x, navigation_y, 110.0, 34.0),
+                &labels.previous_page,
+                colors::ACCENT_SKY,
+                page > 0,
+            ) {
+                return UiAction::TradePage(page - 1);
+            }
+            draw_ui_text(
+                &format!("{} / {}", page + 1, page_count),
+                center_x - 18.0,
+                navigation_y + 23.0,
+                fonts::SIZE_SM,
+                colors::TEXT_PRIMARY,
+            );
+            if draw_glass_button(
+                UiRect::new(inner.x + inner.w - 110.0, navigation_y, 110.0, 34.0),
+                &labels.next_page,
+                colors::ACCENT_SKY,
+                page + 1 < page_count,
+            ) {
+                return UiAction::TradePage(page + 1);
+            }
+        }
+        let decline_y = navigation_y + navigation_h + DECLINE_GAP;
         if draw_glass_button(
             UiRect::new(center_x - btn_w / 2.0, decline_y, btn_w, BUTTON_H),
             &data.localization.ui.game.trade.decline,

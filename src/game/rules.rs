@@ -544,12 +544,18 @@ impl Game {
     pub(super) fn complete_trade(&mut self, item_idx: usize) {
         // Bail before consuming the offer: a stale index used to take the
         // pending trade and drop the offered item on the floor.
-        if item_idx >= self.game_state.inventory.len() {
+        if !self
+            .game_state
+            .inventory
+            .get(item_idx)
+            .is_some_and(|item| item.can_be_given_away())
+        {
             return;
         }
         let Some((_, offered_item)) = self.game_state.pending_trade.take() else {
             return;
         };
+        self.game_state.trade_page = 0;
 
         let given = self.game_state.inventory.remove(item_idx);
         self.game_state.inventory.push(offered_item);

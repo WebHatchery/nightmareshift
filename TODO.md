@@ -13,9 +13,9 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   enabled-phase conditions visible; disclose optional source/rarity/explanations on tap.
 
 - [ ] **P1 — Give pending trade choices sole focus (S13).** Hide completed-drop-off content and
-  inactive Continue while exchange is unresolved; the desktop trade panel now does this. Make every
-  eligible inventory item reachable beyond the current three-item limit, preserve its effects and
-  warnings, and exercise acceptance and Decline at 1920x1080 before closing this task. Investigate
+  inactive Continue while exchange is unresolved; the desktop trade panel now does this and pages
+  eligible items. Show their effects and warnings, and exercise paging, acceptance and Decline at
+  1920x1080 before closing this task. Investigate
   low contrast in the 1920x1080 trade and completed-trade captures.
 
 - [ ] **P2 — Focus briefing, offers, and route choice (S04–S07).** Remove duplicate

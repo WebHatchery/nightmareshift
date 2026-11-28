@@ -466,6 +466,8 @@ pub struct GameState {
     /// drop-off is not the same as having obeyed.
     pub violations_at_ride_start: u32,
     pub pending_trade: Option<(String, InventoryItem)>, // (passenger_name, offered_item)
+    #[serde(skip)]
+    pub trade_page: usize,
     /// What the last swap did, for the drop-off screen to say out loud.
     ///
     /// Completing a trade wrote its result into `current_dialogue`, which only
@@ -573,6 +575,7 @@ impl GameState {
             curse_danger_bonus: 0,
             violations_at_ride_start: 0,
             pending_trade: None,
+            trade_page: 0,
             trade_outcome: None,
             current_dialogue: None,
             consequence_notes: Vec::new(),

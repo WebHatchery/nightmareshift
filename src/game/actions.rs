@@ -259,6 +259,14 @@ impl Game {
                     self.perform_rule_action(action_key.clone());
                 }
             }
+            UiAction::TradePage(page) => {
+                if self.screen == Screen::Game
+                    && self.game_state.game_phase == GamePhase::DropOff
+                    && self.game_state.pending_trade.is_some()
+                {
+                    self.game_state.trade_page = *page;
+                }
+            }
             UiAction::AcceptTrade(index) => {
                 if self.screen == Screen::Game && self.game_state.game_phase == GamePhase::DropOff {
                     self.complete_trade(*index);
@@ -267,6 +275,7 @@ impl Game {
             UiAction::DeclineTrade => {
                 if self.screen == Screen::Game && self.game_state.game_phase == GamePhase::DropOff {
                     self.game_state.pending_trade = None;
+                    self.game_state.trade_page = 0;
                 }
             }
             UiAction::FollowGuideline => self.decide_guideline(GuidelineAction::Follow),
