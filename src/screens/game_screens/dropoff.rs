@@ -26,6 +26,13 @@ pub fn draw_dropoff(game_state: &GameState, game_data: Option<&GameData>) -> UiA
         return draw_narrow_dropoff(game_state, game_data);
     }
 
+    if let Some((passenger_name, offered_item)) = &game_state.pending_trade {
+        if let Some(data) = game_data {
+            return draw_pending_trade(game_state, data, passenger_name, offered_item);
+        }
+        return UiAction::None;
+    }
+
     if let Some(ref completion) = game_state.last_ride_completion {
         let rect_w = (screen_width() - 140.0).min(880.0);
         let rect_h =
@@ -98,201 +105,196 @@ pub fn draw_dropoff(game_state: &GameState, game_data: Option<&GameData>) -> UiA
             );
         }
 
-        // Show trade offer if available
-        if let Some((ref passenger_name, ref offered_item)) = game_state.pending_trade {
-            if let Some(data) = game_data {
-                draw_rectangle(
-                    0.0,
-                    0.0,
-                    screen_width(),
-                    screen_height(),
-                    Color::new(0.0, 0.0, 0.0, 0.50),
-                );
-                // Tradeable items, carrying their real inventory index. The
-                // filter must come before the cap: taking the first three
-                // items and then skipping untradeable ones hid every
-                // tradeable item past index two, and left the player staring
-                // at "select an item" with no buttons when the first three
-                // happened to be bound or cursed.
-                let tradeable: Vec<(usize, &crate::data::InventoryItem)> = game_state
-                    .inventory
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, item)| item.can_be_given_away())
-                    .take(3)
-                    .collect();
+        return completion_action;
+    }
+    UiAction::None
+}
 
-                // Size the panel to what is in it. It was a fixed height with
-                // the decline button pinned at a fixed offset, so a player
-                // carrying one tradeable item got a button, then a hand's
-                // width of nothing, then Decline.
-                let rows = tradeable.len().max(1) as f32;
-                let panel_h = BUTTONS_TOP + rows * ITEM_ROW_H + DECLINE_GAP + BUTTON_H + 32.0;
-                let trade_rect =
-                    UiRect::centered_x(screen_width(), 146.0, screen_width().min(460.0), panel_h);
-                draw_glass_panel(trade_rect, colors::ACCENT_SKY);
+fn draw_pending_trade(
+    game_state: &GameState,
+    data: &GameData,
+    passenger_name: &str,
+    offered_item: &crate::data::InventoryItem,
+) -> UiAction {
+    // Tradeable items, carrying their real inventory index. The
+    // filter must come before the cap: taking the first three
+    // items and then skipping untradeable ones hid every
+    // tradeable item past index two, and left the player staring
+    // at "select an item" with no buttons when the first three
+    // happened to be bound or cursed.
+    let tradeable: Vec<(usize, &crate::data::InventoryItem)> = game_state
+        .inventory
+        .iter()
+        .enumerate()
+        .filter(|(_, item)| item.can_be_given_away())
+        .take(3)
+        .collect();
 
-                let inner = trade_rect.inset(spacing::PADDING_MD);
+    // Size the panel to what is in it. It was a fixed height with
+    // the decline button pinned at a fixed offset, so a player
+    // carrying one tradeable item got a button, then a hand's
+    // width of nothing, then Decline.
+    let rows = tradeable.len().max(1) as f32;
+    let panel_h = BUTTONS_TOP + rows * ITEM_ROW_H + DECLINE_GAP + BUTTON_H + 32.0;
+    let trade_rect = UiRect::centered_x(screen_width(), 146.0, screen_width().min(460.0), panel_h);
+    draw_glass_panel(trade_rect, colors::ACCENT_SKY);
 
-                draw_ui_text(
-                    &data.localization.ui.game.trade.title,
-                    inner.x,
-                    inner.y + 24.0,
-                    fonts::SIZE_LG,
-                    colors::ACCENT_SKY,
-                );
+    let inner = trade_rect.inset(spacing::PADDING_MD);
 
-                // Message
-                let msg = data
-                    .localization
-                    .ui
-                    .game
-                    .trade
-                    .wants_to_trade
-                    .replace("{}", passenger_name);
-                draw_ui_text(
-                    &msg,
-                    inner.x,
-                    inner.y + 50.0,
-                    fonts::SIZE_MD,
-                    colors::TEXT_PRIMARY,
-                );
+    draw_ui_text(
+        &data.localization.ui.game.trade.title,
+        inner.x,
+        inner.y + 24.0,
+        fonts::SIZE_LG,
+        colors::ACCENT_SKY,
+    );
 
-                // Offered item
-                let rarity_color = match offered_item.rarity {
-                    Rarity::Common => colors::TEXT_MUTED,
-                    Rarity::Uncommon => colors::ACCENT_SKY,
-                    Rarity::Rare => Color::from_hex(0x87CEEB),
-                    Rarity::Legendary => colors::ACCENT_WARNING,
-                };
+    // Message
+    let msg = data
+        .localization
+        .ui
+        .game
+        .trade
+        .wants_to_trade
+        .replace("{}", passenger_name);
+    draw_ui_text(
+        &msg,
+        inner.x,
+        inner.y + 50.0,
+        fonts::SIZE_MD,
+        colors::TEXT_PRIMARY,
+    );
 
-                let offer_text = data
-                    .localization
-                    .ui
-                    .game
-                    .trade
-                    .offering
-                    .replace("{}", &offered_item.name);
-                draw_ui_text(
-                    &offer_text,
-                    inner.x,
-                    inner.y + 76.0,
-                    fonts::SIZE_MD,
-                    rarity_color,
-                );
+    // Offered item
+    let rarity_color = match offered_item.rarity {
+        Rarity::Common => colors::TEXT_MUTED,
+        Rarity::Uncommon => colors::ACCENT_SKY,
+        Rarity::Rare => Color::from_hex(0x87CEEB),
+        Rarity::Legendary => colors::ACCENT_WARNING,
+    };
 
-                // What is being handed over. The offer named the item and
-                // coloured it by rarity, which says how scarce it is and
-                // nothing about what it does — so a cursed gift and a
-                // protective one looked alike. The authored description is
-                // the diegetic warning: it hints rather than labels.
-                if !offered_item.description.is_empty() {
-                    draw_wrapped_text(
-                        &offered_item.description,
-                        (inner.x, inner.y + 94.0),
-                        inner.w,
-                        fonts::SIZE_XS,
-                        15.0,
-                        colors::TEXT_SECONDARY,
-                        2,
-                    );
-                }
+    let offer_text = data
+        .localization
+        .ui
+        .game
+        .trade
+        .offering
+        .replace("{}", &offered_item.name);
+    draw_ui_text(
+        &offer_text,
+        inner.x,
+        inner.y + 76.0,
+        fonts::SIZE_MD,
+        rarity_color,
+    );
 
-                // Name what this passenger actually wants. `wantedItems` is
-                // authored per passenger and already decides whether a trade is
-                // offered at all; without showing it the player is picking
-                // blind and the data only ever works behind their back.
-                let wanted: &[String] = game_state
-                    .current_passenger
-                    .as_ref()
-                    .map(|p| p.wanted_items.as_slice())
-                    .unwrap_or(&[]);
-                let wants_text = if wanted.is_empty() {
-                    data.localization.ui.game.trade.any_item.clone()
-                } else {
-                    format!("They are looking for: {}", wanted.join(", "))
-                };
-                draw_wrapped_text(
-                    &wants_text,
-                    (inner.x, inner.y + 132.0),
-                    inner.w,
-                    fonts::SIZE_SM,
-                    16.0,
-                    if wanted.is_empty() {
-                        colors::TEXT_MUTED
-                    } else {
-                        colors::ACCENT_GOLD
-                    },
-                    2,
-                );
+    // What is being handed over. The offer named the item and
+    // coloured it by rarity, which says how scarce it is and
+    // nothing about what it does — so a cursed gift and a
+    // protective one looked alike. The authored description is
+    // the diegetic warning: it hints rather than labels.
+    if !offered_item.description.is_empty() {
+        draw_wrapped_text(
+            &offered_item.description,
+            (inner.x, inner.y + 94.0),
+            inner.w,
+            fonts::SIZE_XS,
+            15.0,
+            colors::TEXT_SECONDARY,
+            2,
+        );
+    }
 
-                // Buttons
-                let btn_y = inner.y + BUTTONS_TOP;
-                let btn_w = 200.0;
-                let center_x = screen_width() / 2.0;
-
-                if !tradeable.is_empty() {
-                    draw_ui_text(
-                        &data.localization.ui.game.trade.select,
-                        inner.x,
-                        btn_y - 20.0,
-                        fonts::SIZE_SM,
-                        colors::TEXT_PRIMARY,
-                    );
-
-                    for (slot, (index, item)) in tradeable.iter().enumerate() {
-                        let is_wanted = wanted.contains(&item.name);
-                        let label = if is_wanted {
-                            format!("{} (wanted)", item.name)
-                        } else {
-                            item.name.clone()
-                        };
-                        let item_btn_y = btn_y + (slot as f32 * ITEM_ROW_H);
-                        if draw_glass_button(
-                            UiRect::new(center_x - btn_w / 2.0, item_btn_y, btn_w, 35.0),
-                            &label,
-                            if is_wanted {
-                                colors::ACCENT_GOLD
-                            } else {
-                                colors::ACCENT_SKY
-                            },
-                            true,
-                        ) {
-                            return UiAction::AcceptTrade(*index);
-                        }
-                    }
-
-                    let decline_y = btn_y + tradeable.len() as f32 * ITEM_ROW_H + DECLINE_GAP;
-                    if draw_glass_button(
-                        UiRect::new(center_x - btn_w / 2.0, decline_y, btn_w, BUTTON_H),
-                        &data.localization.ui.game.trade.decline,
-                        colors::ACCENT_DANGER,
-                        true,
-                    ) {
-                        return UiAction::DeclineTrade;
-                    }
-                } else {
-                    // Nothing tradeable to offer — inventory may still hold
-                    // bound items like the Blessed Medallion.
-                    draw_ui_text(
-                        &data.localization.ui.game.trade.empty,
-                        inner.x,
-                        btn_y,
-                        fonts::SIZE_SM,
-                        colors::ACCENT_WARNING,
-                    );
-                    if draw_glass_button(
-                        UiRect::new(center_x - btn_w / 2.0, btn_y + 30.0, btn_w, BUTTON_H),
-                        &data.localization.ui.common.continue_text,
-                        colors::ACCENT_SKY,
-                        true,
-                    ) {
-                        return UiAction::DeclineTrade;
-                    }
-                }
-            }
+    // Name what this passenger actually wants. `wantedItems` is
+    // authored per passenger and already decides whether a trade is
+    // offered at all; without showing it the player is picking
+    // blind and the data only ever works behind their back.
+    let wanted: &[String] = game_state
+        .current_passenger
+        .as_ref()
+        .map(|p| p.wanted_items.as_slice())
+        .unwrap_or(&[]);
+    let wants_text = if wanted.is_empty() {
+        data.localization.ui.game.trade.any_item.clone()
+    } else {
+        format!("They are looking for: {}", wanted.join(", "))
+    };
+    draw_wrapped_text(
+        &wants_text,
+        (inner.x, inner.y + 132.0),
+        inner.w,
+        fonts::SIZE_SM,
+        16.0,
+        if wanted.is_empty() {
+            colors::TEXT_MUTED
         } else {
-            return completion_action;
+            colors::ACCENT_GOLD
+        },
+        2,
+    );
+
+    // Buttons
+    let btn_y = inner.y + BUTTONS_TOP;
+    let btn_w = 200.0;
+    let center_x = screen_width() / 2.0;
+
+    if !tradeable.is_empty() {
+        draw_ui_text(
+            &data.localization.ui.game.trade.select,
+            inner.x,
+            btn_y - 20.0,
+            fonts::SIZE_SM,
+            colors::TEXT_PRIMARY,
+        );
+
+        for (slot, (index, item)) in tradeable.iter().enumerate() {
+            let is_wanted = wanted.contains(&item.name);
+            let label = if is_wanted {
+                format!("{} (wanted)", item.name)
+            } else {
+                item.name.clone()
+            };
+            let item_btn_y = btn_y + (slot as f32 * ITEM_ROW_H);
+            if draw_glass_button(
+                UiRect::new(center_x - btn_w / 2.0, item_btn_y, btn_w, 35.0),
+                &label,
+                if is_wanted {
+                    colors::ACCENT_GOLD
+                } else {
+                    colors::ACCENT_SKY
+                },
+                true,
+            ) {
+                return UiAction::AcceptTrade(*index);
+            }
+        }
+
+        let decline_y = btn_y + tradeable.len() as f32 * ITEM_ROW_H + DECLINE_GAP;
+        if draw_glass_button(
+            UiRect::new(center_x - btn_w / 2.0, decline_y, btn_w, BUTTON_H),
+            &data.localization.ui.game.trade.decline,
+            colors::ACCENT_DANGER,
+            true,
+        ) {
+            return UiAction::DeclineTrade;
+        }
+    } else {
+        // Nothing tradeable to offer — inventory may still hold
+        // bound items like the Blessed Medallion.
+        draw_ui_text(
+            &data.localization.ui.game.trade.empty,
+            inner.x,
+            btn_y,
+            fonts::SIZE_SM,
+            colors::ACCENT_WARNING,
+        );
+        if draw_glass_button(
+            UiRect::new(center_x - btn_w / 2.0, btn_y + 30.0, btn_w, BUTTON_H),
+            &data.localization.ui.common.continue_text,
+            colors::ACCENT_SKY,
+            true,
+        ) {
+            return UiAction::DeclineTrade;
         }
     }
     UiAction::None

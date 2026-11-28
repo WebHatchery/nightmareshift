@@ -13,8 +13,10 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   enabled-phase conditions visible; disclose optional source/rarity/explanations on tap.
 
 - [ ] **P1 — Give pending trade choices sole focus (S13).** Hide completed-drop-off content and
-  inactive Continue while exchange is unresolved; preserve every offer, effect, warning, and
-  Decline, then restore the result once the choice resolves.
+  inactive Continue while exchange is unresolved; the desktop trade panel now does this. Make every
+  eligible inventory item reachable beyond the current three-item limit, preserve its effects and
+  warnings, and exercise acceptance and Decline at 1920x1080 before closing this task. Investigate
+  low contrast in the 1920x1080 trade and completed-trade captures.
 
 - [ ] **P2 — Focus briefing, offers, and route choice (S04–S07).** Remove duplicate
   weather/identity/fuel/route text and decorative nesting. Keep the quoted fare, numeric cost,
@@ -38,5 +40,5 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   prices, actual prerequisites, carriers, learned facts, next reveal, and study costs.
 
 - [ ] **P2 — Complete local text and interaction verification.** Exercise the remaining screens with
-  125% text, localized/long labels, resize, and emulated touch. Fix reproduced clipping or incorrect
+  125% text, localized/long labels, and emulated touch at 1920x1080. Fix reproduced clipping or incorrect
   actions and replace equivalent captures; keep the audit's retention safeguards.

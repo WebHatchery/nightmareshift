@@ -18,6 +18,11 @@ Complete the night without breaking the wrong rule, running dry, or letting a da
 
 ## Controls
 
+At drop-off, a pending exchange takes the screen until the driver chooses an
+item or declines. The passenger's offer, its description and wanted items sit
+with the choices; the ride receipt and Continue return after the exchange.
+The trade panel is reviewed at 1920×1080 with visible pointer and touch actions.
+
 Every decision has a visible button, so the complete loop is playable by
 mouse or touch. Keyboard shortcuts mirror those controls when convenient.
 
