@@ -5,10 +5,12 @@
 //! still play every decision path.
 
 use crate::screens::Screen;
-use crate::state::{AccessibilitySettings, GameState, NeedStage};
+use crate::state::{GameState, NeedStage};
 use macroquad::audio::{play_sound, set_sound_volume, stop_sound, PlaySoundParams, Sound};
 use macroquad_toolkit::assets::AssetPack;
 use macroquad_toolkit::audio::load_sound_from_pack_or_file;
+use macroquad_toolkit::audio::{group_volume, AudioGroup};
+use macroquad_toolkit::settings::GameSettings;
 use std::collections::{HashMap, HashSet};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -99,8 +101,9 @@ impl AudioMixer {
         }
     }
 
-    fn volume(settings: &AccessibilitySettings, channel: u8) -> f32 {
-        settings.master_volume as f32 / 100.0 * channel as f32 / 100.0
+    /// A channel's level from the shared settings page.
+    fn volume(settings: &GameSettings, group: AudioGroup) -> f32 {
+        group_volume(settings, group, true)
     }
 
     fn set_loop(&mut self, cue: Cue, wanted: bool, volume: f32) {
@@ -142,24 +145,19 @@ impl AudioMixer {
     /// Short UI feedback uses the same effects channel as authored stingers,
     /// and remains optional because captions and button state carry the
     /// meaning even when sound is muted or unavailable.
-    pub fn play_ui_feedback(&self, confirm: bool, settings: &AccessibilitySettings) {
+    pub fn play_ui_feedback(&self, confirm: bool, settings: &GameSettings) {
         let cue = if confirm { Cue::Success } else { Cue::Warning };
-        self.play(cue, Self::volume(settings, settings.effects_volume) * 0.22);
+        self.play(cue, Self::volume(settings, AudioGroup::Sfx) * 0.22);
     }
 
     /// Keep layered ambience aligned with current weather and need, then drain
     /// the one-shot cue queue. Audio conveys state already shown by meters,
     /// reactions and captions; it never owns a rule or required fact alone.
-    pub fn sync(
-        &mut self,
-        screen: Screen,
-        state: &mut GameState,
-        settings: &AccessibilitySettings,
-    ) {
+    pub fn sync(&mut self, screen: Screen, state: &mut GameState, settings: &GameSettings) {
         let in_shift = screen == Screen::Game;
-        let ambience = Self::volume(settings, settings.ambience_volume);
-        let music = Self::volume(settings, settings.music_volume);
-        let effects = Self::volume(settings, settings.effects_volume);
+        let ambience = Self::volume(settings, AudioGroup::Ambience);
+        let music = Self::volume(settings, AudioGroup::Music);
+        let effects = Self::volume(settings, AudioGroup::Sfx);
         self.set_loop(Cue::Engine, in_shift, ambience * 0.28);
 
         let wet = matches!(

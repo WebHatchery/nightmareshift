@@ -4,7 +4,7 @@ impl Game {
     pub fn analytics_run_state(&self) -> macroquad_toolkit::analytics::RunState {
         use macroquad_toolkit::analytics::RunState;
         match self.screen {
-            Screen::Game if self.overlays.pause => RunState::Paused,
+            Screen::Game if macroquad_toolkit::menu::is_open() => RunState::Paused,
             Screen::Game => RunState::Playing { mode: "shift" },
             Screen::GameOver => RunState::Finished {
                 outcome: "lost",

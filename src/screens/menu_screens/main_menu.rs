@@ -25,9 +25,13 @@ struct DesktopMenuLayout {
 impl DesktopMenuLayout {
     fn new(scale: f32, title_x: f32, title_y: f32, resume: bool, has_save: bool) -> Self {
         let menu_w = (screen_width() * 0.36).clamp(230.0, 380.0);
-        let menu_h = (62.0 * scale).clamp(38.0, 62.0);
         let gap = (12.0 * scale).clamp(6.0, 12.0);
-        let menu_items = 8.0 + f32::from(has_save) + f32::from(resume);
+        let menu_items = 10.0 + f32::from(has_save) + f32::from(resume);
+        let min_menu_y = title_y + 86.0 * scale;
+        // Shrink the rows when the full list would run off the bottom.
+        let fit_h =
+            (screen_height() - min_menu_y - 16.0 * scale - gap * (menu_items - 1.0)) / menu_items;
+        let menu_h = (62.0 * scale).min(fit_h).clamp(38.0, 62.0);
         let total_menu_h = menu_h * menu_items + gap * (menu_items - 1.0);
         let right_margin = 46.0 * scale;
         let taxi_clear_x = screen_width() * 0.36 + (28.0 * scale).clamp(14.0, 28.0);
@@ -40,7 +44,6 @@ impl DesktopMenuLayout {
         } else {
             base_menu_x
         };
-        let min_menu_y = title_y + 86.0 * scale;
         let max_menu_y = (screen_height() - total_menu_h - 54.0 * scale).max(min_menu_y);
         let menu_y = (screen_height() * 0.38).max(min_menu_y).min(max_menu_y);
 
@@ -426,6 +429,26 @@ fn draw_info_commands(layout: &DesktopMenuLayout, data: &GameData) -> Option<UiA
     ) {
         return Some(UiAction::OpenCredits);
     }
+    if draw_menu_command(
+        layout.rect(8.0 + layout.resume_offset),
+        "book",
+        "Settings",
+        "Volume and display",
+        colors::TEXT_SECONDARY,
+        layout.scale,
+    ) {
+        return Some(UiAction::OpenSharedSettings);
+    }
+    if draw_menu_command(
+        layout.rect(9.0 + layout.resume_offset),
+        "book",
+        "Exit Game",
+        "Clock out for the night",
+        colors::TEXT_SECONDARY,
+        layout.scale,
+    ) {
+        return Some(UiAction::ExitGame);
+    }
     None
 }
 
@@ -447,7 +470,7 @@ fn draw_delete_command(
         ("Delete Save", "Reset Progress", colors::ACCENT_DANGER)
     };
     draw_menu_command(
-        layout.rect(8.0 + layout.resume_offset),
+        layout.rect(10.0 + layout.resume_offset),
         "delete",
         label,
         detail,
@@ -563,6 +586,12 @@ fn narrow_commands(
         ("SCORES", UiAction::OpenLeaderboard, colors::TEXT_SECONDARY),
         ("HELP", UiAction::OpenHelpOptions, colors::ACCENT_SKY),
         ("CREDITS", UiAction::OpenCredits, colors::TEXT_SECONDARY),
+        (
+            "SETTINGS",
+            UiAction::OpenSharedSettings,
+            colors::TEXT_SECONDARY,
+        ),
+        ("EXIT", UiAction::ExitGame, colors::TEXT_SECONDARY),
     ]);
     if Persistence::save_exists() {
         let label = if delete_armed { "CONFIRM" } else { "DELETE" };

@@ -463,7 +463,7 @@ impl Game {
                 self.game_state.rides_completed = 4;
                 self.game_state.time_remaining = 233;
                 self.game_state.fuel = 61.0;
-                self.overlays.pause = true;
+                macroquad_toolkit::menu::open();
             }
             // The menu with the delete button already armed, so the warning
             // state is visible without a click.

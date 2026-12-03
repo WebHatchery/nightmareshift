@@ -9,13 +9,10 @@ use crate::screens::Screen;
 use crate::ui::UiAction;
 
 impl Game {
-    /// Which modal overlay is eating input this frame, if any. The pause
-    /// menu wins over the panels because opening it closes them.
+    /// Which modal overlay is eating input this frame, if any.
     pub(crate) fn active_overlay(&self) -> Overlay {
         if self.screen != Screen::Game {
             Overlay::None
-        } else if self.overlays.pause {
-            Overlay::Pause
         } else if self.overlays.rules || self.overlays.inventory {
             Overlay::Panel
         } else {
@@ -32,7 +29,7 @@ impl Game {
             if is_key_pressed(KeyCode::Backspace) {
                 self.handle_ui_action(UiAction::EraseSeedDigit);
             }
-            if is_key_pressed(KeyCode::Escape) {
+            if macroquad_toolkit::menu::take_escape() {
                 self.handle_ui_action(UiAction::CancelSeedEntry);
             }
             if is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::KpEnter) {

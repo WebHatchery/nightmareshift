@@ -7,15 +7,6 @@ use crate::screens::Screen;
 use crate::state::*;
 use crate::ui::UiAction;
 
-fn cycle_volume(value: u8) -> u8 {
-    match value {
-        0..=25 => 50,
-        26..=50 => 80,
-        51..=80 => 100,
-        _ => 0,
-    }
-}
-
 impl Game {
     /// Route a UI action to the focused state owner.
     pub fn handle_ui_action(&mut self, action: UiAction) {
@@ -46,8 +37,7 @@ impl Game {
                 | UiAction::OpenCredits
         );
         if !matches!(action, UiAction::None) {
-            self.audio
-                .play_ui_feedback(feedback, &self.player_stats.accessibility);
+            self.audio.play_ui_feedback(feedback, &self.shared_settings);
         }
     }
 
@@ -196,15 +186,33 @@ impl Game {
                 | Screen::Leaderboard
                 | Screen::Credits
                 | Screen::Briefing
-        ) || (self.screen == Screen::Game && self.overlays.pause);
+        );
         if can_leave {
-            if self.screen == Screen::Game && self.overlays.pause {
-                self.resume_available = false;
-                self.save_stats();
-            }
             self.overlays.close_all();
             self.return_to_menu();
         }
+    }
+
+    /// The shared menu's Exit to Menu: keep the night as a checkpoint so
+    /// Resume Run picks it up.
+    pub(crate) fn exit_shift_to_menu(&mut self) {
+        if self.screen == Screen::Game {
+            self.save_run_checkpoint();
+        }
+        self.overlays.close_all();
+        self.return_to_menu();
+    }
+
+    /// Walking out mid-shift without ending it: the night pays no bank, no
+    /// lore, no leaderboard entry and no stats, and cannot be resumed.
+    pub(crate) fn abandon_night(&mut self) {
+        if self.screen != Screen::Game {
+            return;
+        }
+        self.resume_available = false;
+        self.save_stats();
+        self.overlays.close_all();
+        self.return_to_menu();
     }
 
     fn try_again_from_outcome(&mut self) {
@@ -249,6 +257,8 @@ impl Game {
                 }
             }
             UiAction::TogglePauseMenu => self.toggle_pause_action(),
+            UiAction::OpenSharedSettings => macroquad_toolkit::menu::open_settings(),
+            UiAction::ExitGame => macroquad_toolkit::menu::quit_game(),
             UiAction::UseItem(index) => {
                 if self.screen == Screen::Game && *index < self.game_state.inventory.len() {
                     self.use_item(*index);
@@ -348,12 +358,9 @@ impl Game {
         if self.screen != Screen::Game {
             return;
         }
-        self.overlays.pause = !self.overlays.pause;
-        if self.overlays.pause {
-            self.overlays.rules = false;
-            self.overlays.inventory = false;
-            self.save_run_checkpoint();
-        }
+        self.overlays.close_all();
+        self.save_run_checkpoint();
+        macroquad_toolkit::menu::open();
     }
 
     fn decide_guideline(&mut self, action: GuidelineAction) {
@@ -379,20 +386,6 @@ impl Game {
             }
             UiAction::CycleBrightness => accessibility.cycle_brightness(),
             UiAction::ToggleCaptions => accessibility.captions = !accessibility.captions,
-            UiAction::ToggleFullscreen => {
-                accessibility.fullscreen = !accessibility.fullscreen;
-                macroquad::window::set_fullscreen(accessibility.fullscreen);
-            }
-            UiAction::CycleMasterVolume => accessibility.cycle_master_volume(),
-            UiAction::CycleAmbienceVolume => {
-                accessibility.ambience_volume = cycle_volume(accessibility.ambience_volume)
-            }
-            UiAction::CycleMusicVolume => {
-                accessibility.music_volume = cycle_volume(accessibility.music_volume)
-            }
-            UiAction::CycleEffectsVolume => {
-                accessibility.effects_volume = cycle_volume(accessibility.effects_volume)
-            }
             UiAction::CycleLanguage => {
                 accessibility.cycle_language();
                 self.reload_localization();

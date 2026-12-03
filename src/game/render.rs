@@ -175,12 +175,6 @@ impl Game {
             draw_glitch_effect(glitch_intensity * 0.5);
         }
 
-        if self.overlays.pause && self.screen == Screen::Game {
-            if let Some(pause_action) = self.draw_pause_menu() {
-                return pause_action;
-            }
-        }
-
         self.draw_audio_reaction();
         self.draw_audio_caption();
 
@@ -235,102 +229,6 @@ impl Game {
             return status_action;
         }
         phase_action
-    }
-
-    fn draw_pause_menu(&self) -> Option<UiAction> {
-        draw_rectangle(
-            0.0,
-            0.0,
-            screen_width(),
-            screen_height(),
-            Color::new(0.0, 0.0, 0.0, 0.72),
-        );
-        draw_rectangle(
-            0.0,
-            0.0,
-            screen_width(),
-            screen_height(),
-            Color::new(0.02, 0.025, 0.030, 0.18),
-        );
-
-        let panel = UiRect::centered_x(
-            screen_width(),
-            (screen_height() - 340.0) / 2.0,
-            screen_width().min(520.0),
-            340.0,
-        );
-        draw_glass_panel(panel, colors::BORDER);
-        let inner = panel.inset(spacing::PADDING_LG);
-
-        draw_ui_text(
-            "PAUSED",
-            inner.x,
-            inner.y + 36.0,
-            fonts::SIZE_XXL,
-            colors::CAB_YELLOW,
-        );
-        let action_y = inner.y + 76.0;
-        let resume_label = format!(
-            "Resume ({})",
-            self.player_stats.accessibility.key_bindings.pause
-        );
-        if draw_glass_button(
-            UiRect::new(inner.x, action_y, inner.w, 48.0),
-            &resume_label,
-            colors::CAB_YELLOW,
-            true,
-        ) {
-            return Some(UiAction::TogglePauseMenu);
-        }
-
-        if draw_glass_button(
-            UiRect::new(inner.x, action_y + 62.0, inner.w, 48.0),
-            "Help & Options",
-            colors::ACCENT_SKY,
-            true,
-        ) {
-            return Some(UiAction::OpenHelpOptions);
-        }
-
-        // Walking out mid-shift calls `return_to_menu` and nothing else: no
-        // `end_shift`, so the night pays no bank, no lore, no leaderboard
-        // entry and no stats. That is a defensible way for abandoning a run
-        // to work, but the button said only "Return to Menu" and the player
-        // had no way to know what it cost.
-        if draw_glass_button(
-            UiRect::new(inner.x, action_y + 124.0, inner.w, 48.0),
-            "Abandon Night",
-            colors::ACCENT_DANGER,
-            true,
-        ) {
-            return Some(UiAction::ReturnToMenu);
-        }
-
-        let forfeit = if self.game_state.earnings > 0 {
-            format!(
-                "Forfeits ${} and everything this night would have banked.",
-                self.game_state.earnings
-            )
-        } else {
-            "Nothing earned yet. The night is forfeit either way.".to_string()
-        };
-        draw_small_caps(
-            &forfeit,
-            inner.x,
-            action_y + 194.0,
-            fonts::SIZE_XS,
-            colors::TEXT_MUTED,
-        );
-
-        draw_rectangle(
-            panel.x,
-            panel.bottom() - 1.0,
-            panel.w,
-            1.0,
-            Color::new(0.95, 0.58, 0.08, 0.55),
-        );
-
-        None
     }
 
     fn draw_audio_reaction(&self) {

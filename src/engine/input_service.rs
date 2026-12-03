@@ -14,7 +14,6 @@ pub enum Overlay {
     None,
     /// The rules panel or the inventory modal.
     Panel,
-    Pause,
 }
 
 /// Input service structure
@@ -49,11 +48,6 @@ impl InputService {
                     actions.push(UiAction::ReturnToMenu);
                 }
             }
-            Screen::Game if overlay == Overlay::Pause => {
-                if Self::binding_pressed(&bindings.pause, KeyCode::Escape) {
-                    actions.push(UiAction::TogglePauseMenu);
-                }
-            }
             Screen::Game if overlay == Overlay::Panel => {
                 if is_key_pressed(KeyCode::R) {
                     actions.push(UiAction::ToggleRules);
@@ -63,7 +57,7 @@ impl InputService {
                 }
                 // ESC over a panel opens the pause menu, which closes the
                 // panels.
-                if is_key_pressed(KeyCode::Escape) {
+                if macroquad_toolkit::menu::take_escape() {
                     actions.push(UiAction::TogglePauseMenu);
                 }
                 // The rules panel draws the cab controls as key-labelled
@@ -81,7 +75,7 @@ impl InputService {
                 // ESC pauses in every phase. It used to decline during
                 // RideRequest, leaving that the one phase the shift could
                 // not be paused from.
-                if is_key_pressed(KeyCode::Escape) {
+                if macroquad_toolkit::menu::take_escape() {
                     actions.push(UiAction::TogglePauseMenu);
                 }
 
@@ -165,15 +159,15 @@ impl InputService {
                 }
             }
             Screen::SkillTree | Screen::Almanac | Screen::Leaderboard
-                if is_key_pressed(KeyCode::Escape) =>
+                if macroquad_toolkit::menu::take_escape() =>
             {
                 actions.push(UiAction::ReturnToMenu);
             }
-            Screen::Credits if is_key_pressed(KeyCode::Escape) => {
+            Screen::Credits if macroquad_toolkit::menu::take_escape() => {
                 actions.push(UiAction::ReturnToMenu);
             }
             Screen::HelpOptions => {
-                if is_key_pressed(KeyCode::Escape) {
+                if macroquad_toolkit::menu::take_escape() {
                     actions.push(UiAction::ReturnToMenu);
                 }
                 if is_key_pressed(KeyCode::T) {
@@ -191,24 +185,11 @@ impl InputService {
                 if is_key_pressed(KeyCode::C) {
                     actions.push(UiAction::ToggleCaptions);
                 }
-                if is_key_pressed(KeyCode::F) {
-                    actions.push(UiAction::ToggleFullscreen);
+                if is_key_pressed(KeyCode::S) {
+                    actions.push(UiAction::OpenSharedSettings);
                 }
                 if is_key_pressed(KeyCode::L) {
                     actions.push(UiAction::CycleLanguage);
-                }
-                for (action, (top, keypad)) in [
-                    UiAction::CycleMasterVolume,
-                    UiAction::CycleAmbienceVolume,
-                    UiAction::CycleMusicVolume,
-                    UiAction::CycleEffectsVolume,
-                ]
-                .into_iter()
-                .zip(Self::number_keys())
-                {
-                    if is_key_pressed(top) || is_key_pressed(keypad) {
-                        actions.push(action);
-                    }
                 }
             }
             _ => {}
@@ -240,9 +221,6 @@ impl InputService {
                 });
             }
             Screen::Briefing if frame.confirm => actions.push(UiAction::StartGame),
-            Screen::Game if overlay == Overlay::Pause && frame.cancel => {
-                actions.push(UiAction::TogglePauseMenu)
-            }
             Screen::Game if overlay == Overlay::Panel && frame.cancel => {
                 actions.push(UiAction::TogglePauseMenu)
             }
@@ -332,7 +310,7 @@ impl InputService {
         let key = match binding {
             "SPACE" => KeyCode::Space,
             "ENTER" => KeyCode::Enter,
-            "ESC" => KeyCode::Escape,
+            "ESC" => return macroquad_toolkit::menu::take_escape(),
             "D" => KeyCode::D,
             "X" => KeyCode::X,
             "F" => KeyCode::F,

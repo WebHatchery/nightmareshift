@@ -6,6 +6,7 @@ mod capture_scenes;
 mod input;
 mod render;
 mod rules;
+mod shared_menu;
 pub mod shift;
 
 use crate::audio::AudioMixer;
@@ -28,15 +29,14 @@ pub enum DeleteDecision {
     Erase,
 }
 
-/// The overlays a shift can stack on the game screen: the rules binder,
-/// the inventory, and the pause menu. Meta-screen state, fenced off from
+/// The overlays a shift can stack on the game screen: the rules binder and
+/// the inventory. Meta-screen state, fenced off from
 /// the simulation fields around it — an open binder is not part of the
 /// night, and must never survive into the next one.
 #[derive(Debug, Default)]
 pub(crate) struct GameOverlays {
     pub rules: bool,
     pub inventory: bool,
-    pub pause: bool,
 }
 
 impl GameOverlays {
@@ -54,6 +54,8 @@ pub struct Game {
     game_state: GameState,
     player_stats: PlayerStats,
     overlays: GameOverlays,
+    /// Volume and display from the shared toolkit settings page.
+    shared_settings: macroquad_toolkit::settings::GameSettings,
     transition: ScreenFade,
     particles: WeatherParticles,
     screen_shake: ScreenShake,
@@ -190,12 +192,7 @@ impl Game {
         let game_state = saved_run.unwrap_or_else(|| GameState::new(0.0, &constants));
         let audio = AudioMixer::load().await;
         crate::ui::prewarm_ui_glyphs();
-        // Asking the browser to *exit* fullscreen during startup throws when
-        // the document is not active. Off is already the platform default;
-        // only request a transition when the persisted setting is on.
-        if player_stats.accessibility.fullscreen {
-            macroquad::window::set_fullscreen(true);
-        }
+        let shared_settings = shared_menu::install();
 
         Self {
             screen: Screen::Loading,
@@ -203,6 +200,7 @@ impl Game {
             game_state,
             player_stats,
             overlays: GameOverlays::default(),
+            shared_settings,
             transition: ScreenFade::new(0.3),
             particles: WeatherParticles::new(),
             screen_shake: ScreenShake::new(15.0),
@@ -625,27 +623,25 @@ impl Game {
 
     /// Update game logic
     pub fn update(&mut self) {
+        macroquad_toolkit::menu::set_in_game(self.screen == Screen::Game);
         let (frame_dt, dt) = self.frame_timing();
         let current_time = self.game_state.simulation_time;
         self.advance_loading_screen();
         self.expire_delete_prompt();
         self.game_state.settle_passenger_trust();
         self.update_effects(frame_dt, dt);
-        if self.screen == Screen::Game && self.update_active_shift(dt, current_time) {
+        if self.screen == Screen::Game && self.update_active_shift(current_time) {
             return;
         }
-        self.audio.sync(
-            self.screen,
-            &mut self.game_state,
-            &self.player_stats.accessibility,
-        );
+        self.audio
+            .sync(self.screen, &mut self.game_state, &self.shared_settings);
     }
 
     fn frame_timing(&mut self) -> (f32, f32) {
         let wall_time = get_time();
         let frame_dt = (wall_time - self.last_frame_time).clamp(0.0, 0.25) as f32;
         self.last_frame_time = wall_time;
-        let simulation_active = self.screen == Screen::Game && !self.overlays.pause;
+        let simulation_active = self.screen == Screen::Game;
         let dt = if simulation_active {
             self.game_state.simulation_time += SIMULATION_TICK_SECONDS;
             SIMULATION_TICK_SECONDS as f32
@@ -676,12 +672,12 @@ impl Game {
         }
     }
 
-    fn update_active_shift(&mut self, dt: f32, current_time: f64) -> bool {
+    fn update_active_shift(&mut self, current_time: f64) -> bool {
         self.spawn_weather_particles();
         if self.end_if_stranded() {
             return true;
         }
-        self.update_guideline_timer(dt, current_time);
+        self.update_guideline_timer(current_time);
         GuidelineEngine::update_detection(&mut self.game_state, &self.player_stats, current_time);
         self.update_weather_and_hazards(current_time);
         ItemService::update_items(&mut self.game_state, current_time);
@@ -719,14 +715,8 @@ impl Game {
         true
     }
 
-    fn update_guideline_timer(&mut self, dt: f32, current_time: f64) {
+    fn update_guideline_timer(&mut self, current_time: f64) {
         if self.game_state.game_phase != GamePhase::GuidelineDecision {
-            return;
-        }
-        if self.overlays.pause {
-            if let Some(start_time) = self.game_state.guideline_decision_start_time {
-                self.game_state.guideline_decision_start_time = Some(start_time + dt as f64);
-            }
             return;
         }
         let Some(start_time) = self.game_state.guideline_decision_start_time else {

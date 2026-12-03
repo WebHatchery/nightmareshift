@@ -42,14 +42,7 @@ async fn main() {
     if let Some(configs) = capture::CaptureConfig::all_from_env("NIGHTMARE_SHIFT") {
         for config in configs {
             game.begin_capture_scene(&config.scene);
-            capture::run_capture_once(&config, |_dt| {
-                game.update();
-                game.handle_input();
-                let action = game.draw();
-                game.handle_ui_action(action);
-                game.handle_playtest_bot();
-            })
-            .await;
+            capture::run_capture_once(&config, |_dt| frame(&mut game)).await;
         }
         return;
     }
@@ -63,11 +56,7 @@ async fn main() {
     .await;
 
     loop {
-        game.update();
-        game.handle_input();
-        let action = game.draw();
-        game.handle_ui_action(action);
-        game.handle_playtest_bot();
+        frame(&mut game);
         let run = game.analytics_run_state();
         analytics.observe_run(run);
         analytics.update(matches!(
@@ -75,5 +64,20 @@ async fn main() {
             macroquad_toolkit::analytics::RunState::Playing { .. }
         ));
         next_frame().await;
+    }
+}
+
+/// One frame of the game under the shared menu.
+fn frame(game: &mut Game) {
+    if macroquad_toolkit::menu::begin_frame() {
+        game.update();
+        game.handle_input();
+        let action = game.draw();
+        game.handle_ui_action(action);
+        game.handle_playtest_bot();
+        macroquad_toolkit::menu::end_frame();
+    }
+    while let Some(event) = macroquad_toolkit::menu::take_event() {
+        game.handle_menu(event);
     }
 }

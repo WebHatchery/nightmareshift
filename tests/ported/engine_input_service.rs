@@ -114,36 +114,16 @@ fn open_overlays_swallow_gameplay_keys() {
         "FollowGuideline",
         "BreakGuideline",
     ];
-    // The pause menu advertises no cab controls, so it swallows those too.
-    let pause_forbidden = [
-        "StartGame",
-        "AcceptRide",
-        "DeclineRide",
-        "SelectRoute",
-        "SelectEventChoice",
-        "UiAction::Continue",
-        "FollowGuideline",
-        "BreakGuideline",
-        "capture_cab_controls",
-        "PerformRuleAction",
-    ];
-    for (arm_start, allowed, forbidden) in [
-        (
-            "Overlay::Pause => {",
-            &["TogglePauseMenu"][..],
-            &pause_forbidden[..],
-        ),
-        (
-            "Overlay::Panel => {",
-            &[
-                "ToggleRules",
-                "ToggleInventory",
-                "TogglePauseMenu",
-                "capture_cab_controls",
-            ][..],
-            &ride_and_route_keys[..],
-        ),
-    ] {
+    for (arm_start, allowed, forbidden) in [(
+        "Overlay::Panel => {",
+        &[
+            "ToggleRules",
+            "ToggleInventory",
+            "TogglePauseMenu",
+            "capture_cab_controls",
+        ][..],
+        &ride_and_route_keys[..],
+    )] {
         let arm = source
             .split(arm_start)
             .nth(1)

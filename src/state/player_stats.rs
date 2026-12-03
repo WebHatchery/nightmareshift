@@ -113,16 +113,6 @@ pub struct AccessibilitySettings {
     #[serde(default = "default_true")]
     pub captions: bool,
     #[serde(default)]
-    pub fullscreen: bool,
-    #[serde(default = "default_volume")]
-    pub master_volume: u8,
-    #[serde(default = "default_volume")]
-    pub ambience_volume: u8,
-    #[serde(default = "default_volume")]
-    pub music_volume: u8,
-    #[serde(default = "default_volume")]
-    pub effects_volume: u8,
-    #[serde(default)]
     pub key_bindings: KeyBindings,
     #[serde(default = "default_language")]
     pub language: String,
@@ -136,11 +126,6 @@ impl Default for AccessibilitySettings {
             reduced_motion: false,
             brightness_percent: default_brightness(),
             captions: true,
-            fullscreen: false,
-            master_volume: default_volume(),
-            ambience_volume: default_volume(),
-            music_volume: default_volume(),
-            effects_volume: default_volume(),
             key_bindings: KeyBindings::default(),
             language: default_language(),
         }
@@ -153,10 +138,6 @@ fn default_text_scale() -> u16 {
 
 fn default_brightness() -> u16 {
     100
-}
-
-fn default_volume() -> u8 {
-    80
 }
 
 fn default_true() -> bool {
@@ -185,15 +166,6 @@ impl AccessibilitySettings {
             0..=90 => 100,
             91..=100 => 115,
             _ => 90,
-        };
-    }
-
-    pub fn cycle_master_volume(&mut self) {
-        self.master_volume = match self.master_volume {
-            0..=25 => 50,
-            26..=50 => 80,
-            51..=80 => 100,
-            _ => 0,
         };
     }
 
