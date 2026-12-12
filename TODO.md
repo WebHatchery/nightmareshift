@@ -42,3 +42,11 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 - [ ] **P2 — Complete local text and interaction verification.** Exercise the remaining screens with
   125% text, localized/long labels, and emulated touch at 1920x1080. Fix reproduced clipping or incorrect
   actions and replace equivalent captures; keep the audit's retention safeguards.
+
+## Desktop resolution
+
+- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
+  window with a fresh profile and no size overrides. The recorded client output is 1904x1022. Check window borders and work-area clamping.
+  Correct any mismatch while preserving saved choices and smaller viewports.
+  Repeat the hidden capture for `shared_settings` at 1920x1080, confirm the PNG
+  dimensions and check Settings, gameplay layout and pointer alignment.
