@@ -4,7 +4,7 @@ use super::{GameState, PlayerStats};
 #[cfg(target_arch = "wasm32")]
 use macroquad_toolkit::persistence::{delete_slot, load_from_slot, save_to_slot, slot_exists};
 #[cfg(not(target_arch = "wasm32"))]
-use macroquad_toolkit::persistence::{file_exists, get_app_data_path, load_json, save_json};
+use macroquad_toolkit::persistence::{file_exists, get_configured_save_path, load_json, save_json};
 #[cfg(not(target_arch = "wasm32"))]
 use macroquad_toolkit::persistence::{load_from_slot, save_to_slot};
 use serde::{Deserialize, Serialize};
@@ -90,7 +90,8 @@ impl Persistence {
     /// Get the save file path
     #[cfg(not(target_arch = "wasm32"))]
     fn get_save_path() -> std::path::PathBuf {
-        get_app_data_path(GAME_NAME, SAVE_FILE)
+        // Hidden captures can opt into an empty profile without reading or changing player progress.
+        get_configured_save_path(GAME_NAME, SAVE_FILE, Some("NIGHTMARE_SHIFT_SAVE_PATH"))
             .unwrap_or_else(|| std::path::PathBuf::from(SAVE_FILE))
     }
 

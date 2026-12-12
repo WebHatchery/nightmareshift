@@ -24,12 +24,19 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 
 ## Desktop resolution
 
-- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
-  window with a fresh profile and no size overrides. The recorded client output is 1904x1022. Check window borders and work-area clamping.
-  Correct any mismatch while preserving saved choices and smaller viewports.
-  Repeat the hidden capture for `shared_settings` at 1920x1080, confirm the PNG
-  dimensions and check Settings, gameplay layout and pointer alignment.
+- [x] **Measure the default 1920x1080 window and verify the full-window Settings page.** On the
+  attached 1920x1080 display, Windows reports a 1920x1032 work area; the hidden, unoverridden
+  capture renders a 1904x1022 client canvas. That is consistent with the window's decorations and
+  work-area limit, not a game-side geometry defect. Keep the configured size and saved
+  windowed/fullscreen preference; do not oversize or force fullscreen. Fresh-profile captures at
+  that size cover the title, pause menu, shared Settings, handbook/accessibility, and gameplay. The
+  Settings page fills the viewport and retains Help & Accessibility; a compact 960x540 Settings
+  capture also fits. Captures used
+  `NIGHTMARE_SHIFT_SAVE_PATH` at a missing file under ignored `.cargo-target`; it remained absent.
+  Source review confirms pointer and drawing use the same Macroquad logical screen coordinates.
 
+- [ ] **Exercise a live pointer click at the native window bounds.** The hidden capture harness does
+  not inject input. Pointer coordinate math is reviewed, but a live click has not been simulated.
 ## UI Simplification
 
 Use Carriage Run’s Routes screen as a composition reference. Give the current
