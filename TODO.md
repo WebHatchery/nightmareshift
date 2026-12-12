@@ -18,27 +18,6 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   1920x1080 before closing this task. Investigate
   low contrast in the 1920x1080 trade and completed-trade captures.
 
-- [ ] **P2 — Focus briefing, offers, and route choice (S04–S07).** Remove duplicate
-  weather/identity/fuel/route text and decorative nesting. Keep the quoted fare, numeric cost,
-  passenger needs/rules, shortages, closures, learned risks, and usable abilities beside the action;
-  move biography/rarity/flavour to a complete inspector.
-
-- [ ] **P2 — Separate transient dialogue from retained knowledge (S08–S10).** Remove age counters
-  and repeated decision prose, briefly show new dialogue, retain unresolved clues and meaningful
-  history, and keep event choices/risk readable.
-
-- [ ] **P2 — Simplify drop-off without losing consequences (S11–S12).** Use one fuel/time impact
-  summary, put route history in expandable detail, and move unlocked backstory to the Almanac while
-  preserving fares, interventions, items, and trade results.
-
-- [ ] **P2 — Separate recovery, help, and metadata (S17–S19).** Move records to Records and
-  version/language detail to Help/Credits. Put Delete Save behind explicit progress-loss
-  confirmation; retain backup recovery, accessibility, save errors, and Back at every size.
-
-- [ ] **P2 — Focus Skills and Almanac on current decisions (S20–S21).** Remove redundant
-  selected/roster/dossier headings and no-prerequisite boilerplate while preserving exact effects,
-  prices, actual prerequisites, carriers, learned facts, next reveal, and study costs.
-
 - [ ] **P2 — Complete local text and interaction verification.** Exercise the remaining screens with
   125% text, localized/long labels, and emulated touch at 1920x1080. Fix reproduced clipping or incorrect
   actions and replace equivalent captures; keep the audit's retention safeguards.
@@ -50,3 +29,56 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   Correct any mismatch while preserving saved choices and smaller viewports.
   Repeat the hidden capture for `shared_settings` at 1920x1080, confirm the PNG
   dimensions and check Settings, gameplay layout and pointer alignment.
+
+## UI Simplification
+
+Use Carriage Run’s Routes screen as a composition reference. Give the current
+choice room, show one selection in depth and leave the artwork exposed.
+On dense views aim to cut roughly half the default facts and seven in ten
+ornaments. Make lighter cuts on sparse views. Preserve the art, palette,
+type, atmosphere, focus cues, danger signals and control sizes.
+
+These are design findings from source and selected snapshots in
+`docs/verification/`. Treat fit and input risks as checks pending live
+reproduction. For each task compare before and after at desktop and minimum
+size, including the embedded browser canvas. Try long translated labels and
+enlarged text. Verify selection, disclosure, dismissal and recovery by touch
+without hover. Reflow before shrinking anything. Leave options alone.
+
+### P1
+
+- [ ] **Briefing, waiting and offers S04–S07** (`src/screens/menu_screens/briefing.rs`, `src/screens/game_screens/waiting.rs`, `src/screens/game_screens/ride_request.rs`, `src/screens/game_screens/dossier.rs`).
+  Remove nested fare panels and repeated weather, identity and fuel labels. Put
+  the portrait, fare, passenger rules, needs, numeric cost and shortages beside
+  acceptance. Open full biography, rarity and flavour on tap. Check hazardous
+  night and rejected offer.
+
+- [ ] **Routes and dialogue S07–S10** (`src/screens/game_screens/driving.rs`, `src/screens/game_screens/interaction.rs`, `src/screens/game_screens/guidelines.rs`).
+  Keep the road visible below one live line. Drop age counters, repeated route
+  text and decision banners. Keep closures, learned risks, abilities, unresolved
+  clues and response cost visible. Retain history. Check a rule interruption at
+  900×720.
+
+- [ ] **Drop-off and exchange S11–S13** (`src/screens/game_screens/dropoff.rs`, `src/screens/game_screens/modals.rs`).
+  Use one fuel and time delta. Drop duplicate receipt frames and expand route
+  history separately. Send backstory to Almanac. Keep fare, interventions, items
+  and trade result with the next action. Check pending and completed exchanges
+  against the trade checks above.
+
+### P2
+
+- [ ] **Inventory and Rules S14–S15** (`src/screens/game_screens/modals.rs`, `src/screens/game_screens/guidelines.rs`).
+  Remove repeated item surrounds and defer provenance. Keep actionable effects,
+  charges and curse remedy by the selected item in the bounded view above. Test
+  last item and disabled cab controls.
+
+- [ ] **Title, outcome and recovery S17–S19** (`src/screens/menu_screens/main_menu.rs`, `src/screens/menu_screens/help_options.rs`, `src/screens/menu_screens/credits.rs`, `src/screens/menu_screens/outcome.rs`, `src/screens/meta_screens/leaderboard.rs`).
+  Move records to Records and metadata to Help or Credits. Strip extra button
+  plates, preserve verdict, accessibility, backup recovery, errors and Back. Check
+  explicit progress-loss cancellation and defeat at 125%.
+
+- [ ] **Skills and Almanac S20–S21** (`src/screens/meta_screens/skill_tree.rs`, `src/screens/meta_screens/almanac_roster.rs`, `src/screens/game_screens/dossier.rs`).
+  Drop selected and dossier headings, empty prerequisite text and duplicate
+  portrait frames. Show effects, price and real prerequisites or carriers, learned
+  facts, next reveal and study cost beside selection. Check locked skill and
+  unknown passenger.
