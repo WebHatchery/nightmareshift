@@ -29,13 +29,13 @@ mouse or touch. Keyboard shortcuts mirror those controls when convenient.
 - **Space** - activate the visible Start, Continue, or Accept control.
 - **D** - decline the current ride offer; the visible Decline button is the
   touch path.
-- **Esc** - cancel a dialog or leave a meta screen; otherwise open the menu (Resume, Settings, Help & Options, Abandon Night, Exit to Menu, Exit Game). Volume and fullscreen live on the shared Settings page.
+- **Esc** - cancel a dialog or leave a meta screen; otherwise open the menu (Resume, Settings, Abandon Night, Exit to Menu, Exit Game). Volume and fullscreen live on the shared Settings page.
 - **1-4** - choose one of the visible route or event-choice buttons.
 - **F / B** - follow or break a guideline during the timed decision.
 - **R** - rules panel. **I** - inventory.
 - **Cab controls** - E eye contact, M music, T accept tip, W window, Y wipers,
   H headlights, A air conditioning, S stop the cab.
-- **L** - cycle the language in Help & Options (English / Español).
+- **L** - cycle the language in Settings → Help & Accessibility (English / Español).
 - **Mouse / touch** - use items, trade, buy skills and almanac levels, and
   operate every visible menu button.
 
@@ -91,7 +91,7 @@ During a shift, the current fare, route comparison or decision is the focus.
 The cockpit fills the background; decision panels may use the space above
 its dashboard without an empty bordered strip. The HUD owns current fuel,
 earnings, time, weather and held wards; cumulative rides belong to results.
-Pause is the shared toolkit menu: Resume, Settings, Help & Options, Abandon
+Pause is the shared toolkit menu: Resume, Settings, Abandon
 Night (labelled as forfeiting the night), Exit to Menu (keeps the night to
 resume) and Exit Game. Records focus on ranked runs and
 achievement requirements. Existing visible actions retain their input paths.

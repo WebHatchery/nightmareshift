@@ -38,6 +38,7 @@ impl Game {
 
     /// Seed a specific scene for the screenshot harness.
     pub fn begin_capture_scene(&mut self, scene: &str) {
+        macroquad_toolkit::menu::close();
         // Keep minimum-size evidence beside normal captures using stable names.
         let scene = scene.strip_suffix("_compact").unwrap_or(scene);
         self.capture_mode = true;
@@ -644,6 +645,10 @@ impl Game {
                     }
                 }
                 self.spawn_passenger();
+            }
+            "shared_settings" => {
+                self.change_screen(Screen::MainMenu);
+                macroquad_toolkit::menu::open_settings();
             }
             "help_options" => {
                 self.change_screen(Screen::HelpOptions);

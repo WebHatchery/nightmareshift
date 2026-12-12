@@ -159,12 +159,6 @@ pub fn draw_help_options(stats: &PlayerStats, tutorial_active: bool) -> UiAction
             UiAction::ToggleCaptions,
         ),
         (
-            "S",
-            "Volume & display",
-            "Open".to_string(),
-            UiAction::OpenSharedSettings,
-        ),
-        (
             "A",
             "Accept shortcut",
             settings.key_bindings.accept.clone(),
@@ -258,7 +252,7 @@ pub fn draw_help_options(stats: &PlayerStats, tutorial_active: bool) -> UiAction
         if tutorial_active {
             "Begin Briefing (ESC)"
         } else {
-            "Back (ESC)"
+            "Back to Settings (ESC)"
         },
         colors::CAB_YELLOW,
         true,
@@ -330,12 +324,6 @@ fn draw_narrow_help_options(stats: &PlayerStats, tutorial_active: bool) -> UiAct
             "CAPTION",
             on_off(settings.captions),
             UiAction::ToggleCaptions,
-        ),
-        (
-            "S",
-            "AUDIO",
-            "OPEN".to_string(),
-            UiAction::OpenSharedSettings,
         ),
         (
             "A",

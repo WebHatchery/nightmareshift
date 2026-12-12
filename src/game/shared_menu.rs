@@ -16,16 +16,14 @@ pub(super) fn install() -> GameSettings {
             ..Default::default()
         },
     );
-    menu::set_pause_actions(&[
-        PauseAction {
-            id: "help",
-            label: "Help & Options",
-        },
-        PauseAction {
-            id: "abandon",
-            label: "Abandon Night (forfeits it)",
-        },
-    ]);
+    menu::set_settings_page(PauseAction {
+        id: "help",
+        label: "Help & Accessibility",
+    });
+    menu::set_pause_actions(&[PauseAction {
+        id: "abandon",
+        label: "Abandon Night (forfeits it)",
+    }]);
     settings
 }
 

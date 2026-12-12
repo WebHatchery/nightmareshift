@@ -26,7 +26,7 @@ impl DesktopMenuLayout {
     fn new(scale: f32, title_x: f32, title_y: f32, resume: bool, has_save: bool) -> Self {
         let menu_w = (screen_width() * 0.36).clamp(230.0, 380.0);
         let gap = (12.0 * scale).clamp(6.0, 12.0);
-        let menu_items = 10.0 + f32::from(has_save) + f32::from(resume);
+        let menu_items = 9.0 + f32::from(has_save) + f32::from(resume);
         let min_menu_y = title_y + 86.0 * scale;
         // Shrink the rows when the full list would run off the bottom.
         let fit_h =
@@ -412,16 +412,6 @@ fn draw_info_commands(layout: &DesktopMenuLayout, data: &GameData) -> Option<UiA
     if draw_menu_command(
         layout.rect(6.0 + layout.resume_offset),
         "book",
-        "Help & Options",
-        "Controls, tutorial, accessibility",
-        colors::ACCENT_SKY,
-        layout.scale,
-    ) {
-        return Some(UiAction::OpenHelpOptions);
-    }
-    if draw_menu_command(
-        layout.rect(7.0 + layout.resume_offset),
-        "book",
         "Credits",
         "People, tools, and the midnight city",
         colors::TEXT_SECONDARY,
@@ -430,17 +420,17 @@ fn draw_info_commands(layout: &DesktopMenuLayout, data: &GameData) -> Option<UiA
         return Some(UiAction::OpenCredits);
     }
     if draw_menu_command(
-        layout.rect(8.0 + layout.resume_offset),
+        layout.rect(7.0 + layout.resume_offset),
         "book",
         "Settings",
-        "Volume and display",
+        "Sound, display, help and accessibility",
         colors::TEXT_SECONDARY,
         layout.scale,
     ) {
         return Some(UiAction::OpenSharedSettings);
     }
     if draw_menu_command(
-        layout.rect(9.0 + layout.resume_offset),
+        layout.rect(8.0 + layout.resume_offset),
         "book",
         "Exit Game",
         "Clock out for the night",
@@ -470,7 +460,7 @@ fn draw_delete_command(
         ("Delete Save", "Reset Progress", colors::ACCENT_DANGER)
     };
     draw_menu_command(
-        layout.rect(10.0 + layout.resume_offset),
+        layout.rect(9.0 + layout.resume_offset),
         "delete",
         label,
         detail,
@@ -584,7 +574,6 @@ fn narrow_commands(
         ("SKILLS", UiAction::OpenSkillTree, colors::TEXT_SECONDARY),
         ("ALMANAC", UiAction::OpenAlmanac, colors::TEXT_SECONDARY),
         ("SCORES", UiAction::OpenLeaderboard, colors::TEXT_SECONDARY),
-        ("HELP", UiAction::OpenHelpOptions, colors::ACCENT_SKY),
         ("CREDITS", UiAction::OpenCredits, colors::TEXT_SECONDARY),
         (
             "SETTINGS",

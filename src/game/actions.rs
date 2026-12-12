@@ -119,11 +119,7 @@ impl Game {
                 true
             }
             UiAction::OpenHelpOptions => {
-                self.help_return_screen = if self.screen == Screen::Game {
-                    Screen::Game
-                } else {
-                    Screen::MainMenu
-                };
+                self.help_return_screen = self.screen;
                 self.screen = Screen::HelpOptions;
                 true
             }
@@ -171,6 +167,7 @@ impl Game {
                 self.save_stats();
             }
             self.screen = self.help_return_screen;
+            macroquad_toolkit::menu::return_to_settings();
             if self.screen == Screen::MainMenu {
                 self.overlays.close_all();
             }

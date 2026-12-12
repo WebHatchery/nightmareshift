@@ -185,9 +185,6 @@ impl InputService {
                 if is_key_pressed(KeyCode::C) {
                     actions.push(UiAction::ToggleCaptions);
                 }
-                if is_key_pressed(KeyCode::S) {
-                    actions.push(UiAction::OpenSharedSettings);
-                }
                 if is_key_pressed(KeyCode::L) {
                     actions.push(UiAction::CycleLanguage);
                 }
