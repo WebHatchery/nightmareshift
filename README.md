@@ -111,3 +111,21 @@ passengers, difficulty and violations; achievements retain requirements,
 progress, status and rewards. Switching tabs starts at the first page; resizing
 clamps the displayed page to the available range. No record is intentionally
 truncated or hidden below another collection.
+
+## Prototype: The River Road
+
+From this directory, launch with `..\rust_management\cargo.ps1 run '--' --rain-ride`.
+Append `--reduced-motion` to keep the scenery and rain static.
+This native preview is separate from the campaign; it does not load or write saves
+or send analytics. Escape closes Rules first, then exits the preview.
+
+One fare asks whether to watch the road or glance at the passenger. A moving,
+low-visibility windscreen carries the mood; the passenger is a silhouette in the
+mirror until you look. The lower strip shows the request and consequences, with a
+secondary Rules overlay. At 1920×1080 and 960×540, the windscreen retains most of
+the space and the same mouse or touch controls; keyboard players can press the
+numbers shown on the buttons. Decisions are untimed. Steering, additional fares,
+and campaign progression are out of scope.
+
+Verification images: [passenger request](docs/verification/ui_rain_ride.png) and
+[wipers and mirror result](docs/verification/ui_rain_ride_mirror.png).

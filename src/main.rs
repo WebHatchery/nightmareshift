@@ -31,6 +31,11 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    #[cfg(not(target_arch = "wasm32"))]
+    if nightmare_shift::screens::rain_ride::run_if_requested().await {
+        return;
+    }
+
     // First thing, before any data loads: a native panic leaves
     // crash_log.txt beside the save file instead of only a vanished window.
     macroquad_toolkit::crash::install_crash_log("nightmare_shift");
