@@ -853,6 +853,17 @@
   {
     "id": 6,
     "name": "Tommy Sullivan",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "eye_contact",
+      "actionLabel": "Meet his eyes briefly",
+      "cue": "His shoes stop swinging. In the mirror, his reflection is smaller than the seat; he whispers, \"Why won't you look at me?\"",
+      "actionResponse": "You meet his eyes for one brief glance. His reflection fills the mirror again, and his voice steadies as the school streets slide by.",
+      "defaultResponse": "You keep your eyes on the road. His voice dwindles to a child counting alone; the mirror holds an empty seat.",
+      "actionNeedAdjustment": -14,
+      "defaultNeedAdjustment": 12,
+      "raiseNeedToWarning": true
+    },
     "emoji": "👦",
     "description": "Child in school uniform, shouldn't be out this late",
     "pickup": "Elementary School",
