@@ -346,7 +346,7 @@
       "kind": "route_choice",
       "cue": "A woman runs between the trees at taxi speed. Sarah turns the GPS face down. \"Not the highway. Take the quiet road, and don't stop for anyone.\"",
       "actionResponse": "You take the quiet service road. The highway lights thin behind you, and the running figure drops out of the mirror. Sarah lets go of the door lock.",
-      "defaultResponse": "The GPS pulls you onto the lit main road. Sarah folds against the door as the figure keeps pace outside her window.",
+      "defaultResponse": "You leave the quiet road. Headlights stretch the figure's shadow along the trees, but it keeps pace outside Sarah's window. She folds against the door, both hands on the lock.",
       "sign": "HIGHWAY / MAIN ROUTE",
       "safeRoutes": [
         "scenic"
