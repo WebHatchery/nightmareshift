@@ -27,6 +27,7 @@ impl GameState {
         self.current_passenger_dialogue = None;
         self.current_ride = None;
         self.current_event = None;
+        self.opening = None;
         self.game_phase = GamePhase::Waiting;
         self.driving_phase = None;
         self.used_passengers.clear();

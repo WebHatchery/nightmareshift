@@ -493,24 +493,35 @@ fn passenger_portrait_texture(id: u32) -> Option<Texture2D> {
 }
 
 pub fn draw_passenger_portrait(rect: UiRect, seed: u32) {
-    draw_passenger_portrait_framed(rect, seed, 0.5);
+    draw_passenger_portrait_framed(rect, seed, 0.5, 1.0);
 }
 
 /// The narrow rear-view glass frames the eyes instead of the torso.
 pub(crate) fn draw_passenger_reflection(rect: UiRect, seed: u32) {
-    draw_passenger_portrait_framed(rect, seed, 0.35);
+    // Marcus has a full-length portrait. His eyes sit high in the frame.
+    let (focus, width) = if seed == 8 {
+        (0.145, 0.37)
+    } else {
+        (0.35, 1.0)
+    };
+    draw_passenger_portrait_framed(rect, seed, focus, width);
 }
 
-fn draw_passenger_portrait_framed(rect: UiRect, seed: u32, vertical_focus: f32) {
+fn draw_passenger_portrait_framed(
+    rect: UiRect,
+    seed: u32,
+    vertical_focus: f32,
+    width_fraction: f32,
+) {
     if let Some(texture) = passenger_portrait_texture(seed) {
-        let tex_w = texture.width();
+        let tex_w = texture.width() * width_fraction;
         let tex_h = texture.height();
         let dest_aspect = rect.w / rect.h.max(1.0);
         let tex_aspect = tex_w / tex_h.max(1.0);
         let source = if dest_aspect > tex_aspect {
             let src_h = tex_w / dest_aspect;
             let top = (tex_h * vertical_focus - src_h * 0.5).clamp(0.0, tex_h - src_h);
-            Rect::new(0.0, top, tex_w, src_h)
+            Rect::new((texture.width() - tex_w) / 2.0, top, tex_w, src_h)
         } else {
             let src_w = tex_h * dest_aspect;
             Rect::new((tex_w - src_w) / 2.0, 0.0, src_w, tex_h)

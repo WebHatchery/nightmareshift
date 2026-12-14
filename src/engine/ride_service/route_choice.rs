@@ -82,13 +82,33 @@ impl RideService {
             );
         }
 
-        // 5. Check guidelines
-        if let Some(outcome) = Self::check_guideline_triggers(state, current_time) {
-            return outcome;
+        // The opening encounter takes the place of the timed guideline.
+        if state.opening.is_none() {
+            if let Some(outcome) = Self::check_guideline_triggers(state, current_time) {
+                return outcome;
+            }
+        }
+
+        if state.opening_fare().is_some() && state.driving_phase == Some(DrivingPhase::Pickup) {
+            Self::board_opening_passenger(state);
+            return RouteOutcome::Success;
         }
 
         // 6. Progress phase
         Self::transition_driving_phase(state, data, stats, route, current_time)
+    }
+
+    fn board_opening_passenger(state: &mut GameState) {
+        state.game_phase = GamePhase::Interaction;
+        state.current_event = None;
+        state.current_dialogue = None;
+        if let Some(need) = &mut state.current_passenger_need_state {
+            // Even the gentlest pickup must leave the lonely spirit visibly
+            // asking for acknowledgement when the mirror becomes available.
+            need.level = need.level.max(need.profile.thresholds.warning);
+            need.stage = PassengerNeedState::calculate_stage(need.level, &need.profile.thresholds);
+            need.stability = 1.0 - need.level as f32 / 100.0;
+        }
     }
 
     /// Whether every route out of here is beyond the fuel or the clock.

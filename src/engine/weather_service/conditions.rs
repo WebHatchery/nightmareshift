@@ -64,6 +64,20 @@ impl WeatherService {
         }
     }
 
+    pub fn opening_rain(season: &Season, current_time: f64) -> WeatherCondition {
+        let weather_type = WeatherType::Rain;
+        let intensity = WeatherIntensity::Heavy;
+        WeatherCondition {
+            weather_type,
+            intensity,
+            visibility: Self::calculate_visibility(weather_type, intensity),
+            description: Self::get_weather_description(weather_type, intensity),
+            effects: Self::get_weather_effects(weather_type, intensity),
+            duration: Self::get_weather_duration(weather_type, intensity, season),
+            start_time: current_time,
+        }
+    }
+
     /// Create a weather condition
     fn create_weather_condition(
         rng: &mut macroquad_toolkit::rng::SeededRng,

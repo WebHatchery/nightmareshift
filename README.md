@@ -47,9 +47,19 @@ visible. Compare route costs and closures on the dash; when a passenger speaks,
 their prompt and choices take that same space. Check the mirror to make eye
 contact (an existing passenger-rule action), and use Wipers to clear the
 windscreen in rain. Rules provides all cab controls and pauses the decision
-clock while open. Supplies and Pause remain within reach. The existing outcomes,
-shift economy, fare deck and saves are unchanged. Reduced Motion holds the
-street still while preserving visibility and feedback.
+clock while open. Supplies and Pause remain within reach.
+
+On the first two offers of an ordinary run, the decision after pickup is
+whether to meet the passenger's eyes or keep watching the road. At both
+review sizes the moving street and reflection fill the windscreen. Tap the
+mirror or keep driving with the dashboard button. The reaction stays beside
+the destination routes and their costs. Wipers can uncover a road sign in
+the downpour. The other controls remain in Rules. Declining passes over
+that offer. The usual deck resumes after the pair. Ordinary first nights start
+in heavy rain and leave wiper bans out of the draw. Eye contact is resolved
+locally for these two passengers, with first-ride protection against a fatal
+glance extended to the second. Seeded and daily runs retain their usual draws.
+Reduced Motion holds the street still while preserving visibility and feedback.
 
 ## Current Scope
 

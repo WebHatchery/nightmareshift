@@ -90,10 +90,21 @@ impl Game {
             let effective_diff =
                 (base_diff + (night - 1) * difficulty_step + modifier_diff).min(max_diff);
             let synthetic_xp = effective_diff * data.constants.scoring.experience_per_level;
+            // Keep the mirror rule local to the encounter. Its title would
+            // give away the second passenger's tell in the briefing.
+            let ordinary_start = night == 1 && self.run_seed().is_none();
+            let mut rules = data.rules.clone();
+            if ordinary_start {
+                self.game_state.opening = Some(OpeningChoice::Pending);
+                // The sign should be readable without risking a random wiper ban.
+                rules.retain(|r| {
+                    !r.forbids_action("eye_contact") && !r.forbids_action("use_wipers")
+                });
+            }
             let shift_rules = GameEngine::generate_shift_rules(
                 &mut self.game_state.rng,
                 synthetic_xp,
-                &data.rules,
+                &rules,
                 &data.constants,
             );
             self.game_state.current_rules = shift_rules.visible_rules;
@@ -154,6 +165,10 @@ impl Game {
                 &self.game_state.season,
                 current_time,
             );
+            if ordinary_start {
+                self.game_state.current_weather =
+                    WeatherService::opening_rain(&self.game_state.season, current_time);
+            }
             self.game_state.time_of_day = WeatherService::time_of_day_after(0);
 
             // The Last Fare is authored, not rolled: a heavy storm (whose

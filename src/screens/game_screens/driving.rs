@@ -2,7 +2,7 @@
 use super::cockpit::{dashboard, latest_line, Choice};
 use crate::data::{GameData, RouteType};
 use crate::engine::RouteService;
-use crate::state::{DrivingPhase, GameState, PlayerStats};
+use crate::state::{DrivingPhase, GameState, OpeningChoice, PlayerStats};
 use crate::ui::UiAction;
 
 pub fn draw_driving(state: &GameState, data: Option<&GameData>, stats: &PlayerStats) -> UiAction {
@@ -75,6 +75,14 @@ pub fn draw_driving(state: &GameState, data: Option<&GameData>, stats: &PlayerSt
         &data.localization.ui.game.driving.destination
     };
     let title = target.map_or_else(|| phase.clone(), |target| format!("{phase}  {target}"));
+    if let Some(fare) = state.opening_fare() {
+        let line = match state.opening {
+            Some(OpeningChoice::Glance) => &fare.glance,
+            Some(OpeningChoice::Road) => &fare.road,
+            _ => return dashboard(state, &title, "", "", choices),
+        };
+        return dashboard(state, &title, line, "", choices);
+    }
     let prompt = latest_line(state).unwrap_or_default();
     let mut clue = data
         .get_location(target.unwrap_or_default())

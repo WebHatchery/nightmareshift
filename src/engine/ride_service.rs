@@ -67,6 +67,20 @@ impl RideService {
             return presented;
         }
 
+        // Count offers so declining still means passing this passenger by.
+        if state.opening.is_some() {
+            if let Some(passenger) = data
+                .passengers
+                .iter()
+                .filter(|p| p.opening.is_some())
+                .nth(state.used_passengers.len())
+            {
+                state.opening = Some(OpeningChoice::Pending);
+                return Self::present_passenger(state, passenger.clone(), current_time);
+            }
+            state.opening = None;
+        }
+
         let context = PassengerSelectionContext {
             difficulty_level: state.difficulty_level,
             weather: &state.current_weather,

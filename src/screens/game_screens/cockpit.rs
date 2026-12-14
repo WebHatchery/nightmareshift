@@ -4,7 +4,7 @@ use macroquad::prelude::*;
 use crate::{
     data::{WeatherIntensity, WeatherType},
     screens::rain_ride_road,
-    state::{DialogueSpeaker, DrivingPhase, GamePhase, GameState},
+    state::{DialogueSpeaker, DrivingPhase, GamePhase, GameState, OpeningChoice},
     ui::{
         colors, draw_glass_button, draw_passenger_reflection, draw_ui_text, draw_wrapped_text,
         measure_ui_text, reduced_motion, text_scale, wrapped_line_count, UiAction, UiRect,
@@ -55,23 +55,22 @@ pub(super) fn draw_view(state: &GameState, view: CabView) -> UiAction {
         fog,
         state.headlights_on,
     );
+    if passenger_in_cab(state) {
+        if let Some(sign) = state.opening_fare().and_then(|fare| fare.sign.as_deref()) {
+            draw_road_sign(sign, (rain == 0.0 || view.wipers) && state.headlights_on);
+        }
+    }
     let width = (w * 0.19).clamp(100.0, 260.0).min(w - 24.0);
     let height = (h * 0.073).clamp(44.0, 78.0);
     let mirror = UiRect::centered_x(w, if w < 720.0 { 78.0 } else { 61.0 }, width, height);
-    let clicked = passenger_in_cab(state) && draw_glass_button(mirror, "", colors::BORDER, true);
+    let interactive =
+        passenger_in_cab(state) && matches!(state.opening, None | Some(OpeningChoice::Pending));
+    let clicked = interactive && draw_glass_button(mirror, "", colors::BORDER, true);
     draw_rectangle(mirror.x, mirror.y, mirror.w, mirror.h, colors::INK);
     if passenger_in_cab(state) {
         if let Some(passenger) = state.current_passenger.as_ref() {
             let glass = mirror.inset(4.0);
-            draw_passenger_reflection(glass, passenger.id);
-            let alpha = if view.mirror { 0.10 } else { 0.53 };
-            draw_rectangle(
-                glass.x,
-                glass.y,
-                glass.w,
-                glass.h,
-                Color::new(0.015, 0.035, 0.045, alpha),
-            );
+            draw_reflection(state, view, glass, passenger.id);
         }
     } else {
         let glass = mirror.inset(4.0);
@@ -91,7 +90,7 @@ pub(super) fn draw_view(state: &GameState, view: CabView) -> UiAction {
             colors::BORDER_DIM,
         );
     }
-    let focused = passenger_in_cab(state) && mirror.contains_mouse();
+    let focused = interactive && mirror.contains_mouse();
     draw_rectangle_lines(
         mirror.x,
         mirror.y,
@@ -105,7 +104,14 @@ pub(super) fn draw_view(state: &GameState, view: CabView) -> UiAction {
         },
     );
     if passenger_in_cab(state) {
-        let label = "E  Eye contact";
+        let label = if interactive {
+            "E  Eye contact"
+        } else {
+            state
+                .current_passenger
+                .as_ref()
+                .map_or("", |p| p.name.as_str())
+        };
         draw_ui_text(
             label,
             (w - measure_ui_text(label, None, 14, 1.0).width) / 2.0,
@@ -132,6 +138,67 @@ pub(super) fn draw_view(state: &GameState, view: CabView) -> UiAction {
         UiAction::PerformRuleAction("eye_contact".into())
     } else {
         UiAction::None
+    }
+}
+
+fn draw_reflection(state: &GameState, view: CabView, glass: UiRect, id: u32) {
+    let double = state.opening_fare().is_some_and(|fare| fare.double);
+    if double && state.opening != Some(OpeningChoice::Road) {
+        let half = glass.w * 0.5;
+        for x in [glass.x, glass.x + half] {
+            draw_passenger_reflection(UiRect::new(x, glass.y, half, glass.h), id);
+        }
+    } else {
+        draw_passenger_reflection(glass, id);
+    }
+    let alpha = match state.opening {
+        Some(OpeningChoice::Road) if !double => 0.88,
+        Some(OpeningChoice::Glance) => 0.08,
+        _ if view.mirror => 0.10,
+        _ if double => 0.22,
+        _ if reduced_motion() => 0.53,
+        _ => 0.49 + 0.12 * (state.simulation_time as f32 * 2.6).sin(),
+    };
+    draw_rectangle(
+        glass.x,
+        glass.y,
+        glass.w,
+        glass.h,
+        Color::new(0.015, 0.035, 0.045, alpha),
+    );
+}
+
+/// Rain scatters the lettering into streaks until a sweep clears the glass.
+fn draw_road_sign(sign: &str, clear: bool) {
+    let w = screen_width();
+    let h = screen_height();
+    let width = measure_ui_text(sign, None, 17, 1.0).width + 28.0;
+    let x = (w * 0.71 - width / 2.0).min(w * 0.91 - width);
+    let y = h * 0.34;
+    draw_line(
+        x + width / 2.0,
+        y,
+        x + width / 2.0,
+        h * 0.49,
+        4.0,
+        colors::BORDER,
+    );
+    draw_rectangle(x, y, width, 38.0, Color::from_hex(0x154038));
+    draw_rectangle_lines(x, y, width, 38.0, 2.0, colors::BORDER);
+    if clear {
+        draw_ui_text(sign, x + 14.0, y + 25.0, 17.0, colors::TEXT_PRIMARY);
+    } else {
+        for i in 0..17 {
+            let left = x + 12.0 + (width - 24.0) * i as f32 / 17.0;
+            draw_line(
+                left,
+                y + 12.0,
+                left - 4.0,
+                y + 24.0 + (i % 4) as f32,
+                6.0,
+                Color::new(0.75, 0.87, 0.87, 0.22),
+            );
+        }
     }
 }
 
@@ -336,7 +403,12 @@ fn utilities(state: &GameState, w: f32) -> UiAction {
     }
     let narrow = w < 720.0;
     let total = if narrow { (w - 18.0).max(1.0) } else { 465.0 };
-    let right = w - 9.0;
+    // Leave the browser host's fullscreen exit clear of Pause.
+    let right = w - if cfg!(target_arch = "wasm32") && w >= 820.0 {
+        82.0
+    } else {
+        9.0
+    };
     let y = if narrow { 28.0 } else { 8.0 };
     let width = (total - 5.0 * (actions.len() - 1) as f32) / actions.len() as f32;
     let detail = if state.wards_in_hand() > 0 && !narrow {

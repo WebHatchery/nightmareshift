@@ -313,7 +313,7 @@ pub fn draw_rules_panel(game_state: &GameState, game_data: Option<&GameData>) ->
         );
         y += 24.0;
 
-        let controls = cab_controls_for_rules_panel(game_state.game_phase);
+        let controls = cab_controls_for_rules_panel(game_state);
         let cols = 4;
         let gap = 10.0;
         let btn_h = 38.0;
@@ -412,8 +412,9 @@ pub fn draw_rules_panel(game_state: &GameState, game_data: Option<&GameData>) ->
 }
 
 fn cab_controls_for_rules_panel(
-    game_phase: crate::state::GamePhase,
+    state: &crate::state::GameState,
 ) -> [(&'static str, &'static str, &'static str, bool); 8] {
+    let game_phase = state.game_phase;
     let ride_active = matches!(
         game_phase,
         crate::state::GamePhase::RideRequest
@@ -423,7 +424,13 @@ fn cab_controls_for_rules_panel(
             | crate::state::GamePhase::DropOff
     );
     [
-        ("E", "Eye Contact", "eye_contact", ride_active),
+        (
+            "E",
+            "Eye Contact",
+            "eye_contact",
+            ride_active
+                && (state.opening.is_none() || game_phase == crate::state::GamePhase::Interaction),
+        ),
         ("M", "Music", "play_music", ride_active),
         (
             "T",

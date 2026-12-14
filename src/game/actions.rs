@@ -235,7 +235,10 @@ impl Game {
             }
             UiAction::SelectRoute(index) => self.select_route_action(*index),
             UiAction::SelectEventChoice(index) => {
-                if self.screen == Screen::Game {
+                if self.screen == Screen::Game
+                    && self.game_state.game_phase == GamePhase::Interaction
+                    && self.game_state.current_event.is_some()
+                {
                     RideService::resolve_event_choice(&mut self.game_state, *index);
                 }
             }
@@ -312,6 +315,9 @@ impl Game {
         match self.game_state.game_phase {
             GamePhase::Waiting => self.spawn_passenger(),
             GamePhase::Interaction if self.event_needs_an_answer() => {}
+            GamePhase::Interaction if self.game_state.opening_fare().is_some() => {
+                self.answer_mirror(false);
+            }
             GamePhase::Interaction => self.continue_past_event(),
             GamePhase::DropOff if self.game_state.pending_trade.is_none() => {
                 self.continue_from_dropoff();

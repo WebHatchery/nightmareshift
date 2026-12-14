@@ -118,17 +118,10 @@ impl Game {
                 self.start_shift();
                 self.spawn_passenger();
                 self.handle_ui_action(UiAction::AcceptRide);
-                self.handle_ui_action(UiAction::SelectRoute(0));
-                self.game_state.current_weather = WeatherCondition {
-                    weather_type: WeatherType::Rain,
-                    intensity: WeatherIntensity::Heavy,
-                    visibility: 30,
-                    description: "Rain across the windscreen".to_string(),
-                    duration: 90,
-                    start_time: self.game_state.simulation_time,
-                    effects: Vec::new(),
-                };
+                // A crash can close both Normal and Shortcut before pickup.
+                self.handle_ui_action(UiAction::SelectRoute(2));
                 if scene == "campaign_cab_wipers" {
+                    self.handle_ui_action(UiAction::PerformRuleAction("eye_contact".into()));
                     self.handle_ui_action(UiAction::PerformRuleAction("use_wipers".into()));
                 }
             }

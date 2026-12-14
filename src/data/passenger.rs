@@ -272,9 +272,20 @@ pub const DEATH_PASSENGER_ID: u32 = 16;
 /// is always played against his rule, with its relief reachable.
 pub const DEATHS_RULE_ID: u32 = 20;
 
+/// The passenger's first-night encounter, also carried in a saved ride.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OpeningFare {
+    pub double: bool,
+    pub cue: String,
+    pub glance: String,
+    pub road: String,
+    pub sign: Option<String>,
+}
+
 /// A supernatural passenger in the game
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Passenger {
+    pub opening: Option<OpeningFare>,
     pub id: u32,
     pub name: String,
     // `emoji` is authored on every passenger and read by nothing:

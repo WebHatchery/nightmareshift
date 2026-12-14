@@ -231,7 +231,7 @@ impl View {
             0.0,
             1.0,
             0.81,
-            rgba(0.12, 0.23, 0.29, (if wipers { 0.05 } else { 0.22 }) * rain),
+            rgba(0.12, 0.23, 0.29, (if wipers { 0.05 } else { 0.48 }) * rain),
         );
         for i in 0..(156.0 * rain) as u32 {
             let x = noise(i, 6);

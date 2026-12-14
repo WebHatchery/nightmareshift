@@ -363,6 +363,8 @@ pub enum DialogueSpeaker {
 /// Complete game state
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameState {
+    #[serde(default)]
+    pub opening: Option<OpeningChoice>,
     /// Monotonic gameplay time. It advances in fixed simulation ticks while
     /// the shift is active, so waits between rendered frames cannot change
     /// seeded outcomes or item/weather deadlines.
@@ -517,7 +519,19 @@ fn default_headlights_on() -> bool {
     true
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum OpeningChoice {
+    Pending,
+    Glance,
+    Road,
+}
+
 impl GameState {
+    pub fn opening_fare(&self) -> Option<&OpeningFare> {
+        self.opening?;
+        self.current_passenger.as_ref()?.opening.as_ref()
+    }
+
     /// Create a new game state with initial values from constants
     pub fn new(current_time: f64, constants: &GameConstants) -> Self {
         Self {
@@ -545,6 +559,7 @@ impl GameState {
             current_passenger: None,
             current_passenger_dialogue: None,
             current_ride: None,
+            opening: None,
             current_event: None,
             game_phase: GamePhase::Loading,
             driving_phase: None,
