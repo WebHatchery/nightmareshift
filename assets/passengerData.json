@@ -1369,6 +1369,17 @@
   {
     "id": 9,
     "name": "Nurse Catherine",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "stop_vehicle",
+      "actionLabel": "Pull over beneath the streetlamp",
+      "cue": "Catherine's clipboard shakes against the door. Under the streetlamp her skin goes gray and cold sweat beads on her brow. \"I need to stop. I'm really sick.\" Her fingers close around the stethoscope. \"Let me check your pulse.\"",
+      "actionResponse": "You pull over beneath the streetlamp and leave your wrist out of reach. Catherine's breathing finds a steady rhythm; she puts the stethoscope away.",
+      "defaultResponse": "You keep moving. The streetlights pass over Catherine's gray face, and the stethoscope taps against your wrist with every turn.",
+      "actionNeedAdjustment": -15,
+      "defaultNeedAdjustment": 13,
+      "raiseNeedToWarning": true
+    },
     "emoji": "👩‍⚕️",
     "description": "Hospital nurse in stained scrubs, very tired",
     "pickup": "General Hospital",
