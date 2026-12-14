@@ -540,14 +540,15 @@ impl Game {
     fn change_screen(&mut self, new_screen: Screen) {
         self.transition.begin_scene();
         self.screen = new_screen;
-        // Only the screens that correspond to a moment in a shift move the
-        // phase; the meta screens leave the night as it was.
+        // Main Menu is only a view. Keep a paused run's phase so Resume Run
+        // can restore the route or passenger decision after loading a save.
         self.game_state.game_phase = match new_screen {
-            Screen::Loading | Screen::MainMenu => GamePhase::Loading,
+            Screen::Loading => GamePhase::Loading,
             Screen::Briefing => GamePhase::Briefing,
             Screen::GameOver => GamePhase::GameOver,
             Screen::Success => GamePhase::Success,
-            Screen::Game
+            Screen::MainMenu
+            | Screen::Game
             | Screen::SkillTree
             | Screen::Almanac
             | Screen::Leaderboard
