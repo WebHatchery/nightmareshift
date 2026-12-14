@@ -201,11 +201,12 @@ guideline copy still needs a live receipt check at 1920x1080.
 
 The browser tab is preserved at a fresh Night 1 briefing. Its fullscreen view
 still measures 1920x854, and native Chrome inspection reports the window
-minimized, including after launching Chrome. No further gameplay or other
-resolution was tested. Resume browser validation when the viewport can be set
-and confirmed at 1920x1080. A static audit confirms 17 unique passenger IDs and
-17 encounter payloads, each with an authored cue and response pair; runtime
-dispatch selects the authored encounter kind.
+minimized, including after launching Chrome. The in-app browser's loading view
+measured 1265x712 and was closed without starting gameplay. No further gameplay
+was tested. Resume browser validation when the viewport can be set and confirmed
+at 1920x1080. A static audit confirms 17 unique passenger IDs and 17 encounter
+payloads, each with an authored cue and response pair; runtime dispatch selects
+the authored encounter kind.
 
 ## Roster plan
 
