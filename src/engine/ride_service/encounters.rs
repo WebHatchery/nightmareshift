@@ -47,8 +47,9 @@ impl RideService {
         else {
             return;
         };
-        let followed =
-            encounter.safe_routes.contains(&route) && state.rules_violated == rules_violated_before;
+        // The passenger's reaction belongs to the route, while any rule
+        // violation remains a separate consequence for the driver.
+        let followed = encounter.safe_routes.contains(&route);
         state.encounter_status = Some(if followed {
             PassengerEncounterStatus::ActionTaken
         } else {

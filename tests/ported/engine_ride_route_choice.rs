@@ -63,6 +63,46 @@ fn the_passengers_own_rule_costs_more_than_an_unrelated_one() {
     );
 }
 
+/// A safe passenger route resolves even when Route Restriction penalizes it.
+#[test]
+fn a_safe_route_resolves_when_route_restriction_penalizes_it() {
+    use nightmare_shift::data::loader::{load_guidelines, load_rules};
+    use nightmare_shift::engine::PassengerStateMachine;
+
+    let (mut state, data, mut stats) = driving_state(100.0, 480);
+    let jake = load_passengers()
+        .into_iter()
+        .find(|passenger| passenger.id == 2)
+        .expect("Jake Morrison");
+    state.current_passenger_need_state = PassengerStateMachine::initialize(&jake, 0.0);
+    state.current_passenger = Some(jake.clone());
+    state.current_guidelines = load_guidelines();
+    state.current_rules = load_rules()
+        .into_iter()
+        .filter(|rule| rule.id == 5)
+        .collect();
+    state.encounter_status = Some(PassengerEncounterStatus::Pending);
+    state.driving_phase = Some(DrivingPhase::Destination);
+    state.rng = macroquad_toolkit::rng::SeededRng::new(0x1A2E);
+
+    let outcome =
+        RideService::choose_route(&mut state, &data, &mut stats, RouteType::Shortcut, 0.0);
+
+    assert_eq!(outcome, RouteOutcome::RideCompleted);
+    assert_eq!(state.rules_violated, 1, "Route Restriction still applies");
+    assert_eq!(
+        state.encounter_status,
+        Some(PassengerEncounterStatus::ActionTaken)
+    );
+    assert!(state.consequence_notes.iter().any(|note| {
+        note == &jake
+            .encounter
+            .as_ref()
+            .expect("Jake's authored route encounter")
+            .action_response
+    }));
+}
+
 #[test]
 fn normal_route_relief_is_applied_after_the_passengers_reaction() {
     use nightmare_shift::engine::PassengerStateMachine;
