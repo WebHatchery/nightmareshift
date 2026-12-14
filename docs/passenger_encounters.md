@@ -39,6 +39,13 @@ Police route delivered him for $24 with RULES +0 and Almanac Lv. 1. The run
 reached the waiting screen at 0:36 with $76 from these fares; no third fare or
 Night 1 wrap-up was played. Every gameplay view and click was at 1920x1080.
 
+A later fresh, unseeded normal WASM Night 1 run at 1920x1080 delivered four
+fares: Mrs. Chen ($38, need -1, Almanac Lv. 2), Marcus Thompson ($26, need +25,
+RULES +0), Sarah Woods ($15 after choosing Normal Route against her quiet-road
+warning, need +42, passenger trust lost, RULES +0), and Jake Morrison ($8, need
++13, RULES +0, one brink prevented). The run was left at the passenger-waiting
+screen with $90 and 0:07 remaining; no Night 1 wrap-up was played.
+
 Live fare checks now include both opening passengers and several later
 passengers. A fresh normal run delivered Chen for $49 with Almanac progress,
 and Marcus for $22 with Almanac Lv. 2 and RULES +0 after his doubled reflection
