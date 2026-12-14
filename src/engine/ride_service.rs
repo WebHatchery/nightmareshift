@@ -89,19 +89,27 @@ impl RideService {
             constants: &data.constants,
             locations: &data.locations,
         };
+        // Death belongs to the sixth-night finale, not the ordinary fare
+        // draw. Keep the authored roster intact for the finale's forced pick
+        // while excluding him from both ordinary and related-passenger pools.
+        let ordinary_passengers: Vec<Passenger> = data
+            .passengers
+            .iter()
+            .filter(|passenger| passenger.id != DEATH_PASSENGER_ID)
+            .cloned()
+            .collect();
 
         // A night should read as connected rather than a shuffle: having
         // carried someone makes their associates more likely to turn up.
         // `RELATED_PASSENGER_SPAWN` is used as the probability it is authored
         // as — roll it, and on a hit draw only from the kin pool.
-        let kin = PassengerService::kin_of(&state.used_passengers, &data.passengers);
+        let kin = PassengerService::kin_of(&state.used_passengers, &ordinary_passengers);
         if !kin.is_empty()
             && state
                 .rng
                 .chance(data.constants.probabilities.related_passenger_spawn)
         {
-            let kin_pool: Vec<Passenger> = data
-                .passengers
+            let kin_pool: Vec<Passenger> = ordinary_passengers
                 .iter()
                 .filter(|p| kin.contains(&p.id))
                 .cloned()
@@ -128,7 +136,7 @@ impl RideService {
 
         match PassengerService::select_weather_aware_passenger(
             &mut state.rng,
-            &data.passengers,
+            &ordinary_passengers,
             &state.used_passengers,
             &context,
         ) {
