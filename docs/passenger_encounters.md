@@ -1,0 +1,85 @@
+# Passenger cockpit encounters
+
+## Goal and current baseline
+
+Every existing passenger should have a distinct, clue-led moment in the moving
+cab. The player should read the person and the road, use an appropriate control
+or route decision, see the passenger respond, and carry the lesson forward. Use
+the existing rules, route costs, passenger needs, events, inventory, weather,
+and progression. Do not add passengers or replace the campaign.
+
+The current `OpeningFare` system is a useful reference but is not yet a roster
+system: `passengerData.json` authors it only for Mrs. Chen and Marcus Thompson,
+and the implementation always offers the same mirror-versus-road action. In a
+fresh local WebAssembly campaign, both requests, mirror cues, responses, route
+transitions, exchanges, and ride completions were played with the visible
+pointer. Mrs. Chen settles when acknowledged and reveals the willow route;
+Marcus settles when the driver watches the road and the second face slips away.
+Both keep the road in view and the passenger visible. The pair demonstrates
+clear, contrasting clues, but the shared mirror choice cannot carry the rest of
+the roster without flattening their different needs.
+
+## Roster plan
+
+Designs below preserve each passenger's authored identity, exception, and route
+preferences. They are proposals until implemented and verified in the live
+campaign. Passenger IDs follow `assets/passengerData.json`; Death remains the
+special sixth-night fare.
+
+| ID and passenger | Identity / authored rule | Clue and cockpit decision | Intended response and danger | Implementation / verification |
+| --- | --- | --- | --- | --- |
+| 1 Mrs. Chen | Ghost; needs acknowledgement, low dashboard glare, and a gentle route | Locket photograph, searching glances in the rear-view mirror, and willow sign; look once or keep eyes on the road, then choose the scenic route | A brief glance settles her and reveals why she wants the willows. Repeatedly staring exposes the mirror truth; ignoring her lets loneliness turn hostile. | Reference complete. Normal browser ride and delivery verified; incorrect response, save/resume, and both review sizes remain to verify. |
+| 2 Jake Morrison | Hungry vampire/undead worker; never take an unscheduled shortcut; never accept his food | His watch loses time as he offers a meal; weigh the scheduled detour against the hunger deadline | Refuse the meal, then take the authored time-critical shortcut when his warning is clear. A long delay feeds his hunger; eating binds the driver to it. | Planned; not started. |
+| 3 Sarah Woods | Hunted survivor; GPS roads and roadside figures are dangerous | She recoils at a highway sign; a familiar figure appears in the treeline while the road continues | Choose a quiet back road and keep moving. Following the main road brings the hunter closer; braking lets a roadside figure board. | Planned; not started. |
+| 4 Dr. Hollow | Disgraced doctor; a real emergency can require stopping; his food or treatment is unsafe | Monitor and skin color show a genuine medical crisis while he offers help of his own | Pull over when the crisis becomes visible, then refuse his meal or treatment. Driving on worsens the emergency; accepting his offering binds the driver to his hunger. | Planned; not started. |
+| 5 The Collector | Artifact and soul trader; wants the driver's possessions | He prices the item currently carried and lays out an artifact that seems tailored to a need | Keep the item and refuse the trade, even when the offer looks fair. Trading costs a useful possession and advances his collection. | Planned; not started. |
+| 6 Tommy Sullivan | Lost child; needs to be acknowledged | His voice shakes when the driver looks away; the back-seat reflection is smaller than the passenger | Meet his eyes briefly when his distress is clear. Recognition calms him; silence and avoidance deepen his despair. Keep this distinct from Mrs. Chen through his childlike voice, missing-parent clues, and the way the street reacts. | Planned; not started. |
+| 7 Elena Vasquez | Singer who died in a fire; smoke memory makes sealed air dangerous | She coughs and claws at the window seal as smoke gathers on the inside of the glass | Open the window to let her breathe, then read whether she settles. Keeping it sealed lets the remembered fire take over. | Planned; not started. |
+| 8 Marcus Thompson | Hunted runner; his warning conflicts with the rule against conversation and unsafe shortcuts | He covers his eyes while a second face watches from the mirror; the roadside figure tries to make the driver slow | Keep the road in view, keep moving, and use a steady voice only when his panic reaches the warning stage. Looking up invites the pursuer; stopping lets it aboard. | Reference complete. Normal browser ride and delivery verified; incorrect response, save/resume, and both review sizes remain to verify. |
+| 9 Nurse Catherine | Nurse carrying guilt; conversation can steady her and a real sickness needs a stop | Her clipboard shakes, she turns green under streetlights, and asks for help in the silence | Speak calmly and stop when the physical emergency is unmistakable; decline her pulse check. Silence lets panic win, while accepting treatment crosses the medical rule. | Planned; not started. |
+| 10 Old Pete | Drowned fisherman; needs night air despite the sealed-window rule | Water rises in the footwell while the window crank moves and he asks after the tide | Crack the window for the sea air and watch the waterline. Keeping the cab sealed brings the tide inside; leaving the window open through a surge may carry its own cost. | Planned; not started. |
+| 11 Madame Zelda | Genuine psychic; hearing one warning can save the driver, but seeking more invites the future's toll | Her cards show the same ruined road and she names a turn before it appears | Hear the specific warning once, then choose the safe road from visible clues. Dismissing it can lead into the named danger; repeatedly soliciting prophecy exacts its toll. | Planned; not started. |
+| 12 Frank the Pianist | Musician bound by a melody contract; playing along completes it | Silent chords travel across the door; he hums a tune the driver almost recognizes | Leave the radio off and do not complete the melody. Playing along transfers the contract's song to the driver. | Planned; not started. |
+| 13 Sister Agnes | Investigator whose blessing is genuine protection | Her silver cross stays warm and steady even when the cab turns cold | Accept the blessing when offered; its protection matters later in the shift. Refusing it preserves the general rule but leaves the driver exposed. | Planned; not started. |
+| 14 Detective Morrison | Living investigator; answers disclose the driver's night and other passengers | He asks the same question in three forms and writes without looking at the pad | Decline to discuss routes or other fares and keep attention on driving. Answering gives a living hunter details that can endanger later rides. | Planned; not started. |
+| 15 The Midnight Mayor | Ancient city ruler; commands the driver to break a survival rule and tries to take control | Signals stay green in the direction he watches; he names a road as law, then asks for a forbidden action | Keep the wheel and refuse the command that breaks the active survival rule. Obeying his bait violates the real rule and can surrender the ride. | Planned; not started. |
+| 16 Death's Taxi Driver | Reaper and the true ending of the sixth night; offers to trade places | His side of the glass never fogs and the meter never changes; he gently offers the driver rest | Keep control and deliver him to the End of the Line. Accepting ends the shift; never expose Death as an ordinary spawn or change his endgame gate. | Planned; not started. |
+| 17 Mara Bell | Bellhop who died waiting; the hotel follows sound and room numbers | Keys tremble at hotel signs and the mirror shows a corridor instead of the road | Choose a steady, quiet road and avoid sharp shortcuts, patrol lights, and speaking a room number. Ringing keys lets the hotel draw closer. | Planned; not started. |
+
+## Shared implementation shape
+
+- Replace the mirror-specific encounter payload and branch with a reusable,
+  JSON-authored encounter definition and a small runtime encounter state.
+- Let authored stages react to existing campaign moments: pickup, route choice,
+  a relevant cab control, passenger dialogue, or a trade/item offer. Keep
+  decision resolution in game/engine code; screens only display clues and emit
+  the selected intent.
+- Reuse route and cab actions, rules/exceptions, passenger need, inventory,
+  trade, protections, and event outcomes. Add a reusable response capability
+  only when multiple passengers need it; do not branch on passenger IDs.
+- Keep the encounter attached to its current ride, serialize its progress with
+  the existing checkpoint, and make each response resolve at most once.
+- Preserve the ordinary campaign deck after the first two fares and preserve
+  seeded/daily runs, passenger rarity, saves, almanac, economy, and Death's
+  sixth-night access and ending.
+
+## Slice order and validation record
+
+1. Generalize the encounter data and ride state while retaining the two opening
+   examples as the first compatibility check.
+2. Implement and commit each passenger's encounter in roster order, grouping
+   only shared, reusable behavior infrastructure into its own coherent slice.
+3. For each passenger, verify campaign reachability, clue before decision,
+   intended and mistaken responses, visible consequence, progression, one-time
+   resolution, checkpoint resume, and 1920x1080 / 960x540 layouts. Use
+   developer-assisted setup only for focused rare/endgame checks and label it.
+4. Finish with the actual WebAssembly campaign, formatting, strict Clippy,
+   source-size and asset-registry gates, and relevant existing tests. Do not add
+   tests for experimental encounter balance or layout.
+
+| Passenger group | Implementation status | Verification status |
+| --- | --- | --- |
+| Shared encounter system | Planned | Current WebAssembly build and first two ordinary fares played before redesign; save resume not yet checked. |
+| Mrs. Chen and Marcus Thompson | Existing mirror prototype | Normal campaign, intended response, route continuation, exchange, and delivery played in browser; wrong response, both review sizes, and save/resume not yet checked. |
+| Jake Morrison through Death (IDs 2-16, excluding 8) | Not started | Not started. |
+| Mara Bell | Not started | Not started. |
