@@ -19,6 +19,16 @@ with `Loading`. After the fix, a normal WASM run was paused at Chen's pickup
 route, exited to menu, reloaded, and resumed with the same route options; the
 scenic ride then completed for $49, need -1, and RULES +0.
 
+The 2026-12-14 follow-up did not add fare verification. Chrome full-screen on
+the 1920x1080 desktop initially rendered a 1920x1080 canvas, but after Start
+Shift opened the First Shift Tutorial the browser viewport and canvas settled
+at 1920x1024. The run was stopped before entering the briefing, honoring the
+user's 1920x1080-only gameplay-testing instruction. Two earlier developer-
+assisted native bot runs also stopped before The Last Fare: the first lost to a
+passenger meltdown on Night 2; the second, with all skills unlocked, ran short
+of its Night 4 earnings/time quota. Death's forced fare and ending therefore
+remain unverified in-browser.
+
 Live fare checks now include both opening passengers and several later
 passengers. A fresh normal run delivered Chen for $49 with Almanac progress,
 and Marcus for $22 with Almanac Lv. 2 and RULES +0 after his doubled reflection
