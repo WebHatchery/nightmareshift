@@ -342,6 +342,17 @@
   {
     "id": 3,
     "name": "Sarah Woods",
+    "encounter": {
+      "kind": "route_choice",
+      "cue": "A woman runs between the trees at taxi speed. Sarah turns the GPS face down. \"Not the highway. Take the quiet road, and don't stop for anyone.\"",
+      "actionResponse": "You take the quiet service road. The highway lights thin behind you, and the running figure drops out of the mirror. Sarah lets go of the door lock.",
+      "defaultResponse": "The GPS pulls you onto the lit main road. Sarah folds against the door as the figure keeps pace outside her window.",
+      "sign": "HIGHWAY / MAIN ROUTE",
+      "safeRoutes": [
+        "scenic"
+      ],
+      "defaultNeedAdjustment": 12
+    },
     "emoji": "👩‍🦰",
     "description": "Young woman with dirt under her fingernails",
     "pickup": "Forest Road",

@@ -3,7 +3,8 @@ mod cab;
 
 use super::Game;
 use crate::data::{
-    Consequence, ConsequenceType, Passenger, ProtectionType, ReputationConstants, RouteType,
+    Consequence, ConsequenceType, EncounterKind, Passenger, ProtectionType, ReputationConstants,
+    RouteType,
 };
 use crate::engine::*;
 use crate::state::*;
@@ -655,6 +656,21 @@ impl Game {
                         .map(|entry| entry.route_type)
                 })
                 .unwrap_or(RouteType::Normal);
+            let deferred_route_encounter = self.game_state.driving_phase
+                == Some(DrivingPhase::Destination)
+                && self
+                    .game_state
+                    .pending_passenger_encounter()
+                    .is_some_and(|encounter| encounter.kind == EncounterKind::RouteChoice);
+            if deferred_route_encounter {
+                let rules_violated_before = self.game_state.rules_violated;
+                RideService::resolve_route_encounter(
+                    &mut self.game_state,
+                    completion_route,
+                    current_time,
+                    rules_violated_before,
+                );
+            }
             self.complete_ride(completion_route);
         }
     }

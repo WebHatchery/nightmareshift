@@ -34,7 +34,7 @@ impl RideService {
         }
     }
 
-    pub(super) fn resolve_route_encounter(
+    pub(crate) fn resolve_route_encounter(
         state: &mut GameState,
         route: RouteType,
         current_time: f64,
