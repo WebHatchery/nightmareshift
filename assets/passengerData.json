@@ -2374,6 +2374,18 @@
   {
     "id": 15,
     "name": "The Midnight Mayor",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "drive_dark",
+      "actionLabel": "Obey: switch off the headlights",
+      "actionDetail": "Let him take the wheel",
+      "cue": "Every traffic light turns green when the Mayor looks at it. He points at the headlight switch. \"Turn them out. The city's law is mine.\"",
+      "actionResponse": "You tap the lights. Every green signal goes black, and the wheel turns under your hands. The Mayor takes the shift.",
+      "defaultResponse": "You keep the headlights steady and your hands on the wheel. The signals turn red again; the Mayor's hand slowly leaves the switch.",
+      "defaultNeedAdjustment": 9,
+      "actionEffect": "end_run",
+      "raiseNeedToWarning": true
+    },
     "emoji": "🎩",
     "description": "Impossibly tall figure in formal attire from another era",
     "pickup": "City Hall",
