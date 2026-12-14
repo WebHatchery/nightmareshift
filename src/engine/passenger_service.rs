@@ -286,9 +286,10 @@ impl PassengerService {
         player_stats: &PlayerStats,
         constants: &ConstantsData,
     ) -> bool {
-        // Already unlocked
+        // This return value means a new unlock should be reported to the
+        // player. An existing story is not a fresh unlock on every ride.
         if player_stats.is_backstory_unlocked(passenger_id) {
-            return true;
+            return false;
         }
 
         let is_first = player_stats.is_first_encounter(passenger_id);

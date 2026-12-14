@@ -70,3 +70,16 @@ fn most_of_the_roster_is_reachable_as_kin() {
         passengers.len()
     );
 }
+
+/// An already revealed backstory must not be reported as a new unlock again.
+#[test]
+fn an_unlocked_backstory_is_not_reported_as_new() {
+    let mut stats = PlayerStats::new();
+    stats.unlock_backstory(1);
+    let constants = nightmare_shift::data::loader::load_constants();
+    let mut rng = macroquad_toolkit::rng::SeededRng::new(0xC4E1);
+
+    assert!(!PassengerService::check_backstory_unlock(
+        &mut rng, 1, &stats, &constants
+    ));
+}
