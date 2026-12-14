@@ -680,6 +680,13 @@
   {
     "id": 5,
     "name": "The Collector",
+    "encounter": {
+      "kind": "trade_offer",
+      "cue": "A paper tag on the Collector's case bears your name backward. The ward inside reflects your seat with one possession missing. He names what he wants and waits for you to give it up.",
+      "actionResponse": "You hand over the named possession. The Collector seals it beneath your signature; the ward warms in your palm.",
+      "defaultResponse": "You refuse and keep what is yours. The name on the tag fades as the Collector closes the case.",
+      "actionNeedAdjustment": -8
+    },
     "emoji": "🕴️",
     "description": "Well-dressed figure with multiple briefcases",
     "pickup": "Antique Shop",

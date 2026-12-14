@@ -2,7 +2,7 @@
 
 use macroquad::prelude::*;
 
-use crate::data::{GameData, Rarity};
+use crate::data::{EncounterKind, GameData, Rarity};
 use crate::state::GameState;
 use crate::ui::draw_ui_text;
 use crate::ui::{
@@ -14,6 +14,7 @@ use crate::ui::{
 /// The item buttons start below two wrapped lines of "they are looking for"
 /// and the "select an item" label that sits 20px above them.
 const BUTTONS_TOP: f32 = 190.0;
+const ENCOUNTER_BUTTONS_TOP: f32 = 250.0;
 const ITEM_ROW_H: f32 = 45.0;
 const DECLINE_GAP: f32 = 22.0;
 const BUTTON_H: f32 = 40.0;
@@ -133,7 +134,17 @@ fn draw_pending_trade(
     let visible: Vec<_> = tradeable.iter().skip(page * 3).take(3).collect();
     let rows = visible.len().max(1) as f32;
     let navigation_h = if page_count > 1 { 42.0 } else { 0.0 };
-    let panel_h = BUTTONS_TOP + rows * ITEM_ROW_H + navigation_h + DECLINE_GAP + BUTTON_H + 32.0;
+    let encounter_cue = game_state
+        .pending_passenger_encounter()
+        .filter(|encounter| encounter.kind == EncounterKind::TradeOffer)
+        .map(|encounter| encounter.cue.as_str())
+        .filter(|cue| !cue.is_empty());
+    let buttons_top = if encounter_cue.is_some() {
+        ENCOUNTER_BUTTONS_TOP
+    } else {
+        BUTTONS_TOP
+    };
+    let panel_h = buttons_top + rows * ITEM_ROW_H + navigation_h + DECLINE_GAP + BUTTON_H + 32.0;
     let trade_rect = UiRect::centered_x(screen_width(), 146.0, screen_width().min(460.0), panel_h);
     draw_glass_panel(trade_rect, colors::ACCENT_SKY);
 
@@ -163,6 +174,20 @@ fn draw_pending_trade(
         colors::TEXT_PRIMARY,
     );
 
+    if let Some(cue) = encounter_cue {
+        draw_wrapped_text(
+            cue,
+            (inner.x, inner.y + 74.0),
+            inner.w,
+            fonts::SIZE_XS,
+            15.0,
+            colors::TEXT_SECONDARY,
+            3,
+        );
+    }
+
+    let offer_y = if encounter_cue.is_some() { 128.0 } else { 76.0 };
+
     // Offered item
     let rarity_color = match offered_item.rarity {
         Rarity::Common => colors::TEXT_MUTED,
@@ -181,7 +206,7 @@ fn draw_pending_trade(
     draw_ui_text(
         &offer_text,
         inner.x,
-        inner.y + 76.0,
+        inner.y + offer_y,
         fonts::SIZE_MD,
         rarity_color,
     );
@@ -194,7 +219,7 @@ fn draw_pending_trade(
     if !offered_item.description.is_empty() {
         draw_wrapped_text(
             &offered_item.description,
-            (inner.x, inner.y + 94.0),
+            (inner.x, inner.y + offer_y + 18.0),
             inner.w,
             fonts::SIZE_XS,
             15.0,
@@ -219,7 +244,7 @@ fn draw_pending_trade(
     };
     draw_wrapped_text(
         &wants_text,
-        (inner.x, inner.y + 132.0),
+        (inner.x, inner.y + offer_y + 56.0),
         inner.w,
         fonts::SIZE_SM,
         16.0,
@@ -232,7 +257,7 @@ fn draw_pending_trade(
     );
 
     // Buttons
-    let btn_y = inner.y + BUTTONS_TOP;
+    let btn_y = inner.y + buttons_top;
     let btn_w = 200.0;
     let center_x = screen_width() / 2.0;
 
