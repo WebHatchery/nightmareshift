@@ -162,7 +162,7 @@
         "visible": true,
         "actionKey": "open_window",
         "actionType": "forbidden",
-        "relatedGuidelineId": 1009,
+        "relatedGuidelineId": 1002,
         "defaultOutcome": "Closed windows keep whispers, ash, and hungry winds outside the cab.",
         "exceptions": [],
         "followConsequences": [
