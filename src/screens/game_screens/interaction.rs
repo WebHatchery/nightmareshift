@@ -16,7 +16,7 @@ pub fn draw_interaction(state: &GameState) -> UiAction {
                 vec![
                     Choice::new(
                         encounter.action_label.clone(),
-                        "Use the cab control",
+                        encounter.action_detail.clone(),
                         UiAction::PerformRuleAction(encounter.action_key.clone()),
                     ),
                     Choice::new(

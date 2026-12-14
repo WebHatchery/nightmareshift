@@ -284,6 +284,8 @@ pub struct PassengerEncounter {
     pub action_key: String,
     #[serde(default = "default_encounter_action_label")]
     pub action_label: String,
+    #[serde(default = "default_encounter_action_detail")]
+    pub action_detail: String,
     #[serde(default)]
     pub double: bool,
     pub cue: String,
@@ -314,6 +316,10 @@ fn default_encounter_action() -> String {
 
 fn default_encounter_action_label() -> String {
     "Look into the mirror".to_string()
+}
+
+fn default_encounter_action_detail() -> String {
+    "Use the cab control".to_string()
 }
 
 /// The campaign moment that resolves the authored encounter.

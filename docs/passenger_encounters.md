@@ -53,6 +53,8 @@ special sixth-night fare.
   a relevant cab control, passenger dialogue, or a trade/item offer. Keep
   decision resolution in game/engine code; screens only display clues and emit
   the selected intent.
+- Let authored cab-action details explain the response when the choice is a
+  conversation or offered object rather than a physical control.
 - Reuse route and cab actions, rules/exceptions, passenger need, inventory,
   trade, protections, and event outcomes. Add a reusable response capability
   only when multiple passengers need it; do not branch on passenger IDs.
