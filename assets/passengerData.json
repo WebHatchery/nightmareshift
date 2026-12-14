@@ -1018,6 +1018,17 @@
   {
     "id": 7,
     "name": "Elena Vasquez",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "open_window",
+      "actionLabel": "Crack the window",
+      "cue": "Smoke gathers on the inside of the glass. Elena claws at her collar and the sealed window. \"Please, I can't breathe.\"",
+      "actionResponse": "You crack the window. Cold air cuts through the smoke; Elena takes one full breath and lets go of the seal.",
+      "defaultResponse": "You keep the window shut. The glass clouds from the inside, and Elena's knocking follows the rhythm of a fire bell.",
+      "actionNeedAdjustment": -15,
+      "defaultNeedAdjustment": 14,
+      "raiseNeedToWarning": true
+    },
     "emoji": "💃",
     "description": "Dancer in vintage dress, speaks with old accent",
     "pickup": "Old Theater District",
