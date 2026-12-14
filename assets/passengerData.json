@@ -503,6 +503,17 @@
   {
     "id": 4,
     "name": "Dr. Hollow",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "stop_vehicle",
+      "actionLabel": "Stop Cab",
+      "cue": "A monitor in Dr. Hollow's bag falls out of rhythm with his breathing. His hands shake; gray sweat shines on his skin. \"Stop the cab. Something is wrong.\" He offers you an uncapped syringe to settle your own nerves.",
+      "actionResponse": "You pull over under a working streetlamp and leave the syringe untouched. The monitor finds a steady beat. Dr. Hollow takes the case from his lap, careful now.",
+      "defaultResponse": "You keep rolling. The monitor's beeps slip beneath the engine, then start matching it. Dr. Hollow's gray fingers close around the syringe.",
+      "actionNeedAdjustment": -10,
+      "defaultNeedAdjustment": 10,
+      "raiseNeedToWarning": true
+    },
     "emoji": "👨‍⚕️",
     "description": "Doctor with old-fashioned medical bag",
     "pickup": "Abandoned Hospital",
