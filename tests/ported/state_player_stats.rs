@@ -11,6 +11,54 @@ fn shift(earnings: u32, rides: u32, violations: u32) -> GameState {
     state
 }
 
+/// Death cannot be encountered or studied before The Last Fare, so his
+/// unknown almanac entry cannot be required to reach that fare.
+#[test]
+fn death_does_not_block_his_first_fare() {
+    let passengers = nightmare_shift::data::loader::load_passengers();
+    assert_eq!(passengers.len(), 17);
+    assert_eq!(
+        passengers
+            .iter()
+            .filter(|passenger| passenger.id != DEATH_PASSENGER_ID)
+            .count(),
+        16
+    );
+
+    let mut stats = PlayerStats::new();
+    for passenger in passengers
+        .iter()
+        .filter(|passenger| passenger.id != DEATH_PASSENGER_ID)
+    {
+        stats.almanac_progress.insert(
+            passenger.id,
+            AlmanacEntry {
+                passenger_id: passenger.id,
+                encountered: true,
+                knowledge_level: 3,
+                ..AlmanacEntry::default()
+            },
+        );
+    }
+
+    assert_eq!(
+        stats.get_almanac_entry(DEATH_PASSENGER_ID).knowledge_level,
+        0
+    );
+    assert!(stats.has_mastered_all_ordinary_passengers(&passengers));
+
+    let ordinary = passengers
+        .iter()
+        .find(|passenger| passenger.id != DEATH_PASSENGER_ID)
+        .expect("an ordinary passenger");
+    stats
+        .almanac_progress
+        .get_mut(&ordinary.id)
+        .expect("mastered almanac entry")
+        .knowledge_level = 2;
+    assert!(!stats.has_mastered_all_ordinary_passengers(&passengers));
+}
+
 /// Progress reaching its target has to be the same moment the achievement
 /// unlocks.
 ///

@@ -66,9 +66,9 @@ Reduced Motion holds the street still while preserving visibility and feedback.
 Playable horror-shift loop with passenger tells, route choices, rules, fuel
 pressure, earnings, and upgrades, over a five-night run whose quota and
 difficulty rise each night. Knowledge is earned as well as bought — surviving
-rides and noticing tells fill the almanac — and a fully mastered roster opens
-the endgame: a sixth night with no quota and a single fare, Death himself,
-whose delivery is the run's true ending.
+rides and noticing tells fill the almanac — and mastering all 16 ordinary
+passengers opens the endgame: a sixth night with no quota and a single fare,
+Death himself, whose delivery is the run's true ending.
 
 Remaining engineering work is tracked as concise, actionable items in
 `TODO.md`; the playable loop, seeded runs, settings, audio loading, packaging,

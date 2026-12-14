@@ -123,8 +123,9 @@ impl Game {
 
             // Past the last ordinary night lies The Last Fare: quota is moot
             // (Death pays nothing), and the only success is delivering him.
-            // Reachable only when night 5 was survived with the whole roster
-            // mastered — `end_shift` holds the run open in that case.
+            // Reachable after night 5 when every ordinary passenger is
+            // mastered — Death's entry cannot be studied before this fare.
+            // `end_shift` holds the run open in that case.
             if night > nights_per_run {
                 self.game_state.last_fare_night = true;
                 self.game_state.minimum_earnings = 0;
@@ -295,17 +296,13 @@ impl Game {
         }
     }
 
-    /// Whether the whole roster is mastered — the gate for The Last Fare.
-    /// "All knowledge" means every soul in the almanac at Lv.3, the reaper
-    /// included, whether studied with lore or learned ride by ride.
+    /// Whether every ordinary passenger is mastered — the gate for The Last Fare.
+    /// Death cannot be encountered or studied until that gate opens, so his
+    /// entry must not be a prerequisite for his own fare.
     fn death_gate_met(&self) -> bool {
         self.game_data.as_ref().is_some_and(|data| {
-            data.passengers.iter().all(|passenger| {
-                self.player_stats
-                    .get_almanac_entry(passenger.id)
-                    .knowledge_level
-                    >= 3
-            })
+            self.player_stats
+                .has_mastered_all_ordinary_passengers(&data.passengers)
         })
     }
 

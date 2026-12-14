@@ -2,7 +2,7 @@
 
 use super::game_state::PassengerReputation;
 use super::key_bindings::KeyBindings;
-use crate::data::RouteType;
+use crate::data::{Passenger, RouteType, DEATH_PASSENGER_ID};
 use macroquad_toolkit::achievements::{Achievement, Achievements};
 use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::HashMap;
@@ -524,6 +524,16 @@ impl PlayerStats {
             .values()
             .filter(|entry| entry.knowledge_level >= 3)
             .count()
+    }
+
+    /// Whether the passenger knowledge that opens The Last Fare is complete.
+    /// Death cannot be encountered until that fare, so his unknown entry must
+    /// not be required to unlock it.
+    pub fn has_mastered_all_ordinary_passengers(&self, passengers: &[Passenger]) -> bool {
+        passengers
+            .iter()
+            .filter(|passenger| passenger.id != DEATH_PASSENGER_ID)
+            .all(|passenger| self.get_almanac_entry(passenger.id).knowledge_level >= 3)
     }
 
     /// How close the driver is to an achievement, in that achievement's own
