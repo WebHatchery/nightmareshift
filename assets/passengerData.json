@@ -2754,6 +2754,18 @@
   {
     "id": 17,
     "name": "Mara Bell",
+    "encounter": {
+      "kind": "route_choice",
+      "cue": "Mara's keys ring though the cab is still. The mirror shows a hotel corridor where the road should be; she presses a finger to her lips and points toward the long, quiet street.",
+      "actionResponse": "You take the long scenic road. The keys fall still at the first bend, and the corridor folds back into the mirror.",
+      "defaultResponse": "The shortcut turns too sharply. The keys strike one another, and the hotel corridor opens behind you.",
+      "sign": "HOTEL - NO VACANCY",
+      "safeRoutes": [
+        "scenic"
+      ],
+      "actionNeedAdjustment": -13,
+      "defaultNeedAdjustment": 12
+    },
     "emoji": "🔔",
     "description": "A midnight bellhop carrying a ring of keys that open rooms the hotel no longer has",
     "pickup": "Downtown Hotel",
