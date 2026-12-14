@@ -8,16 +8,15 @@ or route decision, see the passenger respond, and carry the lesson forward. Use
 the existing rules, route costs, passenger needs, events, inventory, weather,
 and progression. Do not add passengers or replace the campaign.
 
-The current `OpeningFare` system is a useful reference but is not yet a roster
-system: `passengerData.json` authors it only for Mrs. Chen and Marcus Thompson,
-and the implementation always offers the same mirror-versus-road action. In a
-fresh local WebAssembly campaign, both requests, mirror cues, responses, route
-transitions, exchanges, and ride completions were played with the visible
-pointer. Mrs. Chen settles when acknowledged and reveals the willow route;
-Marcus settles when the driver watches the road and the second face slips away.
-Both keep the road in view and the passenger visible. The pair demonstrates
-clear, contrasting clues, but the shared mirror choice cannot carry the rest of
-the roster without flattening their different needs.
+Before the shared-system slice, a mirror-specific `OpeningFare` was authored
+only for Mrs. Chen and Marcus Thompson, and both always used the same
+mirror-versus-road action. The new `PassengerEncounter` supports authored cab
+actions, route choices, and trade offers while each passenger keeps their own
+clue, response, need change, and consequence. In a fresh local WebAssembly
+campaign, Chen's current implementation was played with the visible pointer:
+the locket cue appeared before the mirror choice, the scenic route followed,
+and the ordinary flower trade and ride reward remained available. Marcus's
+generic data is migrated; his new-build browser check is still pending.
 
 ## Roster plan
 
@@ -28,14 +27,14 @@ special sixth-night fare.
 
 | ID and passenger | Identity / authored rule | Clue and cockpit decision | Intended response and danger | Implementation / verification |
 | --- | --- | --- | --- | --- |
-| 1 Mrs. Chen | Ghost; needs acknowledgement, low dashboard glare, and a gentle route | Locket photograph, searching glances in the rear-view mirror, and willow sign; look once or keep eyes on the road, then choose the scenic route | A brief glance settles her and reveals why she wants the willows. Repeatedly staring exposes the mirror truth; ignoring her lets loneliness turn hostile. | Reference complete. Normal browser ride and delivery verified; incorrect response, save/resume, and both review sizes remain to verify. |
+| 1 Mrs. Chen | Ghost; needs acknowledgement, low dashboard glare, and a gentle route | Locket photograph, searching glances in the rear-view mirror, and willow sign; look once or keep eyes on the road, then choose the scenic route | A brief glance settles her and reveals why she wants the willows. Repeatedly staring exposes the mirror truth; ignoring her lets loneliness turn hostile. | Generic implementation complete. Current normal WASM ride verified at 1920x1080, including mirror response, route, flower trade, and fare; wrong response, save/resume, and 960x540 remain. |
 | 2 Jake Morrison | Hungry vampire/undead worker; never take an unscheduled shortcut; never accept his food | His watch loses time as he offers a meal; weigh the scheduled detour against the hunger deadline | Refuse the meal, then take the authored time-critical shortcut when his warning is clear. A long delay feeds his hunger; eating binds the driver to it. | Planned; not started. |
 | 3 Sarah Woods | Hunted survivor; GPS roads and roadside figures are dangerous | She recoils at a highway sign; a familiar figure appears in the treeline while the road continues | Choose a quiet back road and keep moving. Following the main road brings the hunter closer; braking lets a roadside figure board. | Planned; not started. |
 | 4 Dr. Hollow | Disgraced doctor; a real emergency can require stopping; his food or treatment is unsafe | Monitor and skin color show a genuine medical crisis while he offers help of his own | Pull over when the crisis becomes visible, then refuse his meal or treatment. Driving on worsens the emergency; accepting his offering binds the driver to his hunger. | Planned; not started. |
 | 5 The Collector | Artifact and soul trader; wants the driver's possessions | He prices the item currently carried and lays out an artifact that seems tailored to a need | Keep the item and refuse the trade, even when the offer looks fair. Trading costs a useful possession and advances his collection. | Planned; not started. |
 | 6 Tommy Sullivan | Lost child; needs to be acknowledged | His voice shakes when the driver looks away; the back-seat reflection is smaller than the passenger | Meet his eyes briefly when his distress is clear. Recognition calms him; silence and avoidance deepen his despair. Keep this distinct from Mrs. Chen through his childlike voice, missing-parent clues, and the way the street reacts. | Planned; not started. |
 | 7 Elena Vasquez | Singer who died in a fire; smoke memory makes sealed air dangerous | She coughs and claws at the window seal as smoke gathers on the inside of the glass | Open the window to let her breathe, then read whether she settles. Keeping it sealed lets the remembered fire take over. | Planned; not started. |
-| 8 Marcus Thompson | Hunted runner; his warning conflicts with the rule against conversation and unsafe shortcuts | He covers his eyes while a second face watches from the mirror; the roadside figure tries to make the driver slow | Keep the road in view, keep moving, and use a steady voice only when his panic reaches the warning stage. Looking up invites the pursuer; stopping lets it aboard. | Reference complete. Normal browser ride and delivery verified; incorrect response, save/resume, and both review sizes remain to verify. |
+| 8 Marcus Thompson | Hunted runner; his warning conflicts with the rule against conversation and unsafe shortcuts | He covers his eyes while a second face watches from the mirror; the roadside figure tries to make the driver slow | Keep the road in view, keep moving, and use a steady voice only when his panic reaches the warning stage. Looking up invites the pursuer; stopping lets it aboard. | Generic implementation complete. The previous normal WASM version was played; current generic build, wrong response, save/resume, and both review sizes remain. |
 | 9 Nurse Catherine | Nurse carrying guilt; conversation can steady her and a real sickness needs a stop | Her clipboard shakes, she turns green under streetlights, and asks for help in the silence | Speak calmly and stop when the physical emergency is unmistakable; decline her pulse check. Silence lets panic win, while accepting treatment crosses the medical rule. | Planned; not started. |
 | 10 Old Pete | Drowned fisherman; needs night air despite the sealed-window rule | Water rises in the footwell while the window crank moves and he asks after the tide | Crack the window for the sea air and watch the waterline. Keeping the cab sealed brings the tide inside; leaving the window open through a surge may carry its own cost. | Planned; not started. |
 | 11 Madame Zelda | Genuine psychic; hearing one warning can save the driver, but seeking more invites the future's toll | Her cards show the same ruined road and she names a turn before it appears | Hear the specific warning once, then choose the safe road from visible clues. Dismissing it can lead into the named danger; repeatedly soliciting prophecy exacts its toll. | Planned; not started. |
@@ -79,7 +78,7 @@ special sixth-night fare.
 
 | Passenger group | Implementation status | Verification status |
 | --- | --- | --- |
-| Shared encounter system | Planned | Current WebAssembly build and first two ordinary fares played before redesign; save resume not yet checked. |
-| Mrs. Chen and Marcus Thompson | Existing mirror prototype | Normal campaign, intended response, route continuation, exchange, and delivery played in browser; wrong response, both review sizes, and save/resume not yet checked. |
+| Shared encounter system | Implemented | Check/build, strict Clippy, roster/content, asset registry, source-size, and legacy checkpoint compatibility checks pass. Current normal WASM Chen fare played at 1920x1080 through response, route, trade, and delivery; compact layout and in-browser checkpoint resume remain. |
+| Mrs. Chen and Marcus Thompson | Generic data implementation complete | Chen verified in current build; Marcus was played before migration but needs a current-build browser check. Wrong responses, both review sizes, and in-browser save/resume remain. |
 | Jake Morrison through Death (IDs 2-16, excluding 8) | Not started | Not started. |
 | Mara Bell | Not started | Not started. |

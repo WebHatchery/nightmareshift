@@ -3,6 +3,7 @@
 //! Route selection lives in `route_choice`; the mid-ride event deck lives in
 //! `events`. Both extend `RideService` with further `impl` blocks.
 
+mod encounters;
 mod events;
 mod risk;
 mod route_choice;
@@ -68,14 +69,13 @@ impl RideService {
         }
 
         // Count offers so declining still means passing this passenger by.
-        if state.opening.is_some() {
+        if state.opening_sequence_active() {
             if let Some(passenger) = data
                 .passengers
                 .iter()
-                .filter(|p| p.opening.is_some())
+                .filter(|p| p.opening_sequence)
                 .nth(state.used_passengers.len())
             {
-                state.opening = Some(OpeningChoice::Pending);
                 return Self::present_passenger(state, passenger.clone(), current_time);
             }
             state.opening = None;
@@ -156,6 +156,10 @@ impl RideService {
     /// pick their opening line, and move to the ride request.
     fn present_passenger(state: &mut GameState, passenger: Passenger, current_time: f64) -> bool {
         state.used_passengers.push(passenger.id);
+        state.encounter_status = passenger
+            .encounter
+            .as_ref()
+            .map(|_| PassengerEncounterStatus::Pending);
         state.current_passenger_need_state =
             PassengerStateMachine::initialize(&passenger, current_time);
         // Select dialogue once and store it
@@ -240,6 +244,7 @@ impl RideService {
         state.current_passenger_need_state = None;
         state.current_ride = None;
         state.current_event = None;
+        state.encounter_status = None;
         state.game_phase = GamePhase::Waiting;
     }
 
@@ -386,6 +391,9 @@ impl RideService {
                 state.trade_page = 0;
                 state.pending_trade =
                     Some((trade.passenger_name.clone(), trade.offered_item.clone()));
+            }
+            if state.pending_trade.is_none() {
+                Self::resolve_trade_encounter(state, false);
             }
 
             // Create completion data

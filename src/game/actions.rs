@@ -284,6 +284,7 @@ impl Game {
             }
             UiAction::DeclineTrade => {
                 if self.screen == Screen::Game && self.game_state.game_phase == GamePhase::DropOff {
+                    RideService::resolve_trade_encounter(&mut self.game_state, false);
                     self.game_state.pending_trade = None;
                     self.game_state.trade_page = 0;
                 }
@@ -315,8 +316,15 @@ impl Game {
         match self.game_state.game_phase {
             GamePhase::Waiting => self.spawn_passenger(),
             GamePhase::Interaction if self.event_needs_an_answer() => {}
-            GamePhase::Interaction if self.game_state.opening_fare().is_some() => {
-                self.answer_mirror(false);
+            GamePhase::Interaction
+                if self
+                    .game_state
+                    .pending_passenger_encounter()
+                    .is_some_and(|encounter| {
+                        encounter.kind == crate::data::EncounterKind::CabAction
+                    }) =>
+            {
+                self.resolve_passenger_encounter(None);
             }
             GamePhase::Interaction => self.continue_past_event(),
             GamePhase::DropOff if self.game_state.pending_trade.is_none() => {

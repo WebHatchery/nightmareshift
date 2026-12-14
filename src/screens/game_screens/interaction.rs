@@ -1,20 +1,32 @@
 //! Passenger and road events surface as dialogue in the same moving cab.
 use super::cockpit::{dashboard, latest_line, Choice};
-use crate::{state::GameState, ui::UiAction};
+use crate::{data::EncounterKind, state::GameState, ui::UiAction};
 
 pub fn draw_interaction(state: &GameState) -> UiAction {
-    if let (Some(fare), Some(passenger)) = (state.opening_fare(), &state.current_passenger) {
-        return dashboard(
-            state,
-            &passenger.name,
-            &fare.cue,
-            "",
-            vec![Choice::new(
-                "Keep your eyes on the road",
+    if let (Some(encounter), Some(passenger)) = (
+        state.pending_passenger_encounter(),
+        &state.current_passenger,
+    ) {
+        if encounter.kind == EncounterKind::CabAction {
+            return dashboard(
+                state,
+                &passenger.name,
+                &encounter.cue,
                 "",
-                UiAction::Continue,
-            )],
-        );
+                vec![
+                    Choice::new(
+                        encounter.action_label.clone(),
+                        "Use the cab control",
+                        UiAction::PerformRuleAction(encounter.action_key.clone()),
+                    ),
+                    Choice::new(
+                        "Keep driving",
+                        "Leave the moment unanswered",
+                        UiAction::Continue,
+                    ),
+                ],
+            );
+        }
     }
     let clue = latest_line(state).unwrap_or_default();
     let Some(event) = &state.current_event else {

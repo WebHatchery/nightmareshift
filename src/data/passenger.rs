@@ -272,20 +272,77 @@ pub const DEATH_PASSENGER_ID: u32 = 16;
 /// is always played against his rule, with its relief reachable.
 pub const DEATHS_RULE_ID: u32 = 20;
 
-/// The passenger's first-night encounter, also carried in a saved ride.
+/// The encounter shown during a passenger's ride. Passenger-authored text and
+/// trigger selection stay in `passengerData.json`; campaign code resolves the
+/// resulting action through the same rule, route, and trade systems as play.
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct OpeningFare {
+#[serde(rename_all = "camelCase")]
+pub struct PassengerEncounter {
+    #[serde(default)]
+    pub kind: EncounterKind,
+    #[serde(default = "default_encounter_action")]
+    pub action_key: String,
+    #[serde(default = "default_encounter_action_label")]
+    pub action_label: String,
+    #[serde(default)]
     pub double: bool,
     pub cue: String,
-    pub glance: String,
-    pub road: String,
+    #[serde(default, alias = "glance")]
+    pub action_response: String,
+    #[serde(default, alias = "road")]
+    pub default_response: String,
     pub sign: Option<String>,
+    #[serde(default)]
+    pub safe_routes: Vec<RouteType>,
+    #[serde(default)]
+    pub action_need_adjustment: i32,
+    #[serde(default)]
+    pub default_need_adjustment: i32,
+    #[serde(default)]
+    pub action_effect: EncounterEffect,
+    #[serde(default)]
+    pub action_protection: u32,
+    #[serde(default)]
+    pub action_trust_adjustment: f32,
+    #[serde(default)]
+    pub raise_need_to_warning: bool,
+}
+
+fn default_encounter_action() -> String {
+    "eye_contact".to_string()
+}
+
+fn default_encounter_action_label() -> String {
+    "Look into the mirror".to_string()
+}
+
+/// The campaign moment that resolves the authored encounter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EncounterKind {
+    #[default]
+    CabAction,
+    RouteChoice,
+    TradeOffer,
+}
+
+/// A small set of reusable encounter outcomes. Most responses continue the
+/// ride; a passenger can author an end-of-run choice without an ID branch.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EncounterEffect {
+    #[default]
+    Continue,
+    EndRun,
 }
 
 /// A supernatural passenger in the game
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Passenger {
-    pub opening: Option<OpeningFare>,
+    #[serde(default, rename = "encounter", alias = "opening")]
+    pub encounter: Option<PassengerEncounter>,
+    #[serde(rename = "openingSequence", default)]
+    pub opening_sequence: bool,
     pub id: u32,
     pub name: String,
     // `emoji` is authored on every passenger and read by nothing:

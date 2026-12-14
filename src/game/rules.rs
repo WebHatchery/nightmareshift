@@ -157,7 +157,7 @@ impl Game {
             // Give both opening passengers the first-ride grace. A bad
             // glance still spends protection or registers a violation.
             if self.game_state.rides_completed == 0
-                || (action_key == "eye_contact" && self.game_state.opening_fare().is_some())
+                || (action_key == "eye_contact" && self.game_state.opening_sequence_active())
             {
                 self.game_state.current_dialogue = Some(CurrentDialogue {
                     text: if hidden {
@@ -434,6 +434,7 @@ impl Game {
         let Some(passenger) = self.game_state.current_passenger.clone() else {
             return;
         };
+        RideService::resolve_trade_encounter(&mut self.game_state, true);
         if !passenger.wanted_items.contains(&given.name) {
             // Say so. The swap still happened and the offered item is still
             // the payment, but nothing marked the difference between this and

@@ -429,7 +429,8 @@ fn cab_controls_for_rules_panel(
             "Eye Contact",
             "eye_contact",
             ride_active
-                && (state.opening.is_none() || game_phase == crate::state::GamePhase::Interaction),
+                && (state.encounter_progress_status().is_none()
+                    || game_phase == crate::state::GamePhase::Interaction),
         ),
         ("M", "Music", "play_music", ride_active),
         (

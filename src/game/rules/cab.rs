@@ -1,57 +1,149 @@
-//! Dispatch cab controls and resolve the opening mirror encounters.
+//! Dispatch cab controls and resolve passenger-authored cab encounters.
 use super::*;
+use crate::data::{EncounterEffect, EncounterKind};
 use crate::screens::Screen;
 
 impl Game {
-    /// Both the dashboard and the mirror resolve the same encounter once.
-    pub(in crate::game) fn answer_mirror(&mut self, glance: bool) {
-        let state = &self.game_state;
-        if state.game_phase != GamePhase::Interaction
-            || state.opening != Some(OpeningChoice::Pending)
-        {
-            return;
-        }
-        let (Some(fare), Some(data)) = (state.opening_fare(), &self.game_data) else {
-            return;
+    /// Resolve a passenger's authored choice once. Cab controls keep using the
+    /// normal rule engine; the encounter adds its own response and need effect.
+    pub(in crate::game) fn resolve_passenger_encounter(
+        &mut self,
+        selected_action: Option<&str>,
+    ) -> bool {
+        let Some(encounter) = self
+            .game_state
+            .pending_passenger_encounter()
+            .filter(|encounter| encounter.kind == EncounterKind::CabAction)
+            .cloned()
+        else {
+            return false;
         };
-        let now = state.simulation_time;
-        let mut result = GameEngine::check_rule_violation(
-            &data.rules,
-            "eye_contact",
-            state.current_passenger_need_state.as_ref(),
-            &state.current_guidelines,
-        );
-        let line = if glance { &fare.glance } else { &fare.road }.clone();
-        if glance {
-            self.note_cab_control("eye_contact");
-            self.resolve_cab_rule_action(result, false, "eye_contact", now);
-            self.game_state.opening = Some(OpeningChoice::Glance);
+        if selected_action.is_some_and(|action| action != encounter.action_key) {
+            return false;
+        }
+
+        let action_taken = selected_action.is_some();
+        self.game_state.encounter_status = Some(if action_taken {
+            PassengerEncounterStatus::ActionTaken
         } else {
-            // Keeping the rule costs the lonely passenger. For the runner,
-            // averting the gaze removes the pressure of the encounter.
-            let pressure = result
-                .rule
-                .as_ref()
-                .and_then(|r| r.follow_need_adjustment)
-                .unwrap_or_default();
-            result.need_adjustment = if result.violation {
-                -pressure
+            PassengerEncounterStatus::DefaultTaken
+        });
+        let now = self.game_state.simulation_time;
+        let response = if action_taken {
+            encounter.action_response.clone()
+        } else {
+            encounter.default_response.clone()
+        };
+        let previous_line = self
+            .game_state
+            .current_dialogue
+            .as_ref()
+            .map(|line| line.text.clone())
+            .unwrap_or_default();
+
+        if action_taken {
+            if encounter.action_effect == EncounterEffect::EndRun {
+                self.game_state.consequence_notes.push(response.clone());
+                self.game_state.game_over_reason = Some(response.clone());
+                self.end_shift(false);
+                return true;
+            }
+            if encounter.action_key == "eye_contact" && self.game_state.opening_sequence_active() {
+                if let Some(data) = self.game_data.as_ref() {
+                    let result = GameEngine::check_rule_violation(
+                        &data.rules,
+                        &encounter.action_key,
+                        self.game_state.current_passenger_need_state.as_ref(),
+                        &self.game_state.current_guidelines,
+                    );
+                    self.note_cab_control(&encounter.action_key);
+                    self.resolve_cab_rule_action(result, false, &encounter.action_key, now);
+                }
             } else {
-                pressure
-            };
-            result.violation = false;
-            self.apply_rule_need_adjustment(&result, now);
-            self.game_state.opening = Some(OpeningChoice::Road);
+                self.perform_rule_action(encounter.action_key.clone());
+            }
+            self.apply_encounter_need_adjustment(encounter.action_need_adjustment);
+            self.game_state.supernatural_protection = self
+                .game_state
+                .supernatural_protection
+                .saturating_add(encounter.action_protection);
+            self.game_state
+                .adjust_player_trust(encounter.action_trust_adjustment);
+        } else if encounter.action_key == "eye_contact" && self.game_state.opening_sequence_active()
+        {
+            if let Some(data) = self.game_data.as_ref() {
+                let mut result = GameEngine::check_rule_violation(
+                    &data.rules,
+                    &encounter.action_key,
+                    self.game_state.current_passenger_need_state.as_ref(),
+                    &self.game_state.current_guidelines,
+                );
+                let pressure = result
+                    .rule
+                    .as_ref()
+                    .and_then(|rule| rule.follow_need_adjustment)
+                    .unwrap_or_default();
+                result.need_adjustment = if result.violation {
+                    -pressure
+                } else {
+                    pressure
+                };
+                result.violation = false;
+                self.apply_rule_need_adjustment(&result, now);
+            }
+        } else {
+            self.apply_encounter_need_adjustment(encounter.default_need_adjustment);
+        }
+
+        if !response.is_empty() {
+            self.game_state.consequence_notes.push(response.clone());
         }
         self.overlays.rules = false;
-        self.game_state.consequence_notes.push(line);
-        self.game_state.current_dialogue = None;
-        self.continue_past_event();
+        if self.game_state.game_phase == GamePhase::Interaction {
+            self.continue_past_event();
+            let text = if previous_line.is_empty() {
+                response
+            } else if response.is_empty() {
+                previous_line
+            } else {
+                format!("{previous_line} {response}")
+            };
+            self.game_state.current_dialogue = Some(CurrentDialogue {
+                text,
+                speaker: DialogueSpeaker::Passenger,
+                timestamp: now,
+            });
+        }
+        true
+    }
+
+    fn apply_encounter_need_adjustment(&mut self, delta: i32) {
+        if delta == 0 {
+            return;
+        }
+        let (Some(mut need), Some(passenger)) = (
+            self.game_state.current_passenger_need_state.clone(),
+            self.game_state.current_passenger.clone(),
+        ) else {
+            return;
+        };
+        let now = self.game_state.simulation_time;
+        let triggered =
+            PassengerStateMachine::apply_stress_delta(&mut need, &passenger, delta, now);
+        self.game_state.current_passenger_need_state = Some(need);
+        PassengerStateMachine::merge_detected_tells(
+            &mut self.game_state.rng,
+            &mut self.game_state.detected_tells,
+            triggered,
+            &passenger,
+            self.game_state.player_trust,
+            now,
+            &self.game_state.current_guidelines,
+        );
     }
 
     pub(in crate::game) fn perform_rule_action(&mut self, action_key: String) {
-        if action_key == "eye_contact" && self.game_state.opening_fare().is_some() {
-            self.answer_mirror(true);
+        if self.resolve_passenger_encounter(Some(&action_key)) {
             return;
         }
         if !self.can_perform_cab_action(&action_key) {

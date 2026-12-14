@@ -95,7 +95,7 @@ impl Game {
             let ordinary_start = night == 1 && self.run_seed().is_none();
             let mut rules = data.rules.clone();
             if ordinary_start {
-                self.game_state.opening = Some(OpeningChoice::Pending);
+                self.game_state.opening = Some(crate::state::OpeningChoice::Pending);
                 // The sign should be readable without risking a random wiper ban.
                 rules.retain(|r| {
                     !r.forbids_action("eye_contact") && !r.forbids_action("use_wipers")
@@ -237,10 +237,12 @@ impl Game {
 
     /// Continue after drop off
     pub(super) fn continue_from_dropoff(&mut self) {
+        RideService::resolve_trade_encounter(&mut self.game_state, false);
         self.game_state.current_passenger = None;
         self.game_state.current_passenger_dialogue = None;
         self.game_state.current_passenger_need_state = None;
         self.game_state.current_ride = None;
+        self.game_state.encounter_status = None;
         self.game_state.current_event = None;
         self.game_state.last_ride_completion = None;
         self.game_state.driving_phase = None;

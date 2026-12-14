@@ -1,7 +1,10 @@
 //! Core game state structure.
 
+mod passenger_encounter;
 mod relationship_level;
 mod shift_reset;
+
+pub use passenger_encounter::PassengerEncounterStatus;
 
 use crate::data::*;
 use crate::state::{
@@ -364,6 +367,10 @@ pub enum DialogueSpeaker {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameState {
     #[serde(default)]
+    pub encounter_status: Option<PassengerEncounterStatus>,
+    /// Legacy serialized marker for Night one's Chen and Marcus sequence.
+    /// Keeping the old field and variants lets existing checkpoints continue.
+    #[serde(default)]
     pub opening: Option<OpeningChoice>,
     /// Monotonic gameplay time. It advances in fixed simulation ticks while
     /// the shift is active, so waits between rendered frames cannot change
@@ -527,14 +534,36 @@ pub enum OpeningChoice {
 }
 
 impl GameState {
-    pub fn opening_fare(&self) -> Option<&OpeningFare> {
-        self.opening?;
-        self.current_passenger.as_ref()?.opening.as_ref()
+    pub fn opening_sequence_active(&self) -> bool {
+        self.opening.is_some()
+    }
+
+    pub fn encounter_progress_status(&self) -> Option<PassengerEncounterStatus> {
+        self.encounter_status.or_else(|| {
+            self.opening.map(|opening| match opening {
+                OpeningChoice::Pending => PassengerEncounterStatus::Pending,
+                OpeningChoice::Glance => PassengerEncounterStatus::ActionTaken,
+                OpeningChoice::Road => PassengerEncounterStatus::DefaultTaken,
+            })
+        })
+    }
+
+    pub fn passenger_encounter(&self) -> Option<&PassengerEncounter> {
+        self.encounter_progress_status()?;
+        self.current_passenger.as_ref()?.encounter.as_ref()
+    }
+
+    pub fn pending_passenger_encounter(&self) -> Option<&PassengerEncounter> {
+        (self.encounter_progress_status() == Some(PassengerEncounterStatus::Pending))
+            .then(|| self.passenger_encounter())
+            .flatten()
     }
 
     /// Create a new game state with initial values from constants
     pub fn new(current_time: f64, constants: &GameConstants) -> Self {
         Self {
+            encounter_status: None,
+            opening: None,
             simulation_time: current_time,
             fuel: constants.initial_fuel as f32,
             max_fuel: 100.0,
@@ -559,7 +588,6 @@ impl GameState {
             current_passenger: None,
             current_passenger_dialogue: None,
             current_ride: None,
-            opening: None,
             current_event: None,
             game_phase: GamePhase::Loading,
             driving_phase: None,

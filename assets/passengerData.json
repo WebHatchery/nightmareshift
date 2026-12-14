@@ -2,12 +2,17 @@
   {
     "id": 1,
     "name": "Mrs. Chen",
-    "opening": {
+    "openingSequence": true,
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "eye_contact",
+      "actionLabel": "Look into the mirror once",
       "double": false,
       "cue": "She tilts her locket toward the mirror. \"Can you see us, dear? In the little photograph?\"",
-      "glance": "Her fingers unclench. In the locket, two girls under the willows. \"Take me past those trees again.\"",
-      "road": "The locket snaps shut. \"You drove past me that night, too.\" Her face fades from the glass.",
-      "sign": "WILLOW BANK   /   SCENIC"
+      "actionResponse": "Her fingers unclench. In the locket, two girls under the willows. \"Take me past those trees again.\"",
+      "defaultResponse": "The locket snaps shut. \"You drove past me that night, too.\" Her face fades from the glass.",
+      "sign": "WILLOW BANK   /   SCENIC",
+      "raiseNeedToWarning": true
     },
     "emoji": "👵",
     "description": "Elderly woman, going to Riverside Cemetery",
@@ -1128,11 +1133,16 @@
   {
     "id": 8,
     "name": "Marcus Thompson",
-    "opening": {
+    "openingSequence": true,
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "eye_contact",
+      "actionLabel": "Look into the mirror",
       "double": true,
       "cue": "Marcus covers his eyes. The second face keeps staring. \"It got the last driver when he looked up.\"",
-      "glance": "Your eyes meet. His reflection smiles with your teeth. Marcus claws at the door.",
-      "road": "You watch the white lines. The other face slips away. Marcus lets go of the door. \"We lost it.\""
+      "actionResponse": "Your eyes meet. His reflection smiles with your teeth. Marcus claws at the door.",
+      "defaultResponse": "You watch the white lines. The other face slips away. Marcus lets go of the door. \"We lost it.\"",
+      "raiseNeedToWarning": true
     },
     "emoji": "🏃‍♂️",
     "description": "Jogger in athletic gear, constantly looking over shoulder",

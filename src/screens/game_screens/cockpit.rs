@@ -2,9 +2,9 @@
 use macroquad::prelude::*;
 
 use crate::{
-    data::{WeatherIntensity, WeatherType},
+    data::{EncounterKind, WeatherIntensity, WeatherType},
     screens::rain_ride_road,
-    state::{DialogueSpeaker, DrivingPhase, GamePhase, GameState, OpeningChoice},
+    state::{DialogueSpeaker, DrivingPhase, GamePhase, GameState, PassengerEncounterStatus},
     ui::{
         colors, draw_glass_button, draw_passenger_reflection, draw_ui_text, draw_wrapped_text,
         measure_ui_text, reduced_motion, text_scale, wrapped_line_count, UiAction, UiRect,
@@ -55,16 +55,27 @@ pub(super) fn draw_view(state: &GameState, view: CabView) -> UiAction {
         fog,
         state.headlights_on,
     );
-    if passenger_in_cab(state) {
-        if let Some(sign) = state.opening_fare().and_then(|fare| fare.sign.as_deref()) {
+    let pre_pickup_sign = state.driving_phase == Some(DrivingPhase::Pickup)
+        && state
+            .pending_passenger_encounter()
+            .is_some_and(|encounter| encounter.kind != EncounterKind::CabAction);
+    if passenger_in_cab(state) || pre_pickup_sign {
+        if let Some(sign) = state
+            .passenger_encounter()
+            .and_then(|encounter| encounter.sign.as_deref())
+        {
             draw_road_sign(sign, (rain == 0.0 || view.wipers) && state.headlights_on);
         }
     }
     let width = (w * 0.19).clamp(100.0, 260.0).min(w - 24.0);
     let height = (h * 0.073).clamp(44.0, 78.0);
     let mirror = UiRect::centered_x(w, if w < 720.0 { 78.0 } else { 61.0 }, width, height);
-    let interactive =
-        passenger_in_cab(state) && matches!(state.opening, None | Some(OpeningChoice::Pending));
+    let interactive = passenger_in_cab(state)
+        && state
+            .pending_passenger_encounter()
+            .is_some_and(|encounter| {
+                encounter.kind == EncounterKind::CabAction && encounter.action_key == "eye_contact"
+            });
     let clicked = interactive && draw_glass_button(mirror, "", colors::BORDER, true);
     draw_rectangle(mirror.x, mirror.y, mirror.w, mirror.h, colors::INK);
     if passenger_in_cab(state) {
@@ -142,8 +153,10 @@ pub(super) fn draw_view(state: &GameState, view: CabView) -> UiAction {
 }
 
 fn draw_reflection(state: &GameState, view: CabView, glass: UiRect, id: u32) {
-    let double = state.opening_fare().is_some_and(|fare| fare.double);
-    if double && state.opening != Some(OpeningChoice::Road) {
+    let double = state
+        .passenger_encounter()
+        .is_some_and(|encounter| encounter.double);
+    if double && state.encounter_progress_status() != Some(PassengerEncounterStatus::DefaultTaken) {
         let half = glass.w * 0.5;
         for x in [glass.x, glass.x + half] {
             draw_passenger_reflection(UiRect::new(x, glass.y, half, glass.h), id);
@@ -151,9 +164,9 @@ fn draw_reflection(state: &GameState, view: CabView, glass: UiRect, id: u32) {
     } else {
         draw_passenger_reflection(glass, id);
     }
-    let alpha = match state.opening {
-        Some(OpeningChoice::Road) if !double => 0.88,
-        Some(OpeningChoice::Glance) => 0.08,
+    let alpha = match state.encounter_progress_status() {
+        Some(PassengerEncounterStatus::DefaultTaken) if !double => 0.88,
+        Some(PassengerEncounterStatus::ActionTaken) => 0.08,
         _ if view.mirror => 0.10,
         _ if double => 0.22,
         _ if reduced_motion() => 0.53,
