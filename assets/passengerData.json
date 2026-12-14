@@ -1540,7 +1540,7 @@
       "kind": "cab_action",
       "actionKey": "open_window",
       "actionLabel": "Crack the window for the sea air",
-      "cue": "The carpet darkens around Pete's boots though the road is dry. He keeps one hand on the window crank. \"Too still in here. Let the tide breathe.\"",
+      "cue": "Seawater runs from Pete's boots and spreads across the carpet. He keeps one hand on the window crank. \"Too still in here. Let the tide breathe.\"",
       "actionResponse": "You crack the window. Salt air rolls in, and the waterline sinks below the pedals.",
       "defaultResponse": "You keep the seal shut. Seawater spills over Pete's boots and the footwell rises around the brake.",
       "actionNeedAdjustment": -14,
@@ -1548,7 +1548,7 @@
       "raiseNeedToWarning": true
     },
     "emoji": "🎣",
-    "description": "Fisherman with wet clothes despite no rain",
+    "description": "Fisherman in a seawater-soaked coat, water still running from his sleeves",
     "pickup": "Harbor District",
     "destination": "Riverside Cemetery",
     "personalRule": "Insists on keeping windows down - conflicts with sealed windows rule",
