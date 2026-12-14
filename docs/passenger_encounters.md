@@ -19,15 +19,25 @@ with `Loading`. After the fix, a normal WASM run was paused at Chen's pickup
 route, exited to menu, reloaded, and resumed with the same route options; the
 scenic ride then completed for $49, need -1, and RULES +0.
 
-The 2026-12-14 follow-up did not add fare verification. Chrome full-screen on
-the 1920x1080 desktop initially rendered a 1920x1080 canvas, but after Start
-Shift opened the First Shift Tutorial the browser viewport and canvas settled
-at 1920x1024. The run was stopped before entering the briefing, honoring the
-user's 1920x1080-only gameplay-testing instruction. Two earlier developer-
-assisted native bot runs also stopped before The Last Fare: the first lost to a
-passenger meltdown on Night 2; the second, with all skills unlocked, ran short
-of its Night 4 earnings/time quota. Death's forced fare and ending therefore
-remain unverified in-browser.
+An earlier 2026-12-14 follow-up did not add fare verification. Chrome
+full-screen on the 1920x1080 desktop initially rendered a 1920x1080 canvas, but
+after Start Shift opened the First Shift Tutorial the browser viewport and
+canvas settled at 1920x1024. The run was stopped before entering the briefing,
+honoring the user's 1920x1080-only gameplay-testing instruction. Two earlier
+developer-assisted native bot runs also stopped before The Last Fare: the first
+lost to a passenger meltdown on Night 2; the second, with all skills unlocked,
+ran short of its Night 4 earnings/time quota. Death's forced fare and ending
+therefore remain unverified in-browser.
+
+A later unseeded normal WebAssembly campaign was played in Chrome with the game
+canvas held at 1920x1080. Mrs. Chen's locket clue appeared before her mirror
+choice; one glance settled her, the Scenic route carried her past the willows,
+and delivery paid $52 while unlocking her backstory and Almanac progress.
+Marcus Thompson followed in the same run: the doubled face appeared before the
+choice, Keep Driving made the other face slip away and settled him, and the
+Police route delivered him for $24 with RULES +0 and Almanac Lv. 1. The run
+reached the waiting screen at 0:36 with $76 from these fares; no third fare or
+Night 1 wrap-up was played. Every gameplay view and click was at 1920x1080.
 
 Live fare checks now include both opening passengers and several later
 passengers. A fresh normal run delivered Chen for $49 with Almanac progress,
