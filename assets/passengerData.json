@@ -2215,6 +2215,19 @@
   {
     "id": 14,
     "name": "Detective Morrison",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "answer_question",
+      "actionLabel": "Tell him about the last fare",
+      "actionDetail": "Give him a route or a name",
+      "cue": "Morrison balances a closed notebook on one knee. He asks what the last passenger saw, then writes without looking down. \"Tell me about the cases.\"",
+      "actionResponse": "You name a passenger and their destination. His pen stops for half a beat; dispatch answers him before you do.",
+      "defaultResponse": "You keep your eyes on the road and give him no names. He asks again; the page stays blank.",
+      "actionNeedAdjustment": -6,
+      "defaultNeedAdjustment": 6,
+      "actionTrustAdjustment": -0.18,
+      "raiseNeedToWarning": true
+    },
     "emoji": "🕵️‍♂️",
     "description": "Tired detective with case files and coffee stains",
     "pickup": "Police Station",
