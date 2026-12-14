@@ -178,6 +178,17 @@
   {
     "id": 2,
     "name": "Jake Morrison",
+    "encounter": {
+      "kind": "route_choice",
+      "cue": "Jake's watch skips whole minutes. His hands tighten around a red-paper meal. \"I need to feed. Take the alley when the watch starts racing.\"",
+      "actionResponse": "The service lane cuts through the rain toward the blood bank. Jake's watch ticks forward again, and his jaw unclenches.",
+      "defaultResponse": "The main road keeps the rule, but Jake's watch stops at 2:17. His teeth find the packet, and the glass fogs from his side.",
+      "sign": "BLOOD BANK / SERVICE ENTRANCE",
+      "safeRoutes": [
+        "shortcut"
+      ],
+      "defaultNeedAdjustment": 8
+    },
     "emoji": "👨‍💼",
     "description": "Young professional, unusual pale complexion",
     "pickup": "Office District",

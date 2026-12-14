@@ -20,6 +20,7 @@ impl RideService {
         current_time: f64,
     ) -> RouteOutcome {
         // The same quote the driving screen showed the player.
+        let rules_violated_before = state.rules_violated;
         let mut costs = RouteService::quote_route(route, state, data, stats);
         Self::apply_curse_route_pressure(state, &mut costs, &data.constants);
         Self::apply_route_streak_pressure(state, &mut costs, route, &data.constants, current_time);
@@ -96,8 +97,8 @@ impl RideService {
             return RouteOutcome::Success;
         }
 
-        if state.driving_phase == Some(DrivingPhase::Pickup) {
-            Self::resolve_route_encounter(state, route, current_time);
+        if state.driving_phase == Some(DrivingPhase::Destination) {
+            Self::resolve_route_encounter(state, route, current_time, rules_violated_before);
         }
 
         // 6. Progress phase

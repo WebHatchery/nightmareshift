@@ -75,10 +75,10 @@ pub fn draw_driving(state: &GameState, data: Option<&GameData>, stats: &PlayerSt
         &data.localization.ui.game.driving.destination
     };
     let title = target.map_or_else(|| phase.clone(), |target| format!("{phase}  {target}"));
-    if let Some(encounter) = state
-        .pending_passenger_encounter()
-        .filter(|encounter| encounter.kind != EncounterKind::CabAction)
-    {
+    if let Some(encounter) = state.pending_passenger_encounter().filter(|encounter| {
+        encounter.kind == EncounterKind::RouteChoice
+            && state.driving_phase == Some(DrivingPhase::Destination)
+    }) {
         return dashboard(state, &title, &encounter.cue, "", choices);
     }
     let prompt = latest_line(state).unwrap_or_default();

@@ -38,6 +38,7 @@ impl RideService {
         state: &mut GameState,
         route: RouteType,
         current_time: f64,
+        rules_violated_before: u32,
     ) {
         let Some(encounter) = state
             .pending_passenger_encounter()
@@ -46,7 +47,8 @@ impl RideService {
         else {
             return;
         };
-        let followed = encounter.safe_routes.contains(&route);
+        let followed =
+            encounter.safe_routes.contains(&route) && state.rules_violated == rules_violated_before;
         state.encounter_status = Some(if followed {
             PassengerEncounterStatus::ActionTaken
         } else {
@@ -58,7 +60,8 @@ impl RideService {
             encounter.default_response.clone()
         };
         Self::apply_encounter_effects(state, &encounter, followed, current_time);
-        Self::record_encounter_response(state, response, current_time);
+        let route_remained_safe = state.rules_violated == rules_violated_before;
+        Self::record_encounter_response(state, response, current_time, route_remained_safe);
     }
 
     /// Record the player's answer to an authored trade at drop-off. The
@@ -83,7 +86,7 @@ impl RideService {
         };
         let current_time = state.simulation_time;
         Self::apply_encounter_effects(state, &encounter, accepted, current_time);
-        Self::record_encounter_response(state, response, current_time);
+        Self::record_encounter_response(state, response, current_time, true);
     }
 
     fn apply_encounter_effects(
@@ -127,15 +130,22 @@ impl RideService {
         }
     }
 
-    fn record_encounter_response(state: &mut GameState, response: String, current_time: f64) {
+    fn record_encounter_response(
+        state: &mut GameState,
+        response: String,
+        current_time: f64,
+        replace_dialogue: bool,
+    ) {
         if response.is_empty() {
             return;
         }
         state.consequence_notes.push(response.clone());
-        state.current_dialogue = Some(CurrentDialogue {
-            text: response,
-            speaker: DialogueSpeaker::Passenger,
-            timestamp: current_time,
-        });
+        if replace_dialogue || state.current_dialogue.is_none() {
+            state.current_dialogue = Some(CurrentDialogue {
+                text: response,
+                speaker: DialogueSpeaker::Passenger,
+                timestamp: current_time,
+            });
+        }
     }
 }
