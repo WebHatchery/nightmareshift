@@ -2044,6 +2044,19 @@
   {
     "id": 13,
     "name": "Sister Agnes",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "accept_blessing",
+      "actionLabel": "Accept her blessing",
+      "actionDetail": "Let the warm cross touch the dash",
+      "cue": "The cab turns cold, but the small silver cross in Agnes's palm stays warm. She offers it above the dashboard. \"Against what rides tonight.\"",
+      "actionResponse": "The cross warms your palm. A thin silver light settles over the dashboard and the cabin feels less crowded.",
+      "defaultResponse": "You thank her and keep driving. The cross stays warm in her hand; something gathers in the empty seat behind you.",
+      "actionNeedAdjustment": -12,
+      "defaultNeedAdjustment": 7,
+      "actionProtection": 1,
+      "raiseNeedToWarning": true
+    },
     "emoji": "👩‍🔬",
     "description": "Nun with ancient texts and worried expression",
     "pickup": "Old Cathedral",
