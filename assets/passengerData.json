@@ -1701,6 +1701,18 @@
   {
     "id": 11,
     "name": "Madame Zelda",
+    "encounter": {
+      "kind": "route_choice",
+      "cue": "Every card shows the same broken bridge. Zelda names its blue warning light a breath before it appears at the roadside. \"I see your immediate future, driver. The shortcut goes into the river. Take the quiet road around it.\"",
+      "actionResponse": "You take the quiet scenic road. The bridge marker slips past in the rain; Zelda turns over a card showing it underwater.",
+      "defaultResponse": "You take the shortcut. The bridge is already under black water, and Zelda's cards go blank.",
+      "sign": "OLD BRIDGE CLOSED",
+      "safeRoutes": [
+        "scenic"
+      ],
+      "actionNeedAdjustment": -12,
+      "defaultNeedAdjustment": 14
+    },
     "emoji": "🔮",
     "description": "Fortune teller with knowing eyes and crystal jewelry",
     "pickup": "Psychic Shop",
