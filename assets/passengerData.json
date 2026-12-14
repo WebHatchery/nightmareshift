@@ -1536,6 +1536,17 @@
   {
     "id": 10,
     "name": "Old Pete",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "open_window",
+      "actionLabel": "Crack the window for the sea air",
+      "cue": "The carpet darkens around Pete's boots though the road is dry. He keeps one hand on the window crank. \"Too still in here. Let the tide breathe.\"",
+      "actionResponse": "You crack the window. Salt air rolls in, and the waterline sinks below the pedals.",
+      "defaultResponse": "You keep the seal shut. Seawater spills over Pete's boots and the footwell rises around the brake.",
+      "actionNeedAdjustment": -14,
+      "defaultNeedAdjustment": 12,
+      "raiseNeedToWarning": true
+    },
     "emoji": "🎣",
     "description": "Fisherman with wet clothes despite no rain",
     "pickup": "Harbor District",
