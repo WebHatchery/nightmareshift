@@ -39,6 +39,18 @@ mouse or touch. Keyboard shortcuts mirror those controls when convenient.
 - **Mouse / touch** - use items, trade, buy skills and almanac levels, and
   operate every visible menu button.
 
+## The cab during a fare
+
+The campaign uses the moving cockpit by default during route selection,
+passenger events, and rule decisions. The road and the rear-view mirror stay
+visible. Compare route costs and closures on the dash; when a passenger speaks,
+their prompt and choices take that same space. Check the mirror to make eye
+contact (an existing passenger-rule action), and use Wipers to clear the
+windscreen in rain. Rules provides all cab controls and pauses the decision
+clock while open. Supplies and Pause remain within reach. The existing outcomes,
+shift economy, fare deck and saves are unchanged. Reduced Motion holds the
+street still while preserving visibility and feedback.
+
 ## Current Scope
 
 Playable horror-shift loop with passenger tells, route choices, rules, fuel

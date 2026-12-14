@@ -11,6 +11,7 @@ use crate::data::{RouteType, WeatherCondition, WeatherIntensity, WeatherType};
 use crate::engine::{PassengerStateMachine, RideService, WeatherService};
 use crate::screens::Screen;
 use crate::state::*;
+use crate::ui::UiAction;
 use macroquad::prelude::*;
 
 impl Game {
@@ -109,6 +110,27 @@ impl Game {
                 }
                 self.game_state.game_phase = GamePhase::Driving;
                 self.game_state.driving_phase = Some(DrivingPhase::Pickup);
+            }
+            // Enter the cab through the campaign's normal accept and route
+            // dispatchers, not the standalone prototype.
+            "campaign_cab" | "campaign_cab_wipers" => {
+                self.start_game();
+                self.start_shift();
+                self.spawn_passenger();
+                self.handle_ui_action(UiAction::AcceptRide);
+                self.handle_ui_action(UiAction::SelectRoute(0));
+                self.game_state.current_weather = WeatherCondition {
+                    weather_type: WeatherType::Rain,
+                    intensity: WeatherIntensity::Heavy,
+                    visibility: 30,
+                    description: "Rain across the windscreen".to_string(),
+                    duration: 90,
+                    start_time: self.game_state.simulation_time,
+                    effects: Vec::new(),
+                };
+                if scene == "campaign_cab_wipers" {
+                    self.handle_ui_action(UiAction::PerformRuleAction("use_wipers".into()));
+                }
             }
             // Between rides with the tank down and the discount skills bought,
             // so the refuel prices on the buttons are the discounted ones.
@@ -296,7 +318,8 @@ impl Game {
                             })
                             .cloned()
                     });
-                    self.game_state.guideline_decision_start_time = Some(get_time() - 8.0);
+                    self.game_state.guideline_decision_start_time =
+                        Some(self.game_state.simulation_time - 8.0);
                     self.game_state.guideline_time_remaining = 22.0;
                     self.game_state.game_phase = GamePhase::GuidelineDecision;
                 }

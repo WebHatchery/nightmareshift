@@ -10,7 +10,40 @@ use crate::screens::{game_screens, menu_screens, meta_screens, Screen};
 use crate::ui::StatusBar;
 use crate::ui::*;
 
+#[derive(Default)]
+pub(super) struct CabEffects {
+    wiper: Option<(f64, f64)>,
+    mirror: Option<(f64, f64)>,
+}
+
 impl Game {
+    pub(super) fn note_cab_control(&mut self, key: &str) {
+        let Some(ride) = self.game_state.current_ride.as_ref() else {
+            return;
+        };
+        let effect = Some((ride.start_time, self.game_state.simulation_time));
+        match key {
+            "use_wipers" => self.cab_effects.wiper = effect,
+            "eye_contact" => self.cab_effects.mirror = effect,
+            _ => {}
+        }
+    }
+
+    fn cab_view(&self) -> game_screens::CabView {
+        let clock = self.game_state.simulation_time;
+        let recent = |effect: Option<(f64, f64)>, duration: f64| {
+            self.game_state.current_ride.as_ref().is_some_and(|ride| {
+                effect.is_some_and(|(start, at)| {
+                    start == ride.start_time && (0.0..duration).contains(&(clock - at))
+                })
+            })
+        };
+        game_screens::CabView {
+            wipers: recent(self.cab_effects.wiper, 7.0),
+            mirror: recent(self.cab_effects.mirror, 3.5),
+        }
+    }
+
     pub fn draw(&mut self) -> UiAction {
         set_presentation(&self.player_stats.accessibility);
         begin_ui_frame();
@@ -128,9 +161,13 @@ impl Game {
             }
         }
 
-        self.particles.draw();
+        let in_cab =
+            self.screen == Screen::Game && game_screens::is_in_cab(self.game_state.game_phase);
+        if !in_cab {
+            self.particles.draw();
+        }
 
-        if self.screen == Screen::Game {
+        if self.screen == Screen::Game && !in_cab {
             draw_route_darkness(&self.game_state);
             if self.game_state.current_weather.weather_type == WeatherType::Fog {
                 draw_fog_overlay(0.12);
@@ -217,8 +254,12 @@ impl Game {
             &self.game_state,
             self.game_data.as_ref(),
             &self.player_stats,
+            self.cab_view(),
         );
 
+        if game_screens::is_in_cab(self.game_state.game_phase) {
+            return phase_action;
+        }
         let status_action = if let Some(ref data) = self.game_data {
             StatusBar::draw(&self.game_state, &data.constants, self.game_data.as_ref())
         } else {

@@ -254,6 +254,17 @@ pub fn draw_glass_button(rect: UiRect, label: &str, accent: Color, enabled: bool
     clicked
 }
 
+pub(crate) fn wrapped_line_count(text: &str, width: f32, size: f32, limit: usize) -> usize {
+    let scale = PRESENTATION.with(|value| value.get().text_scale);
+    macroquad_toolkit::ui::wrap_text(text, width / scale.max(1.0), size)
+        .len()
+        .min(limit)
+}
+
+pub(crate) fn text_scale() -> f32 {
+    PRESENTATION.with(|value| value.get().text_scale)
+}
+
 pub fn draw_wrapped_text(
     text: &str,
     position: (f32, f32),
@@ -482,6 +493,15 @@ fn passenger_portrait_texture(id: u32) -> Option<Texture2D> {
 }
 
 pub fn draw_passenger_portrait(rect: UiRect, seed: u32) {
+    draw_passenger_portrait_framed(rect, seed, 0.5);
+}
+
+/// The narrow rear-view glass frames the eyes instead of the torso.
+pub(crate) fn draw_passenger_reflection(rect: UiRect, seed: u32) {
+    draw_passenger_portrait_framed(rect, seed, 0.35);
+}
+
+fn draw_passenger_portrait_framed(rect: UiRect, seed: u32, vertical_focus: f32) {
     if let Some(texture) = passenger_portrait_texture(seed) {
         let tex_w = texture.width();
         let tex_h = texture.height();
@@ -489,7 +509,8 @@ pub fn draw_passenger_portrait(rect: UiRect, seed: u32) {
         let tex_aspect = tex_w / tex_h.max(1.0);
         let source = if dest_aspect > tex_aspect {
             let src_h = tex_w / dest_aspect;
-            Rect::new(0.0, (tex_h - src_h) / 2.0, tex_w, src_h)
+            let top = (tex_h * vertical_focus - src_h * 0.5).clamp(0.0, tex_h - src_h);
+            Rect::new(0.0, top, tex_w, src_h)
         } else {
             let src_w = tex_h * dest_aspect;
             Rect::new((tex_w - src_w) / 2.0, 0.0, src_w, tex_h)

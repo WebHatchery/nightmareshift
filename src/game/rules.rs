@@ -35,6 +35,8 @@ impl Game {
             return;
         }
 
+        self.note_cab_control(&action_key);
+
         if action_key == "drive_dark" && !self.game_state.headlights_on {
             self.game_state.headlights_on = true;
             self.game_state.current_dialogue = Some(CurrentDialogue {

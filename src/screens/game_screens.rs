@@ -3,6 +3,7 @@
 //! These screens are shown during active gameplay. Each phase lives in its own
 //! module; this file only routes the current phase to its renderer.
 
+mod cockpit;
 pub mod dossier;
 pub mod driving;
 pub mod dropoff;
@@ -10,9 +11,9 @@ pub mod guidelines;
 pub mod interaction;
 pub mod modals;
 pub mod ride_request;
-mod scene;
 pub mod waiting;
 
+pub(crate) use cockpit::{is_in_cab, CabView};
 pub use dossier::{build, need_label, stage_phrase, DossierLine, DriverContext};
 pub use driving::draw_driving;
 pub use dropoff::draw_dropoff;
@@ -27,12 +28,18 @@ use crate::state::{GamePhase, GameState};
 use crate::ui::UiAction;
 
 /// Route the active game phase to its screen renderer.
-pub fn draw_game(
+pub(crate) fn draw_game(
     game_state: &GameState,
     game_data: Option<&GameData>,
     player_stats: &crate::state::PlayerStats,
+    view: CabView,
 ) -> UiAction {
-    match game_state.game_phase {
+    let cab_action = if is_in_cab(game_state.game_phase) {
+        cockpit::draw_view(game_state, view)
+    } else {
+        UiAction::None
+    };
+    let phase_action = match game_state.game_phase {
         GamePhase::Waiting => draw_waiting(game_state, game_data, player_stats),
         GamePhase::RideRequest => draw_ride_request(game_state, game_data, player_stats),
         GamePhase::Driving => draw_driving(game_state, game_data, player_stats),
@@ -42,5 +49,10 @@ pub fn draw_game(
             draw_guideline_decision(game_state, game_data, player_stats)
         }
         _ => UiAction::None,
+    };
+    if cab_action != UiAction::None {
+        cab_action
+    } else {
+        phase_action
     }
 }

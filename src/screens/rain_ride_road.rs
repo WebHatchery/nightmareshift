@@ -3,15 +3,49 @@ use macroquad::prelude::*;
 
 const HORIZON: f32 = 0.43;
 
+#[cfg(not(target_arch = "wasm32"))]
 pub fn draw(width: f32, height: f32, time: f32, wipers: bool, reduced_motion: bool) {
+    draw_weather(
+        vec2(width, height),
+        time,
+        wipers,
+        reduced_motion,
+        1.0,
+        0.0,
+        true,
+    );
+}
+
+pub(super) fn draw_weather(
+    size: Vec2,
+    time: f32,
+    wipers: bool,
+    reduced_motion: bool,
+    rain: f32,
+    fog: f32,
+    headlights: bool,
+) {
+    let (width, height) = (size.x, size.y);
     if width <= 0.0 || height <= 0.0 {
         return;
     }
     let view = View { width, height };
     let travel = if reduced_motion { 0.36 } else { time * 0.26 };
     view.sky();
-    view.street(travel, wipers);
-    view.glass(if reduced_motion { 1.6 } else { time }, wipers);
+    view.street(travel, rain < 0.1 || wipers);
+    if !headlights {
+        view.rect(0.0, HORIZON, 1.0, 0.38, rgba(0.005, 0.014, 0.024, 0.68));
+    }
+    if fog > 0.0 {
+        view.rect(
+            0.0,
+            HORIZON - 0.17,
+            1.0,
+            0.37,
+            rgba(0.24, 0.31, 0.34, fog * 0.52),
+        );
+    }
+    view.glass(if reduced_motion { 1.6 } else { time }, wipers, rain);
     if wipers && !reduced_motion {
         view.wipers(time);
     }
@@ -191,15 +225,15 @@ impl View {
         );
     }
 
-    fn glass(self, time: f32, wipers: bool) {
+    fn glass(self, time: f32, wipers: bool, rain: f32) {
         self.rect(
             0.0,
             0.0,
             1.0,
             0.81,
-            rgba(0.12, 0.23, 0.29, if wipers { 0.05 } else { 0.22 }),
+            rgba(0.12, 0.23, 0.29, (if wipers { 0.05 } else { 0.22 }) * rain),
         );
-        for i in 0..156 {
+        for i in 0..(156.0 * rain) as u32 {
             let x = noise(i, 6);
             let y = 0.11 + 0.67 * (noise(i, 1) + time * (0.22 + 0.32 * noise(i, 8))).fract();
             let len = 0.008 + 0.052 * noise(i, 4);

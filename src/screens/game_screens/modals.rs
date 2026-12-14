@@ -5,6 +5,15 @@ use macroquad::prelude::*;
 use crate::data::{self, GameData, Rarity};
 use crate::state::GameState;
 use crate::ui::draw_ui_text;
+
+fn close_button(panel: UiRect) -> bool {
+    draw_glass_button(
+        UiRect::new(panel.x + panel.w - 114.0, panel.y + 10.0, 104.0, 44.0),
+        "Close",
+        colors::BORDER,
+        true,
+    )
+}
 use crate::ui::{
     colors, draw_glass_button, draw_glass_panel, draw_item_art, draw_modal_scrim, draw_small_caps,
     draw_wrapped_text, fonts, spacing, UiAction, UiRect,
@@ -25,7 +34,10 @@ pub fn draw_inventory_modal(game_state: &GameState, game_data: Option<&GameData>
         draw_glass_panel(panel_rect, colors::ACCENT_SKY);
 
         let inner = panel_rect.inset(spacing::PADDING_LG);
-        let mut y = inner.y;
+        let mut y = inner.y + 20.0;
+        if close_button(panel_rect) {
+            return UiAction::ToggleInventory;
+        }
 
         // Title
         draw_ui_text(
@@ -235,7 +247,7 @@ pub fn draw_rules_panel(game_state: &GameState, game_data: Option<&GameData>) ->
 
     // Panel
     let panel_w = (screen_width() - 180.0).min(900.0);
-    let panel_h = (screen_height() - 180.0).min(620.0);
+    let panel_h = (screen_height() - 32.0).min(620.0);
     let panel_x = (screen_width() - panel_w) / 2.0;
     let panel_y = (screen_height() - panel_h) / 2.0;
     let panel_rect = UiRect::new(panel_x, panel_y, panel_w, panel_h);
@@ -244,6 +256,9 @@ pub fn draw_rules_panel(game_state: &GameState, game_data: Option<&GameData>) ->
 
     let inner = panel_rect.inset(spacing::PADDING_LG);
     let mut y = inner.y + 24.0;
+    if close_button(panel_rect) {
+        return UiAction::ToggleRules;
+    }
 
     if let Some(data) = game_data {
         // Title
@@ -359,17 +374,14 @@ pub fn draw_rules_panel(game_state: &GameState, game_data: Option<&GameData>) ->
         );
 
         // Rule description (wrapped if too long)
-        let desc = if rule.description.len() > 70 {
-            format!("{}...", &rule.description[..70])
-        } else {
-            rule.description.clone()
-        };
-        draw_ui_text(
-            &desc,
-            card.x + 58.0,
-            card.y + 60.0,
+        draw_wrapped_text(
+            &rule.description,
+            (card.x + 58.0, card.y + 55.0),
+            card.w - 72.0,
             fonts::SIZE_SM,
+            18.0,
             colors::TEXT_SECONDARY,
+            2,
         );
 
         // Why obeying keeps you alive. Thirteen rules author a
@@ -377,17 +389,14 @@ pub fn draw_rules_panel(game_state: &GameState, game_data: Option<&GameData>) ->
         // the rules read as arbitrary instructions rather than as things the
         // night has reasons for.
         if let Some(outcome) = &rule.default_outcome {
-            let reason = if outcome.len() > 82 {
-                format!("{}...", &outcome[..82])
-            } else {
-                outcome.clone()
-            };
-            draw_small_caps(
-                &reason,
-                card.x + 58.0,
-                card.y + 80.0,
+            draw_wrapped_text(
+                outcome,
+                (card.x + 58.0, card.y + 92.0),
+                card.w - 72.0,
                 fonts::SIZE_XS,
+                14.0,
                 colors::ACCENT_SKY,
+                1,
             );
         }
         y = card.bottom() + 14.0;

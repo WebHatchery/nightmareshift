@@ -60,11 +60,11 @@ without hover. Reflow before shrinking anything. Leave options alone.
   acceptance. Open full biography, rarity and flavour on tap. Check hazardous
   night and rejected offer.
 
-- [ ] **Routes and dialogue S07–S10** (`src/screens/game_screens/driving.rs`, `src/screens/game_screens/interaction.rs`, `src/screens/game_screens/guidelines.rs`).
-  Keep the road visible below one live line. Drop age counters, repeated route
-  text and decision banners. Keep closures, learned risks, abilities, unresolved
-  clues and response cost visible. Retain history. Check a rule interruption at
-  900×720.
+- [x] **Routes and dialogue S07-S10.** Normal campaign rides use the same
+  windscreen, mirror and dashboard for route choices, passenger encounters and
+  rule interruptions. The engine still owns the costs, timers, clues and outcomes.
+- [ ] Have a fresh player try a fare without coaching. Watch whether they notice
+  the wipers and mirror, and what passenger tell informed their choice.
 
 - [ ] **Drop-off and exchange S11–S13** (`src/screens/game_screens/dropoff.rs`, `src/screens/game_screens/modals.rs`).
   Use one fuel and time delta. Drop duplicate receipt frames and expand route

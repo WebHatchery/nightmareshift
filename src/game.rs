@@ -52,6 +52,7 @@ pub struct Game {
     screen: Screen,
     game_data: Option<GameData>,
     game_state: GameState,
+    cab_effects: render::CabEffects,
     player_stats: PlayerStats,
     overlays: GameOverlays,
     /// Volume and display from the shared toolkit settings page.
@@ -198,6 +199,7 @@ impl Game {
             screen: Screen::Loading,
             game_data,
             game_state,
+            cab_effects: render::CabEffects::default(),
             player_stats,
             overlays: GameOverlays::default(),
             shared_settings,
@@ -641,7 +643,7 @@ impl Game {
         let wall_time = get_time();
         let frame_dt = (wall_time - self.last_frame_time).clamp(0.0, 0.25) as f32;
         self.last_frame_time = wall_time;
-        let simulation_active = self.screen == Screen::Game;
+        let simulation_active = self.screen == Screen::Game && !self.overlays.rules;
         let dt = if simulation_active {
             self.game_state.simulation_time += SIMULATION_TICK_SECONDS;
             SIMULATION_TICK_SECONDS as f32

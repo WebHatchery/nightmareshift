@@ -11,7 +11,6 @@ pub mod meta_screens;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod rain_ride;
-#[cfg(not(target_arch = "wasm32"))]
 mod rain_ride_road;
 #[cfg(not(target_arch = "wasm32"))]
 mod rain_ride_story;
