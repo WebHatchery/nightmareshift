@@ -234,7 +234,7 @@
       {
         "type": "survival",
         "value": 1,
-        "description": "You trusted the routing and the quiet back roads stayed quiet.",
+        "description": "The GPS updates the next turn as the cab rolls on.",
         "probability": 0.8
       }
     ],
