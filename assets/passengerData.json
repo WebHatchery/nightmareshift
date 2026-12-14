@@ -2758,7 +2758,7 @@
       "kind": "route_choice",
       "cue": "Mara's keys ring though the cab is still. The mirror shows a hotel corridor where the road should be; she presses a finger to her lips and points toward the long, quiet street.",
       "actionResponse": "You take the long scenic road. The keys fall still at the first bend, and the corridor folds back into the mirror.",
-      "defaultResponse": "The shortcut turns too sharply. The keys strike one another, and the hotel corridor opens behind you.",
+      "defaultResponse": "The road folds at the bend. Her keys shriek together, and the hotel corridor opens behind the cab.",
       "sign": "HOTEL - NO VACANCY",
       "safeRoutes": [
         "scenic"
