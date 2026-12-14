@@ -1705,7 +1705,7 @@
       "kind": "route_choice",
       "cue": "Every card shows the same broken bridge. Zelda names its blue warning light a breath before it appears at the roadside. \"I see your immediate future, driver. The shortcut goes into the river. Take the quiet road around it.\"",
       "actionResponse": "You take the quiet scenic road. The bridge marker slips past in the rain; Zelda turns over a card showing it underwater.",
-      "defaultResponse": "You take the shortcut. The bridge is already under black water, and Zelda's cards go blank.",
+      "defaultResponse": "The blue bridge marker slides past. Black water takes the road ahead, and Zelda's cards go blank.",
       "sign": "OLD BRIDGE CLOSED",
       "safeRoutes": [
         "scenic"
