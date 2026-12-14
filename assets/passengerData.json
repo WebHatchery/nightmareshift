@@ -1879,6 +1879,17 @@
   {
     "id": 12,
     "name": "Frank the Pianist",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "play_music",
+      "actionLabel": "Play the last chord",
+      "cue": "No music plays, but the door vibrates with silent chords. Frank's fingers stop just short of the last note. \"One chord. Finish it for me.\"",
+      "actionResponse": "The last chord leaves the speakers with your name braided into it. Frank leaves with the song and the rest of your shift is his.",
+      "defaultResponse": "You leave the radio dark. The silent chords lose their shape, and Frank lets his hands rest.",
+      "defaultNeedAdjustment": -10,
+      "actionEffect": "end_run",
+      "raiseNeedToWarning": true
+    },
     "emoji": "🎹",
     "description": "Well-dressed musician with bandaged hands",
     "pickup": "Old Theater District",
