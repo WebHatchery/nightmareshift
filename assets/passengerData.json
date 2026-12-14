@@ -2571,6 +2571,17 @@
   {
     "id": 16,
     "name": "Death's Taxi Driver",
+    "encounter": {
+      "kind": "cab_action",
+      "actionKey": "take_the_wheel",
+      "actionLabel": "Trade places with him",
+      "actionDetail": "Accept the rest he offers",
+      "cue": "Death's side of the glass never fogs. The meter has not changed in three blocks. He speaks gently: \"Let me drive. You can rest.\"",
+      "actionResponse": "You slide across the seat. The meter keeps counting down, and Death carries you beyond the End of the Line.",
+      "defaultResponse": "You keep both hands on your wheel. His side of the glass stays clear; the meter finally moves toward the End of the Line.",
+      "actionEffect": "end_run",
+      "raiseNeedToWarning": true
+    },
     "emoji": "☠️",
     "description": "Figure in dark robes who speaks in whispers",
     "pickup": "Crossroads",
